@@ -1765,7 +1765,8 @@ svg.bd .bv{font-size:16px}
     if (kp > 0) {
       A.push(TT("เหลือ 10 ม. → P ", "10 m left → P ") + (10 * kp).toFixed(2) + " kN");
       A.push(ki === 0 && Math.abs(d) >= 0.05 ? TT("ค้างห่าง d/Kp = ", "offset d/Kp = ") + (d / kp).toFixed(1) + TT(" ม.", " m") : "ωn = " + wn.toFixed(2) + " rad/s");
-    } else A.push(TT("P ปิด ไม่มีแรงดึงเข้าท่า", "P off: nothing pulls it to the pier"));
+      if (z < 1) A.push(TT("แกว่งลดเหลือ 2% ใน ≈ 8m/(b+Kd) = ", "swing decays to 2% in ≈ 8m/(b+Kd) = ") + (8 * m / c).toFixed(0) + TT(" วิ (Kp ไม่ช่วย)", " s (Kp does not help)"));
+    } else A.push(TT("P ปิด ไม่มีแรงดึงเข้าท่า เรือลอยตามกระแสไม่หยุด", "P off: nothing pulls it to the pier, so it drifts with the current forever"));
     set("kp", A);
     A = [TT("เรือเร็ว 1 m/s ถูกเบรก ", "at 1 m/s braked by ") + kd.toFixed(1) + " kN"];
     if (kp > 0) A.push("ζ = " + z.toFixed(2) + " (" + zt + ")");
