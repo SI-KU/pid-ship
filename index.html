@@ -802,6 +802,13 @@ svg.bd .bv{font-size:16px}
 .readbox [id],#analogy [id],#think [id]{scroll-margin-top:92px}
 #lab [id]{scroll-margin-top:136px}
 
+
+/* v15 auto scale: bigger screens scale up, small ones stay fluid */
+@media (min-width:1700px){html{font-size:112.5%}.wrap{max-width:1440px}}
+@media (min-width:2200px){html{font-size:125%}.wrap{max-width:1600px}}
+img,svg,canvas,video{max-width:100%}
+table{max-width:100%}
+.tablewrap,.tablewrap table{overflow-wrap:anywhere}
 </style>
 <noscript><style>.langbtn{display:none!important}.hud,.shiptag,.modebar,.zoombar{display:none!important}
 </style></noscript>
@@ -979,7 +986,7 @@ svg.bd .bv{font-size:16px}
       <text x="368" y="156">+</text><text x="400" y="146">+</text><text x="400" y="206">+</text>
       <text x="568" y="190">+</text><text x="600" y="146">−</text></g>
     <g class="sl2"><text x="20" y="132">r จุดจอด</text><text x="152" y="148" text-anchor="end" class="lv" id="bv-e">e</text><text x="423" y="158">u</text>
-      <text x="590" y="68" text-anchor="middle" class="lv" id="bv-dist">d แรงรบกวน</text><text x="557" y="158" text-anchor="middle">u จริง</text><text x="618" y="158" text-anchor="middle">F</text>
+      <text x="590" y="68" text-anchor="middle" class="lv" id="bv-dist">d แรงรบกวน</text><text x="557" y="158" text-anchor="middle">u′</text><text x="618" y="158" text-anchor="middle">F</text>
       <text x="882" y="158">x</text><text x="990" y="150" text-anchor="end">x ตำแหน่งเรือ</text><text x="992" y="128" text-anchor="end" class="lv" id="bv-x">x = 0.0 ม.</text><text x="830" y="244" text-anchor="middle" class="lv" id="bv-v">v = 0.00 m/s</text>
       <text x="500" y="366">x ป้อนกลับไปลบกับ r</text></g>
 
@@ -1022,7 +1029,7 @@ svg.bd .bv{font-size:16px}
       <text x="368" y="156">+</text><text x="400" y="146">+</text><text x="400" y="206">+</text>
       <text x="568" y="190">+</text><text x="600" y="146">−</text></g>
     <g class="sl2"><text x="20" y="132">r จุดจอด</text><text x="152" y="148" text-anchor="end" class="lv" id="lb-bv-e">e</text><text x="423" y="158">u</text>
-      <text x="590" y="68" text-anchor="middle" class="lv" id="lb-bv-dist">d แรงรบกวน</text><text x="557" y="158" text-anchor="middle">u จริง</text><text x="618" y="158" text-anchor="middle">F</text>
+      <text x="590" y="68" text-anchor="middle" class="lv" id="lb-bv-dist">d แรงรบกวน</text><text x="557" y="158" text-anchor="middle">u′</text><text x="618" y="158" text-anchor="middle">F</text>
       <text x="882" y="158">x</text><text x="990" y="150" text-anchor="end">x ตำแหน่งเรือ</text><text x="992" y="128" text-anchor="end" class="lv" id="lb-bv-x">x = 0.0 ม.</text><text x="783" y="262" class="lv" id="lb-bv-v">v = 0.00 m/s</text>
       <text x="500" y="366">x ป้อนกลับไปลบกับ r</text></g>
 
