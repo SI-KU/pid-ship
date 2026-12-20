@@ -816,7 +816,7 @@ svg.bd .bv{font-size:16px}
     <ul class="navlinks" id="navLinks">
       <li><a href="#story" data-sec="story"><i>1</i><span data-en="System &amp; PID">ระบบและ PID</span></a></li>
       <li><a href="#lab" data-sec="lab"><i>2</i><span data-en="Lab">ห้องทดลอง</span></a></li>
-      <li><a href="#analogy" data-sec="analogy"><i>3</i><span data-en="Circuit analogy">เทียบกับวงจร</span></a></li>
+      <li><a href="#analogy" data-sec="analogy"><i>3</i><span data-en="PID vs. mechanical and electrical variables">เปรียบเทียบ PID กับตัวแปรทางกลและไฟฟ้า</span></a></li>
       <li><a href="#think" data-sec="think"><i>4</i><span data-en="Think about it">ชวนคิด</span></a></li>
     </ul>
     <div class="fixbar"><button type="button" class="langbtn" id="langBtn" aria-label="Language"><span data-l="th" class="on">ไทย</span><span data-l="en">EN</span></button><input type="checkbox" id="themeToggle" aria-label="สลับโหมดสว่าง/มืด"><label class="themebtn" for="themeToggle">◐ สว่าง / มืด</label></div>
@@ -1156,16 +1156,16 @@ svg.bd .bv{font-size:16px}
     </ol>
     
   </div>
-<div class="pager"><a href="#story" class="pg prev" data-go="story"><small data-en="Previous">ก่อนหน้า</small><b data-en="System and PID">ระบบและ PID</b></a><a href="#analogy" class="pg next" data-go="analogy"><small data-en="Next">ถัดไป</small><b data-en="Circuit analogy">เทียบกับวงจร</b></a></div>
+<div class="pager"><a href="#story" class="pg prev" data-go="story"><small data-en="Previous">ก่อนหน้า</small><b data-en="System and PID">ระบบและ PID</b></a><a href="#analogy" class="pg next" data-go="analogy"><small data-en="Next">ถัดไป</small><b data-en="PID vs. mechanical and electrical variables">เปรียบเทียบ PID กับตัวแปรทางกลและไฟฟ้า</b></a></div>
 </div>
 </section>
 
 <section id="analogy" class="page">
-<div class="inner-hero"><div class="wrap"><nav class="crumb" aria-label="breadcrumb"><a href="#story" data-go="story" data-en="PID learning media">สื่อการเรียนรู้ PID</a><i>›</i><span data-en="Circuit analogy">เทียบกับวงจร</span></nav><span class="kicker" data-en="Part 3 · PID Control × ship docking">ตอนที่ 3 · PID Control × เทียบท่าเรือ</span><h1 data-en="m, b, k vs. R, L, C vs. Kp, Ki, Kd">เทียบ m, b, k และ R, L, C และ Kp, Ki, Kd</h1><p data-en="A ship with mass and water drag is a mass–damper–spring system, just like an RLC circuit. The controller does not change the ship; it adds virtual parts.">เรือที่มีมวลและถูกน้ำต้านเป็นระบบ มวล–ตัวหน่วง–สปริง เหมือนวงจร RLC ตัวควบคุมไม่ได้เปลี่ยนเรือ แต่เติมชิ้นส่วนเสมือนเข้าไป.</p></div></div>
+<div class="inner-hero"><div class="wrap"><nav class="crumb" aria-label="breadcrumb"><a href="#story" data-go="story" data-en="PID learning media">สื่อการเรียนรู้ PID</a><i>›</i><span data-en="PID vs. mechanical and electrical variables">เปรียบเทียบ PID กับตัวแปรทางกลและไฟฟ้า</span></nav><span class="kicker" data-en="Part 3 · PID Control × ship docking">ตอนที่ 3 · PID Control × เทียบท่าเรือ</span><h1 data-en="Mechanical, electrical and PID variables compared">เปรียบเทียบตัวแปรทางกล ไฟฟ้า และ PID</h1><p data-en="A ship with mass and water drag is a mass–damper–spring system, just like an RLC circuit. The controller does not change the ship; it adds virtual parts.">เรือที่มีมวลและถูกน้ำต้านเป็นระบบ มวล–ตัวหน่วง–สปริง เหมือนวงจร RLC ตัวควบคุมไม่ได้เปลี่ยนเรือ แต่เติมชิ้นส่วนเสมือนเข้าไป.</p></div></div>
 <div class="wrap pbody"><div class="readbox">
   <div class="tablewrap">
     <table class="cmp">
-      <thead><tr><th>คือ</th><th>เรือ</th><th>วงจร</th><th>ตัวควบคุม</th></tr></thead>
+      <thead><tr><th data-en="Role">บทบาท</th><th data-en="Mechanical (ship): m, b, k">ทางกล (เรือ): m, b, k</th><th data-en="Electrical (RLC circuit): L, R, C">ไฟฟ้า (วงจร RLC): L, R, C</th><th data-en="PID controller: Kp, Ki, Kd">ตัวควบคุม PID: Kp, Ki, Kd</th></tr></thead>
       <tbody>
         <tr><th scope="row">มวล</th><td><span class="lbl">เรือ</span><span class="big">m</span></td><td><span class="lbl">วงจร</span><span class="big">L</span></td><td class="none"><span class="lbl">ตัวควบคุม</span>ไม่มี</td></tr>
         <tr class="rd"><th scope="row">ตัวหน่วง (damper)</th><td><span class="lbl">เรือ</span><span class="big">b</span></td><td><span class="lbl">วงจร</span><span class="big">R</span></td><td><span class="lbl">ตัวควบคุม</span><span class="kk kd">Kd</span> เพิ่ม b</td></tr>
@@ -1201,7 +1201,7 @@ svg.bd .bv{font-size:16px}
       <details><summary data-en="Keep raising Ki. Will the offset surely go away?">ถ้าเพิ่ม Ki ไปเรื่อย ๆ ค่าค้างจะหายแน่ไหม</summary><p data-en="No. A small Ki removes the offset, but I keeps the force it has accumulated after the ship arrives, so it pushes the ship past the berth. Past the limit (b+Kd)·Kp > m·Ki the system becomes unstable and the ship swings with growing size.">ไม่แน่ Ki น้อยช่วยกำจัดค่าค้างได้ แต่แรงที่ I สะสมไว้ยังเหลือตอนเรือถึงท่า จึงดันเรือเลยท่า ถ้า Ki เกินเงื่อนไข (b+Kd)·Kp > m·Ki ระบบจะไม่เสถียร เรือแกว่งใหญ่ขึ้นเรื่อย ๆ</p></details>
       <details><summary data-en="Double the ship mass but keep Kp and Kd. Does the offset change? Does the swing change?">เพิ่มมวลเรือเป็น 2 เท่า แต่คง Kp, Kd เดิม ค่าค้างเปลี่ยนไหม การแกว่งเปลี่ยนไหม</summary><p data-en="The offset does not change, because it is d/Kp and mass is not in it. The swing gets worse: a heavier ship has more inertia, so ζ falls and it overshoots more. Raise Kd to compensate.">ค่าค้างไม่เปลี่ยน เพราะเท่ากับ d/Kp ซึ่งไม่มีมวลอยู่ในสูตร แต่การแกว่งแย่ลง เรือที่หนักขึ้นมีแรงเฉื่อยมากขึ้น ζ จึงลดลงและเรือเลยท่ามากขึ้น แก้ได้โดยเพิ่ม Kd</p></details>
     </div>
-<div class="pager"><a href="#analogy" class="pg prev" data-go="analogy"><small data-en="Previous">ก่อนหน้า</small><b data-en="Circuit analogy">เทียบกับวงจร</b></a><a href="#lab" class="pg next" data-go="lab"><small data-en="Back to">กลับไปที่</small><b data-en="Lab">ห้องทดลอง</b></a></div>
+<div class="pager"><a href="#analogy" class="pg prev" data-go="analogy"><small data-en="Previous">ก่อนหน้า</small><b data-en="PID vs. mechanical and electrical variables">เปรียบเทียบ PID กับตัวแปรทางกลและไฟฟ้า</b></a><a href="#lab" class="pg next" data-go="lab"><small data-en="Back to">กลับไปที่</small><b data-en="Lab">ห้องทดลอง</b></a></div>
 </div></div>
 </section>
 
