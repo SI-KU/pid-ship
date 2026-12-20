@@ -193,6 +193,33 @@ td.pcell { color: var(--pc); font-weight: 600; } td.icell { color: var(--ic); fo
 .missions li { counter-increment: m; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 14px 62px; position: relative; }
 .missions li::before { content: counter(m); position: absolute; left: 16px; top: 14px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--paper); font: 600 1rem/1 var(--font-display); }
 .missions p { margin: 0 0 8px; max-width: none; }
+
+/* top menu */
+.topnav{position:sticky;top:0;z-index:70;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.14);box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.navin{display:flex;align-items:center;gap:12px;min-height:52px;position:relative}
+.topnav .fixbar{position:static;margin-left:auto;right:auto;flex:0 0 auto}
+.navlinks{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex:1 1 auto;min-width:0}
+.navlinks a{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:9px;color:rgba(255,255,255,.82);text-decoration:none;font:600 .92rem/1.2 var(--font-body);white-space:nowrap}
+.navlinks a i{font:700 .75rem/1 var(--font-display);font-style:normal;width:1.6em;height:1.6em;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);color:#fff}
+.navlinks a:hover{background:rgba(255,255,255,.1);color:#fff}
+.navlinks a.on{background:var(--ac);color:#fff}
+.navlinks a.on i{background:rgba(255,255,255,.28)}
+.navlinks a:focus-visible,.navbtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.navbtn{display:none;align-items:center;gap:8px;cursor:pointer;font:600 .9rem/1 var(--font-body);color:#fff;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.3);border-radius:10px;padding:9px 12px}
+.navbtn .bars{width:16px;height:2px;background:#fff;position:relative;display:block;box-shadow:0 5px 0 #fff,0 -5px 0 #fff}
+.topnav .navbtn,.topnav .navbtn:hover,.topnav .navbtn:active,.topnav .navbtn:focus,.topnav .navbtn[aria-expanded]{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.35);box-shadow:none;transform:none}
+.topnav .navbtn[aria-expanded="true"]{background:var(--ac);border-color:var(--ac)}
+section[id]{scroll-margin-top:64px}
+@media (max-width:860px){
+  .navbtn{display:inline-flex}
+  .navlinks{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:2px;padding:8px 12px 12px;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.14);box-shadow:0 12px 20px rgba(0,0,0,.35);max-height:calc(100vh - 60px);overflow:auto}
+  .navlinks.open{display:flex}
+  .navlinks a{padding:12px 12px;font-size:1rem;white-space:normal}
+  .navin{gap:8px}
+  .topnav .fixbar{gap:6px}
+  .topnav .langbtn,.topnav .themebtn{padding:8px 9px;font-size:.78rem}
+}
+@media (max-width:360px){.navbtn span:last-child{display:none}.navbtn{padding:9px 10px}}
 .tryit{margin-top:28px}
 .thinks{display:grid;gap:8px;margin-top:8px}
 .thinks details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
@@ -407,7 +434,7 @@ footer{background:var(--navy);color:#cfd6f3}
   #bdRot:checked ~ .lightbox .lbbox{height:calc(100vh - 140px)}
   #bdRot:checked ~ .lightbox .lbbox svg.bd{position:absolute;top:0;left:calc(50% + (100vh - 140px) * 0.205);width:calc(100vh - 140px);transform-origin:0 0;transform:rotate(90deg)}
 }
-@media (max-width:700px){header.hero{padding-top:64px!important}}
+
 .cmp .lbl{display:none}
 .eqs .eqnote{display:block;margin-top:6px;font:400 .9rem/1.5 var(--font-body);color:var(--ink-2)}
 .zlist{display:grid;gap:6px;margin:10px 0 0;padding:0;list-style:none}
@@ -661,9 +688,21 @@ svg.bd .bv{font-size:16px}
 <noscript><style>.langbtn{display:none!important}.hud,.shiptag,.modebar,.zoombar{display:none!important}</style></noscript>
 </head>
 <body>
-<input type="checkbox" id="themeToggle" aria-label="สลับโหมดสว่าง/มืด"><div class="fixbar"><button type="button" class="langbtn" id="langBtn" aria-label="Language"><span data-l="th" class="on">ไทย</span><span data-l="en">EN</span></button><label class="themebtn" for="themeToggle">◐ สว่าง / มืด</label></div>
+
 <noscript><div class="nojs"><b>หน้านี้ต้องเปิดด้วยเบราว์เซอร์เพื่อให้อนิเมชั่นและกราฟทำงาน</b><br>ตัวดูไฟล์ในแอป Google Drive ไม่รองรับ วิธีเปิด: กดดาวน์โหลดไฟล์ (หรือเมนู ⋮ → เปิดด้วย → Chrome) แล้วเปิดไฟล์ <code>PID-ship.html</code> ต้องต่ออินเทอร์เน็ต</div></noscript>
 
+<nav class="topnav" aria-label="เมนู">
+  <div class="wrap navin">
+    <button type="button" class="navbtn" id="navBtn" aria-expanded="false" aria-controls="navLinks"><span class="bars" aria-hidden="true"></span><span data-en="Menu">เมนู</span></button>
+    <ul class="navlinks" id="navLinks">
+      <li><a href="#story" data-sec="story"><i>1</i><span data-en="Variables">ระบบและตัวแปร</span></a></li>
+      <li><a href="#pid3" data-sec="pid3"><i>2</i><span data-en="P · I · D">P · I · D</span></a></li>
+      <li><a href="#lab" data-sec="lab"><i>3</i><span data-en="Lab">ห้องทดลอง</span></a></li>
+      <li><a href="#analogy" data-sec="analogy"><i>4</i><span data-en="Circuit analogy">เทียบกับวงจร</span></a></li>
+    </ul>
+    <div class="fixbar"><button type="button" class="langbtn" id="langBtn" aria-label="Language"><span data-l="th" class="on">ไทย</span><span data-l="en">EN</span></button><input type="checkbox" id="themeToggle" aria-label="สลับโหมดสว่าง/มืด"><label class="themebtn" for="themeToggle">◐ สว่าง / มืด</label></div>
+  </div>
+</nav>
 <header class="hero">
   <div class="wrap">
     <div class="kicker">ระบบควบคุม · บทเรียนเชิงโต้ตอบ</div>
@@ -2243,6 +2282,23 @@ svg.bd .bv{font-size:16px}
   })();
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") { var c = $("bdLB"); if (c && c.checked) c.checked = false; } });
   requestAnimationFrame(frame);
+})();
+
+(function(){
+  var nb=document.getElementById("navBtn"),nl=document.getElementById("navLinks");
+  if(!nb||!nl)return;
+  function close(){nl.classList.remove("open");nb.setAttribute("aria-expanded","false")}
+  nb.addEventListener("click",function(e){e.stopPropagation();var o=nl.classList.toggle("open");nb.setAttribute("aria-expanded",o?"true":"false")});
+  nl.addEventListener("click",function(e){if(e.target.closest("a"))close()});
+  document.addEventListener("click",function(e){if(!e.target.closest(".topnav"))close()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
+  var links={};[].forEach.call(nl.querySelectorAll("a[data-sec]"),function(a){links[a.getAttribute("data-sec")]=a});
+  function spy(){
+    var y=window.innerHeight*0.35,cur=null;
+    Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=y)cur=id});
+    Object.keys(links).forEach(function(id){links[id].classList.toggle("on",id===cur)});
+  }
+  window.addEventListener("scroll",spy,{passive:true});window.addEventListener("resize",spy);spy();
 })();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
