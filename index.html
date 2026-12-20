@@ -24,7 +24,7 @@
   --btn-bg:#fbfaf6; --btn-fg:#16214f; --btn-bd:#566091; --navy: #1b2a63;
   --navy-2: #121c46;
   --key: #fbfaf6;
-  --pc: #e5560b;
+  --pc: #e5560b; --ac: #7b1e2b;
   --ic: #1f8556;
   --dc: #2a5bd7;
   --good: #1a7f4b;
@@ -38,14 +38,14 @@
   :root:not([data-theme="light"]) {
     --paper: #050818; --card: #0d1538; --ink: #ffffff; --ink-2: #a9b3da; --line: #2b3a7a;
     --sea: #0f1a4d; --sea-2: #1d2c7a; --quay: #3a4a85; --hull: #d6dcf5; --btn-bg:#223070; --btn-fg:#f4f1e8; --btn-bd:#4a5cb0; --navy: #040716; --navy-2: #02040c; --key: #f4f1e8;
-    --pc: #ff8a3d; --ic: #4fd08f; --dc: #86a6ff; --good: #4fd08f; --bad: #ff8a7a;
+    --pc: #ff8a3d; --ac: #b23a4c; --ic: #4fd08f; --dc: #86a6ff; --good: #4fd08f; --bad: #ff8a7a;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --paper: #050818; --card: #0d1538; --ink: #ffffff; --ink-2: #a9b3da; --line: #2b3a7a;
   --sea: #0f1a4d; --sea-2: #1d2c7a; --quay: #3a4a85; --hull: #d6dcf5; --btn-bg:#223070; --btn-fg:#f4f1e8; --btn-bd:#4a5cb0; --navy: #040716; --navy-2: #02040c; --key: #f4f1e8;
-  --pc: #ff8a3d; --ic: #4fd08f; --dc: #86a6ff; --good: #4fd08f; --bad: #ff8a7a;
+  --pc: #ff8a3d; --ac: #b23a4c; --ic: #4fd08f; --dc: #86a6ff; --good: #4fd08f; --bad: #ff8a7a;
   color-scheme: dark;
 }
 
@@ -193,6 +193,11 @@ td.pcell { color: var(--pc); font-weight: 600; } td.icell { color: var(--ic); fo
 .missions li { counter-increment: m; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 14px 62px; position: relative; }
 .missions li::before { content: counter(m); position: absolute; left: 16px; top: 14px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--paper); font: 600 1rem/1 var(--font-display); }
 .missions p { margin: 0 0 8px; max-width: none; }
+.tryit{margin-top:28px}
+.thinks{display:grid;gap:8px;margin-top:8px}
+.thinks details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.thinks summary{cursor:pointer;font-weight:600;line-height:1.5}
+.thinks details p{margin:8px 0 0;max-width:none;color:var(--ink-2);line-height:1.7}
 details { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin-bottom: 10px; }
 summary { cursor: pointer; font-weight: 600; }
 details p { margin: 10px 0 0; }
@@ -344,18 +349,18 @@ svg.bd .fb{font:500 12px var(--font-body);fill:var(--ink-2)}
 .nojs{padding-top:64px!important;background:#fff3cd;color:#4a3500;border-bottom:3px solid #f0b429;padding:14px 18px;font:500 1rem/1.6 sans-serif}.nojs code{background:rgba(0,0,0,.08);padding:1px 5px;border-radius:4px}.nojs-img{display:block;width:100%;height:auto}
 
 /* ---- keyboard theme: navy / white / orange ---- */
-header.hero{background:linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%);border-bottom:6px solid var(--pc);color:#fff}
+header.hero{background:linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%);border-bottom:6px solid var(--ac);color:#fff}
 header.hero h1{color:#fff}
 header.hero .kicker{color:#ffb27a}
 header.hero .lead{color:rgba(255,255,255,.82)}
 .tag{background:var(--key);box-shadow:0 3px 0 rgba(0,0,0,.28);border-radius:12px}
-.sec-head .num{display:inline-block;background:var(--pc);color:#fff;padding:5px 10px;border-radius:7px;box-shadow:0 2px 0 rgba(0,0,0,.25);letter-spacing:.06em}
+.sec-head .num{display:inline-block;background:var(--ac);color:#fff;padding:5px 10px;border-radius:7px;box-shadow:0 2px 0 rgba(0,0,0,.25);letter-spacing:.06em}
 h2{color:var(--ink)}
 button{background:var(--btn-bg);border:1.5px solid var(--btn-bd);border-bottom-width:4px;border-radius:9px;color:var(--btn-fg)}
 button:hover{filter:brightness(1.08);border-color:var(--pc)}
 button:active{transform:translateY(2px);border-bottom-width:2px}
 button.primary,button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy-2)}
-.presets button[aria-pressed="true"],.seg button[aria-pressed="true"]{background:var(--pc);border-color:#9c3a05;color:#fff}
+.presets button[aria-pressed="true"],.seg button[aria-pressed="true"]{background:var(--ac);border-color:color-mix(in srgb,var(--ac) 70%,#000);color:#fff}
 #btn-play{background:var(--navy);color:#fff;border-color:var(--navy-2)}
 .phase{border-top-width:6px;box-shadow:0 3px 0 rgba(22,33,79,.12)}
 .formula{border-left:6px solid var(--pc)}
@@ -369,8 +374,8 @@ footer{background:var(--navy);color:#cfd6f3}
 .fixbar{position:absolute;top:10px;right:10px;z-index:60;display:flex;gap:8px;align-items:center}.langbtn{cursor:pointer;font:600 .85rem/1 var(--font-body);background:var(--btn-bg);color:var(--btn-fg);border:1.5px solid var(--btn-bd);border-bottom-width:4px;border-radius:10px;padding:8px 10px;box-shadow:0 2px 8px rgba(0,0,0,.25);user-select:none}.langbtn:active{transform:translateY(2px);border-bottom-width:2px}.langbtn span{padding:2px 6px;border-radius:6px}.langbtn span.on{background:var(--pc);color:#fff}.themebtn{cursor:pointer;font:600 .85rem/1 var(--font-body);background:var(--btn-bg);color:var(--btn-fg);border:1.5px solid var(--btn-bd);border-bottom-width:4px;border-radius:10px;padding:8px 12px;box-shadow:0 2px 8px rgba(0,0,0,.25);user-select:none}
 .themebtn:active{transform:translateY(2px);border-bottom-width:2px}
 #themeToggle:focus-visible + .themebtn{outline:3px solid var(--pc);outline-offset:2px}
-@media (prefers-color-scheme: light){:root:has(#themeToggle:checked){--paper: #050818; --card: #0d1538; --ink: #ffffff; --ink-2: #a9b3da; --line: #2b3a7a; --sea: #0f1a4d; --sea-2: #1d2c7a; --quay: #3a4a85; --hull: #d6dcf5; --btn-bg:#223070; --btn-fg:#f4f1e8; --btn-bd:#4a5cb0; --navy: #040716; --navy-2: #02040c; --key: #f4f1e8; --pc: #ff8a3d; --ic: #4fd08f; --dc: #86a6ff; --good: #4fd08f; --bad: #ff8a7a; color-scheme: dark;}}
-@media (prefers-color-scheme: dark){:root:has(#themeToggle:checked){--paper: #fffdf6; --card: #ffffff; --ink: #16214f; --ink-2: #566091; --line: #d4cfbd; --sea: #e4e9f6; --sea-2: #c4cfec; --quay: #9aa3bd; --hull: #1b2a63; --btn-bg:#fbfaf6; --btn-fg:#16214f; --btn-bd:#566091; --navy: #1b2a63; --navy-2: #121c46; --key: #fbfaf6; --pc: #e5560b; --ic: #1f8556; --dc: #2a5bd7; --good: #1a7f4b; --bad: #b42318; color-scheme: light;}}
+@media (prefers-color-scheme: light){:root:has(#themeToggle:checked){--paper: #050818; --card: #0d1538; --ink: #ffffff; --ink-2: #a9b3da; --line: #2b3a7a; --sea: #0f1a4d; --sea-2: #1d2c7a; --quay: #3a4a85; --hull: #d6dcf5; --btn-bg:#223070; --btn-fg:#f4f1e8; --btn-bd:#4a5cb0; --navy: #040716; --navy-2: #02040c; --key: #f4f1e8; --pc: #ff8a3d; --ac: #b23a4c; --ic: #4fd08f; --dc: #86a6ff; --good: #4fd08f; --bad: #ff8a7a; color-scheme: dark;}}
+@media (prefers-color-scheme: dark){:root:has(#themeToggle:checked){--paper: #fffdf6; --card: #ffffff; --ink: #16214f; --ink-2: #566091; --line: #d4cfbd; --sea: #e4e9f6; --sea-2: #c4cfec; --quay: #9aa3bd; --hull: #1b2a63; --btn-bg:#fbfaf6; --btn-fg:#16214f; --btn-bd:#566091; --navy: #1b2a63; --navy-2: #121c46; --key: #fbfaf6; --pc: #e5560b; --ac: #7b1e2b; --ic: #1f8556; --dc: #2a5bd7; --good: #1a7f4b; --bad: #b42318; color-scheme: light;}}
 .bdwrap{scrollbar-width:auto;scrollbar-color:var(--pc) var(--sea)}.bdwrap::-webkit-scrollbar{height:10px}.bdwrap::-webkit-scrollbar-thumb{background:var(--pc);border-radius:6px}.bdwrap::-webkit-scrollbar-track{background:var(--sea)}
 .bdhint{display:none;font-size:.82rem;color:var(--ink-2);margin:6px 0 0}
 @media (max-width:820px){.bdhint{display:none}svg.bd{min-width:0!important}.bdwrap{overflow:hidden;padding:8px}}
@@ -978,6 +983,22 @@ svg.bd .bv{font-size:16px}
           </ul>
         </details>
 </div>
+  <div class="tryit">
+    <h3 class="gh" data-en="Try it">ลองทำ</h3>
+    <ol class="missions">
+      <li><p><b data-en="Predict first">ทำนายก่อนกด</b> <span data-en="Kp = 0.2 with a 0.5 kN current: how many metres from the berth will the ship stay? Then press start and check.">Kp = 0.2 มีกระแส 0.5 kN เรือจะค้างห่างท่ากี่เมตร แล้วกดเริ่มดู</span></p><button type="button" data-preset="p" data-en="Set it up">ตั้งค่า</button></li>
+      <li><p><b data-en="Tune in order">เรียงลำดับปรับ</b> <span data-en="Start from Kp, add Kd until the swing stops, then add a little Ki until the ship settles within ±2 m in 60 s with at most 5 m overshoot.">เริ่มจาก Kp เพิ่ม Kd จนหยุดแกว่ง แล้วเพิ่ม Ki เล็กน้อยจนเรือนิ่งใน ±2 ม. ภายใน 60 วิ และเลยท่าไม่เกิน 5 ม.</span></p><button type="button" data-preset="p" data-en="Start from P">เริ่มจาก P</button></li>
+      <li><p><b data-en="Challenge">โจทย์ท้าทาย</b> <span data-en="Current 2 kN and ship mass 30 t: tune it to meet both targets.">แรงรบกวน 2 kN มวลเรือ 30 ตัน ปรับให้ผ่านทั้งสองเป้าหมาย</span></p><button type="button" id="btn-hard" data-en="Set the challenge">ตั้งโจทย์</button></li>
+    </ol>
+    <h3 class="gh" data-en="Think about it">ชวนคิด</h3>
+    <p class="hint" data-en="Think first, try it in the lab, then open the answer.">คิดก่อน ลองในห้องทดลอง แล้วค่อยเปิดดูเฉลย</p>
+    <div class="thinks">
+      <details><summary data-en="If Kp is set very high, will the ship dock faster? What stops it from simply working?">ถ้าตั้ง Kp สูงมาก ๆ เรือจะเข้าท่าเร็วขึ้นไหม อะไรที่ทำให้วิธีนี้ไม่ได้ผลอย่างที่คิด</summary><p data-en="Only up to a point. Thrust is capped at 5 kN, so a larger Kp cannot push harder when the ship is far away. Near the berth a large Kp pulls hard while the only braking is the water drag b, so ζ falls and the ship overshoots and swings for a long time.">ได้เร็วขึ้นแค่ระดับหนึ่ง เพราะแรงขับถูกจำกัดที่ 5 kN เรือที่ยังอยู่ไกลจึงไม่ได้รับแรงเพิ่ม แต่ตอนเข้าใกล้ท่า Kp สูงจะดึงแรง ขณะที่ตัวเบรกมีแค่แรงต้านน้ำ b ค่า ζ จึงลดลง เรือเลยท่าและแกว่งนาน</p></details>
+      <details><summary data-en="The ship sits still 2.5 m from the berth under P only. How much force is D adding right now, and why?">เรือหยุดนิ่งห่างท่า 2.5 ม. ใต้ P อย่างเดียว ตอนนี้ D ออกแรงเท่าไร เพราะอะไร</summary><p data-en="Zero. D responds to speed, and a stopped ship has v = 0. That is why D cannot remove the offset: it only helps while the ship is moving.">ศูนย์ เพราะ D ตอบสนองต่อความเร็ว และเรือที่หยุดนิ่งมี v = 0 จึงแก้ค่าค้างไม่ได้ D ช่วยเฉพาะตอนเรือกำลังเคลื่อนที่</p></details>
+      <details><summary data-en="Keep raising Ki. Will the offset surely go away?">ถ้าเพิ่ม Ki ไปเรื่อย ๆ ค่าค้างจะหายแน่ไหม</summary><p data-en="No. A small Ki removes the offset, but I keeps the force it has accumulated after the ship arrives, so it pushes the ship past the berth. Past the limit (b+Kd)·Kp > m·Ki the system becomes unstable and the ship swings with growing size.">ไม่แน่ Ki น้อยช่วยกำจัดค่าค้างได้ แต่แรงที่ I สะสมไว้ยังเหลือตอนเรือถึงท่า จึงดันเรือเลยท่า ถ้า Ki เกินเงื่อนไข (b+Kd)·Kp > m·Ki ระบบจะไม่เสถียร เรือแกว่งใหญ่ขึ้นเรื่อย ๆ</p></details>
+      <details><summary data-en="Double the ship mass but keep Kp and Kd. Does the offset change? Does the swing change?">เพิ่มมวลเรือเป็น 2 เท่า แต่คง Kp, Kd เดิม ค่าค้างเปลี่ยนไหม การแกว่งเปลี่ยนไหม</summary><p data-en="The offset does not change, because it is d/Kp and mass is not in it. The swing gets worse: a heavier ship has more inertia, so ζ falls and it overshoots more. Raise Kd to compensate.">ค่าค้างไม่เปลี่ยน เพราะเท่ากับ d/Kp ซึ่งไม่มีมวลอยู่ในสูตร แต่การแกว่งแย่ลง เรือที่หนักขึ้นมีแรงเฉื่อยมากขึ้น ζ จึงลดลงและเรือเลยท่ามากขึ้น แก้ได้โดยเพิ่ม Kd</p></details>
+    </div>
+  </div>
 </section>
 
 <section id="analogy">
@@ -1010,18 +1031,7 @@ svg.bd .bv{font-size:16px}
 
 </section>
 
-<section id="missions">
-  <div class="sec-head"><span class="num">ตอนที่ 5</span><h2>ลองทำ</h2></div>
-  <ol class="missions">
-    <li><p><b>ทำนายก่อนกด</b> Kp = 0.2 มีกระแส 0.5 kN เรือจะค้างห่างท่ากี่เมตร แล้วกดเริ่มดู</p><button type="button" data-preset="p">ตั้งค่า</button></li>
-    <li><p><b>เรียงลำดับปรับ</b> เริ่มจาก Kp เพิ่ม Kd จนหยุดแกว่ง แล้วเพิ่ม Ki เล็กน้อยจนเรือนิ่งใน ±2 ม. ภายใน 60 วิ และเลยท่าไม่เกิน 5 ม.</p><button type="button" data-preset="p">เริ่มจาก P</button></li>
-    <li><p><b>โจทย์ท้าทาย</b> แรงรบกวน 2 kN มวลเรือ 30 ตัน ปรับให้ผ่านทั้งสองเป้าหมาย</p><button type="button" id="btn-hard">ตั้งโจทย์</button></li>
-  </ol>
-  <h3 style="margin:28px 0 10px">ตรวจความเข้าใจ</h3>
-  <details><summary>ทำไม P อย่างเดียวจึงค้างห่างท่าเมื่อมีกระแส</summary><p>เมื่อเรือนิ่ง แรงขับมีแค่ Kp × e จึงต้องมี e = d/Kp เหลืออยู่จึงจะสู้กระแส d ได้พอดี</p></details>
-  <details><summary>ทำไม D แก้ค่าค้างไม่ได้</summary><p>เรือนิ่งแล้วความเร็วเป็นศูนย์ แรงจาก D จึงเป็นศูนย์ D ช่วยเฉพาะตอนเรือเคลื่อนที่</p></details>
-  <details><summary>ทำไม Ki มากไปทำให้เรือแกว่งวน</summary><p>ค่าที่ I สะสมไว้ยังเหลืออยู่ตอนเรือถึงท่า จึงดันเรือเลย แล้วต้องใช้เวลาไถ่ถอน Ki ยิ่งมาก ยิ่งแรง</p></details>
-</section>
+
 
 </main>
 
@@ -1037,7 +1047,7 @@ svg.bd .bv{font-size:16px}
   <canvas id="chart-big" data-h="420" role="img" aria-label="กราฟขยาย"></canvas>
   <p class="zh">ล้อเมาส์ = ซูมเวลา · Shift + ล้อ = ซูมแนวตั้ง · ลาก = เลื่อน · ดับเบิลคลิก = รีเซ็ต · ชี้เพื่ออ่านค่า · กด Esc เพื่อปิด</p>
 </dialog>
-<footer><div class="wrap"><p data-en="Model: m·dv/dt = u − b·v − d and dx/dt = v, integrated numerically every 0.01 s. Thrust u is limited to ±5 kN, the I term has anti-windup, and the D term is computed directly from ship speed. Values are illustrative units for teaching.">แบบจำลอง: m·dv/dt = u − b·v − d และ dx/dt = v อินทิเกรตเชิงตัวเลขทุก 0.01 วินาที แรงขับ u จำกัด ±5 kN มี anti-windup ที่เทอม I ส่วนเทอม D คำนวณจากความเร็วเรือโดยตรง ตัวเลขเป็นหน่วยสมมติเพื่อการสอน</p><p data-en="Checked against theory: the offset under P is d/Kp; the overshoot of the PD system matches the ζ formula when thrust is not saturated; and with I, the stability condition is (b+Kd)·Kp > m·Ki.">ตรวจกับทฤษฎีแล้ว: ระยะค้างของ P = d/Kp · %เลยท่าของระบบ PD ตรงกับสูตรของ ζ เมื่อแรงขับไม่เต็มกำลัง · เงื่อนไขเสถียรเมื่อมี I คือ (b+Kd)·Kp > m·Ki</p></div></footer>
+
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
