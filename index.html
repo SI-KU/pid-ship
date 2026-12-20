@@ -535,16 +535,20 @@ svg.bd .bv{font-size:16px}
 .howto .n{flex:0 0 1.7em;height:1.7em;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 .85rem/1 var(--font-display)}
 .simcard{padding:0!important;overflow:hidden;margin:0!important}
 .simleg{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line)}
-.lgs{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem;line-height:1.35;color:var(--ink-2);flex:1 1 520px}
+.lgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px 14px;flex:1 1 100%}
+.lgi{display:flex;gap:8px;align-items:flex-start;font-size:.82rem;line-height:1.35;color:var(--ink-2);min-width:0}
+.lgi>i:first-child,.lgi>.dot:first-child{margin-top:4px}
+.lgt b{display:block;color:var(--ink);font-weight:600}
+.lgt small{display:block;font-size:.78rem;color:var(--ink-2)}
 .lgs>span{display:inline-flex;align-items:center;gap:6px}
 .lgs em{font-style:normal}
-.lgs .ln{display:inline-block;width:22px;border-top:3px solid var(--ink)}
+.lgs .ln{display:inline-block;flex:0 0 22px;width:22px;border-top:3px solid var(--ink)}
 .lgs .ln.dash{border-top:3px dashed var(--good)}
-.lgs .band{display:inline-block;width:16px;height:12px;border-radius:2px;background:rgba(22,122,80,.28)}
-.lgs .carr{display:inline-block;width:20px;height:0;border-top:4px solid #35b8e8;position:relative}
+.lgs .band{display:inline-block;flex:0 0 18px;width:18px;height:12px;border-radius:2px;background:color-mix(in srgb,var(--good) 38%,transparent);border:1.5px solid var(--good)}
+.lgs .carr{display:inline-block;flex:0 0 20px;width:20px;height:0;border-top:4px solid #35b8e8;position:relative}
 .lgs .carr::after{content:"";position:absolute;right:-3px;top:-8px;border-left:8px solid #35b8e8;border-top:6px solid transparent;border-bottom:6px solid transparent}
 .lgs .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:-3px}
-.simleg .labbar{margin:0;flex-wrap:nowrap}
+.simleg .labbar{margin:0;flex-wrap:nowrap;margin-left:auto}
 .simrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:12px 14px;align-items:stretch}
 .simrow>.dscene{margin:0}
 .simrow .chart-main{margin:0!important;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-sizing:border-box;min-width:0}
@@ -586,6 +590,29 @@ svg.bd .bv{font-size:16px}
   .sumstrip>div>span{font-size:.72rem}.sumstrip b{font-size:1rem}
 }
 @media (max-width:640px){.ctl-pid,.advgrid{grid-template-columns:minmax(0,1fr)}.sumstrip>div{padding:8px 4px}}
+
+/* ---- ตอนที่ 4: เทียบตัวแปรและสมการ ---- */
+.qlist{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:10px 0 6px}
+.eqx{display:grid;gap:12px;margin-top:10px}
+.eqcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.eqtitle{font:600 .98rem/1.35 var(--font-display);margin-bottom:10px}
+.eqrow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 10px}
+.eqrow>i{font:500 1.5rem/1.6 var(--font-mono);font-style:normal;color:var(--ink-2);padding-top:2px}
+.eqrow .tm{flex:1 1 150px;min-width:130px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.eqrow .tm code{display:block;font:600 1.18rem/1.5 var(--font-mono);color:var(--ink);white-space:normal}
+.eqrow .tm small{display:block;margin-top:4px;font-size:.82rem;line-height:1.45;color:var(--ink-2)}
+.eqrow .tm .kk{font-size:1em}
+.eqnote2{margin:10px 0 0;font-size:.9rem;line-height:1.55;color:var(--ink-2)}
+.scrollx{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0 14px}
+.cmp2{min-width:760px;width:100%;border-collapse:collapse;font-size:.93rem;line-height:1.5}
+.cmp2 th,.cmp2 td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cmp2 thead th{background:var(--paper);font:600 .85rem/1.3 var(--font-display)}
+.cmp2 tbody th{background:var(--paper);width:19%}
+.cmp2 tbody th .big{font:600 1.25rem/1.3 var(--font-display)}
+.cmp2 tbody th small{display:block;font:400 .8rem/1.4 var(--font-body);color:var(--ink-2)}
+.cmp2 td.v{font-family:var(--font-mono);white-space:nowrap}
+.cmp2 tr:last-child th,.cmp2 tr:last-child td{border-bottom:0}
+.cmp2 td span[id^=c-L],.cmp2 td span[id^=c-R],.cmp2 td span[id^=c-C]{font-family:var(--font-mono);font-weight:600}
 </style>
 <noscript><style>.langbtn{display:none!important}.hud,.shiptag,.modebar,.zoombar{display:none!important}</style></noscript>
 </head>
@@ -688,11 +715,11 @@ svg.bd .bv{font-size:16px}
   <div class="panel simcard">
     <div class="simleg">
       <div class="lgs" aria-label="สัญลักษณ์">
-        <span><i class="ln"></i><em data-en="Distance remaining e (graph)">ระยะที่เหลือถึงจุดจอด e (กราฟ)</em></span>
-        <span><i class="ln dash"></i><em data-en="Berth, e = 0">จุดจอด e = 0</em></span>
-        <span><i class="band"></i><em data-en="Berth zone ±2 m">กรอบจอด ±2 ม.</em></span>
-        <span><i class="carr"></i><em data-en="Current d (arrows on the water)">กระแสน้ำ d (ลูกศรบนผิวน้ำ)</em></span>
-        <span><i class="dot" style="background:var(--pc)"></i><i class="dot" style="background:var(--ic)"></i><i class="dot" style="background:var(--dc)"></i><em data-en="Thrust u (arrow on the ship, coloured by the leading term P · I · D)">แรงขับ u (ลูกศรบนเรือ สีตามเทอมที่คุมอยู่ P · I · D)</em></span>
+        <span class="lgi"><i class="ln"></i><span class="lgt"><b data-en="Distance remaining e">ระยะที่เหลือ e</b><small data-en="the graph line; the closer to 0, the closer to the berth">เส้นในกราฟ ยิ่งใกล้ 0 ยิ่งใกล้ท่า</small></span></span>
+        <span class="lgi"><i class="ln dash"></i><span class="lgt"><b data-en="Berth, e = 0">จุดจอด e = 0</b><small data-en="dashed green line, the ship's target">เส้นประเขียว เป้าหมายของเรือ</small></span></span>
+        <span class="lgi"><i class="band"></i><span class="lgt"><b data-en="Berth zone ±2 m">กรอบจอด ±2 ม.</b><small data-en="green band; inside it = docked">แถบเขียว เรืออยู่ในแถบนี้ = เข้าท่า</small></span></span>
+        <span class="lgi"><i class="carr"></i><span class="lgt"><b data-en="Current d">กระแสน้ำ d</b><small data-en="blue arrows on the water, showing which way it pushes">ลูกศรฟ้าบนผิวน้ำ ชี้ทางที่กระแสผลักเรือ</small></span></span>
+        <span class="lgi"><i class="dot" style="background:var(--pc)"></i><i class="dot" style="background:var(--ic)"></i><i class="dot" style="background:var(--dc)"></i><span class="lgt"><b data-en="Thrust u">แรงขับ u</b><small data-en="arrow on the ship; its colour is the leading term: orange P, green I, blue D">ลูกศรบนเรือ สีบอกเทอมที่คุมอยู่ ส้ม P · เขียว I · น้ำเงิน D</small></span></span>
       </div>
       <div class="labbar">
       <button type="button" class="primary" id="btn-play" aria-pressed="false">หยุดชั่วคราว</button>
@@ -915,8 +942,19 @@ svg.bd .bv{font-size:16px}
 </section>
 
 <section id="analogy">
-  <div class="sec-head"><span class="num">ตอนที่ 4</span><h2>เทียบ m b k กับ R L C กับ Kp Ki Kd</h2></div>
+  <div class="sec-head"><span class="num">ตอนที่ 4</span><h2 data-en="m, b, k vs. R, L, C vs. Kp, Ki, Kd">เทียบ m, b, k และ R, L, C และ Kp, Ki, Kd</h2></div>
   <p>เรือที่มีมวลและถูกน้ำต้านเป็นระบบ มวล–ตัวหน่วง–สปริง เหมือนวงจร RLC ตัวควบคุมไม่ได้เปลี่ยนเรือ แต่เติมชิ้นส่วนเสมือนเข้าไป</p>
+
+  <h3 class="gh" data-en="Step 1 · The quantities, starting from displacement">ขั้นที่ 1 · ตัวแปรการเคลื่อนที่ เริ่มจากระยะกระจัด</h3>
+  <div class="qlist">
+    <div class="vr key"><b>x</b><div><strong data-en="x = displacement">x = ระยะกระจัด (displacement)</strong><span data-en="How far the ship has moved from where it started, in metres. In a circuit the same role is played by the charge q">ระยะที่เรือเคลื่อนไปจากจุดเริ่ม หน่วยเมตร ในวงจรไฟฟ้าตัวที่ทำหน้าที่เดียวกันคือประจุ q</span></div></div>
+    <div class="vr key"><b>x′</b><div><strong data-en="x′ = velocity">x′ = ความเร็ว (velocity) = dx/dt</strong><span data-en="How fast the displacement changes, in m/s. In a circuit it is the current i = dq/dt">อัตราที่ระยะกระจัดเปลี่ยนตามเวลา หน่วย m/s ในวงจรคือกระแส i = dq/dt</span></div></div>
+    <div class="vr key"><b>x″</b><div><strong data-en="x″ = acceleration">x″ = ความเร่ง (acceleration) = d²x/dt²</strong><span data-en="How fast the velocity changes, in m/s². In a circuit it is di/dt, the rate of change of the current">อัตราที่ความเร็วเปลี่ยนตามเวลา หน่วย m/s² ในวงจรคือ di/dt อัตราการเปลี่ยนของกระแส</span></div></div>
+    <div class="vr"><b>F</b><div><strong data-en="F = external force">F = แรงภายนอก (force)</strong><span data-en="The force that pushes the ship, in kN. In a circuit it is the source voltage V">แรงที่กระทำต่อเรือ หน่วย kN ในวงจรคือแรงดันของแหล่งจ่าย V</span></div></div>
+  </div>
+  <p class="hint" data-en="The prime marks mean “rate of change with time”: x′ = dx/dt and x″ = d²x/dt².">เครื่องหมาย ′ หมายถึง "อัตราการเปลี่ยนตามเวลา" คือ x′ = dx/dt และ x″ = d²x/dt²</p>
+
+  <h3 class="gh" data-en="Step 2 · The parts, side by side">ขั้นที่ 2 · ชิ้นส่วนเทียบกันทีละตัว</h3>
   <div class="tablewrap">
     <table class="cmp">
       <thead><tr><th>คือ</th><th>เรือ</th><th>วงจร</th><th>ตัวควบคุม</th></tr></thead>
@@ -928,14 +966,19 @@ svg.bd .bv{font-size:16px}
       </tbody>
     </table>
   </div>
-  <div class="eqs">
-    <div><span>เรือ</span><code>m·x'' + b·x' + k·x = F</code></div>
-    <div><span>วงจร RLC</span><code>L·q'' + R·q' + q/C = V</code></div>
-    <div><span>เรือ + ตัวควบคุม PD</span><code>m·x'' + (b + <b class="kk kd">Kd</b>)·x' + <b class="kk kp">Kp</b>·x = Kp·r − d</code></div>
-    <p class="hint">x' = ความเร็ว · x'' = ความเร่ง</p>
+
+  <h3 class="gh" data-en="Step 3 · The equations, term by term">ขั้นที่ 3 · สมการ ดูทีละเทอม</h3>
+  <div class="eqx">
+    <div class="eqcard"><div class="eqtitle" data-en="1 · The ship (mass–damper–spring)">1 · เรือ (มวล–ตัวหน่วง–สปริง)</div><div class="eqrow"><div class="tm"><code>m·x″</code><small data-en="inertia force = mass × acceleration">แรงเฉื่อย = มวล × ความเร่ง</small></div><i>+</i><div class="tm"><code>b·x′</code><small data-en="water drag = damper × velocity">แรงต้านน้ำ = ตัวหน่วง × ความเร็ว</small></div><i>+</i><div class="tm"><code>k·x</code><small data-en="spring force = stiffness × displacement">แรงสปริง = ค่าสปริง × ระยะกระจัด</small></div><i>=</i><div class="tm"><code>F</code><small data-en="external force on the ship">แรงภายนอกที่กระทำต่อเรือ</small></div></div></div><div class="eqcard"><div class="eqtitle" data-en="2 · Series RLC circuit">2 · วงจร RLC อนุกรม</div><div class="eqrow"><div class="tm"><code>L·q″</code><small data-en="voltage across the inductor L">แรงดันคร่อมตัวเหนี่ยวนำ L</small></div><i>+</i><div class="tm"><code>R·q′</code><small data-en="voltage across the resistor R">แรงดันคร่อมตัวต้านทาน R</small></div><i>+</i><div class="tm"><code>q / C</code><small data-en="voltage across the capacitor C">แรงดันคร่อมตัวเก็บประจุ C</small></div><i>=</i><div class="tm"><code>V</code><small data-en="source voltage">แรงดันของแหล่งจ่าย</small></div></div></div><div class="eqcard"><div class="eqtitle" data-en="3 · Ship + P and D controller">3 · เรือ + ตัวควบคุม P และ D</div><div class="eqrow"><div class="tm"><code>m·x″</code><small data-en="inertia force, unchanged">แรงเฉื่อยเหมือนเดิม</small></div><i>+</i><div class="tm"><code>(b + <b class="kk kd">Kd</b>)·x′</code><small data-en="water drag b + virtual braking from D">แรงต้านน้ำ b + แรงเบรกเสมือนจาก D</small></div><i>+</i><div class="tm"><code><b class="kk kp">Kp</b>·x</code><small data-en="virtual spring from P pulling the ship to the berth">สปริงเสมือนจาก P ดึงเรือเข้าหาจุดจอด</small></div><i>=</i><div class="tm"><code>Kp·r − d</code><small data-en="thrust toward the berth r minus the current d">แรงขับตามจุดจอด r ลบแรงของกระแสน้ำ d</small></div></div><p class="eqnote2" data-en="The controller does not change the mass; it raises b to b + Kd and creates a spring k = Kp">ตัวควบคุมไม่ได้เปลี่ยนมวล แต่เพิ่มค่า b เป็น b + Kd และสร้างสปริง k = Kp ขึ้นมา</p></div><div class="eqcard"><div class="eqtitle" data-en="4 · With I as well (P + I + D)">4 · เปิด I เพิ่ม (P + I + D)</div><div class="eqrow"><div class="tm"><code>m·x″</code><small data-en="inertia force">แรงเฉื่อย</small></div><i>+</i><div class="tm"><code>(b + Kd)·x′</code><small data-en="water drag + braking from D">แรงต้านน้ำ + แรงเบรกจาก D</small></div><i>+</i><div class="tm"><code>Kp·x</code><small data-en="virtual spring from P">สปริงเสมือนจาก P</small></div><i>=</i><div class="tm"><code>Kp·r + <b class="kk ki">Ki</b>·∫e dt − d</code><small data-en="thrust toward the berth + accumulated force from I − current">แรงขับตามจุดจอด + แรงสะสมจาก I − กระแสน้ำ</small></div></div><p class="eqnote2" data-en="Ki has no counterpart in a plain ship or circuit: it is a force that keeps growing while e is not 0, so it can cancel d completely">Ki ไม่มีคู่ในเรือหรือวงจรธรรมดา เป็นแรงที่ค่อย ๆ สะสมตราบใดที่ e ยังไม่เป็น 0 จึงชดเชย d ได้หมด</p></div>
   </div>
+
   <div class="live">
-    <h3>เรือในห้องทดลองตอนนี้ เทียบเป็นวงจร</h3>
+    <h3 data-en="Step 4 · The ship in the lab now, compared with each variable above">ขั้นที่ 4 · เรือในห้องทดลองตอนนี้ เทียบกับตัวแปรข้างต้นทีละตัว</h3>
+    <div class="scrollx"><table class="cmp2">
+      <thead><tr><th data-en="Variable in the lab">ตัวแปรในห้องทดลอง</th><th data-en="Value now">ค่าตอนนี้</th><th data-en="Ship (mass–damper–spring)">เรือ (มวล–ตัวหน่วง–สปริง)</th><th data-en="Circuit (RLC)">วงจร RLC</th></tr></thead>
+      <tbody><tr><th scope="row"><span class="big">m</span> <small data-en="ship mass">มวลเรือ</small></th><td class="v"><b><span id="c-m">10.0 ตัน</span></b></td><td data-en="mass m: inertia, resists a change of speed">มวล m คือความเฉื่อย ต้านการเปลี่ยนความเร็ว</td><td data-en="L = m = <span id=&quot;c-L&quot;>10.0 H</span>, the inductor, resists a change of current">L = m = <span id="c-L">10.0 H</span> ตัวเหนี่ยวนำ ต้านการเปลี่ยนกระแส</td></tr><tr><th scope="row"><span class="big">b</span> <small data-en="water drag">แรงต้านน้ำ</small></th><td class="v"><b><span id="c-b">1.0 kN·s/m</span></b></td><td data-en="the natural damper of the water">ตัวหน่วงตามธรรมชาติของน้ำ</td><td data-en="first part of R = b">R ส่วนแรก = b</td></tr><tr><th scope="row"><span class="big">Kd</span> <small data-en="D controller">ตัวควบคุม D</small></th><td class="v"><b><span id="c-kd">0.0 kN·s/m</span></b></td><td data-en="adds a virtual damper, giving b + Kd">เพิ่มตัวหน่วงเสมือน ทำให้เป็น b + Kd</td><td data-en="R = b + Kd = <span id=&quot;c-R&quot;>1.0 Ω</span>, the resistor">R = b + Kd = <span id="c-R">1.0 Ω</span> ตัวต้านทาน</td></tr><tr><th scope="row"><span class="big">Kp</span> <small data-en="P controller">ตัวควบคุม P</small></th><td class="v"><b><span id="c-kp">0.20 kN/m</span></b></td><td data-en="virtual spring k = Kp pulling the ship to the berth">สปริงเสมือน k = Kp ดึงเรือเข้าหาจุดจอด</td><td data-en="C = 1/Kp = <span id=&quot;c-C&quot;>5.0 F</span>, the capacitor">C = 1/Kp = <span id="c-C">5.0 F</span> ตัวเก็บประจุ</td></tr><tr><th scope="row"><span class="big">Ki</span> <small data-en="I controller">ตัวควบคุม I</small></th><td class="v"><b><span id="c-ki">0.000 kN/(m·s)</span></b></td><td data-en="no counterpart in a bare ship: a force accumulated from the remaining distance">ไม่มีคู่ในเรือเปล่า เป็นแรงที่สะสมตามระยะที่เหลือ</td><td data-en="no counterpart in a plain RLC">ไม่มีคู่ใน RLC ธรรมดา</td></tr><tr><th scope="row"><span class="big">d</span> <small data-en="ocean current">กระแสน้ำ</small></th><td class="v"><b><span id="c-d">0.5 kN</span></b></td><td data-en="external force pushing the ship (subtracted from thrust)">แรงภายนอกที่ผลักเรือ (ลบออกจากแรงขับ)</td><td data-en="a disturbance voltage injected into the circuit">แรงดันรบกวนที่แทรกเข้ามาในวงจร</td></tr><tr><th scope="row"><span class="big">r</span> <small data-en="berth (setpoint)">จุดจอด</small></th><td class="v"><b><span>100 ม.</span></b></td><td data-en="equilibrium position of the virtual spring, stretched when x ≠ r">ตำแหน่งสมดุลของสปริงเสมือน ยืดเมื่อ x ≠ r</td><td data-en="the reference the circuit must reach">แรงดันอ้างอิงที่วงจรต้องไปให้ถึง</td></tr><tr><th scope="row"><span class="big">x</span> <small data-en="displacement">ระยะกระจัด (displacement)</small></th><td class="v"><b><span id="c-x">0.0 ม.</span></b></td><td data-en="x: how far the ship has moved from the start">x ตำแหน่งเรือที่เคลื่อนจากจุดเริ่ม</td><td data-en="q: the stored charge">q ประจุไฟฟ้าที่สะสม</td></tr><tr><th scope="row"><span class="big">v = x′</span> <small data-en="velocity">ความเร็ว (velocity)</small></th><td class="v"><b><span id="c-v">0.00 m/s</span></b></td><td data-en="v = x′ = dx/dt">v = x′ = dx/dt</td><td data-en="i = q′ = dq/dt, the current">i = q′ = dq/dt กระแสไฟฟ้า</td></tr></tbody>
+    </table></div>
+    <h4 class="glh" data-en="Resulting damping ratio">ผลรวม: อัตราส่วนความหน่วง ζ</h4>
     <div class="livegrid">
       <div>L = m<b id="r-L">10.0 H</b></div>
       <div>R = b + Kd<b id="r-R">1.0 Ω</b></div>
@@ -1923,6 +1966,7 @@ svg.bd .bv{font-size:16px}
     ["bk-p", "bk-i", "bk-d", "bk-u"].forEach(function (id) { var a = $(id), b = $("lb-" + id); if (a && b) b.setAttribute("class", a.getAttribute("class")); });
     ["bv-p", "bv-i", "bv-d", "bv-u", "bv-e", "bv-v", "bv-x", "bv-dist"].forEach(function (id) { var a = $(id), b = $("lb-" + id); if (a && b && b.textContent !== a.textContent) b.textContent = a.textContent; });
     var f1 = function (x) { var t = x.toFixed(1); return t === "-0.0" ? "0.0" : t; };
+    var cx = $("c-x"); if (cx) { cx.textContent = f1(sim.s) + TT(" ม.", " m"); $("c-v").textContent = (Math.abs(sim.v) < 0.005 ? 0 : sim.v).toFixed(2) + " m/s"; }
     $("sm-e").textContent = f1(TARGET - sim.s) + " ม.";
     $("sm-u").textContent = Math.round(clamp(Math.abs(sim.u) / FMAX, 0, 1) * 100) + "%";
     $("sm-pid").innerHTML = '<span style="color:var(--pc)">' + f1(sim.pT) + '</span> / <span style="color:var(--ic)">' + f1(sim.iT) + '</span> / <span style="color:var(--dc)">' + f1(sim.dT) + "</span>";
@@ -1974,6 +2018,13 @@ svg.bd .bv{font-size:16px}
   }
   function updateAnalogy() {
     var c = par.b + par.kd, z = par.kp > 0 ? c / (2 * Math.sqrt(par.m * par.kp)) : Infinity;
+    document.querySelectorAll("[id=c-L]").forEach(function (e) { e.textContent = par.m.toFixed(1) + " H"; });
+    document.querySelectorAll("[id=c-R]").forEach(function (e) { e.textContent = c.toFixed(1) + " Ω"; });
+    document.querySelectorAll("[id=c-C]").forEach(function (e) { e.textContent = par.kp > 0 ? (1 / par.kp).toFixed(1) + " F" : "∞ F"; });
+    var cm = $("c-m"); if (cm) {
+      cm.textContent = par.m.toFixed(1) + TT(" ตัน", " t"); $("c-b").textContent = par.b.toFixed(1) + " kN·s/m"; $("c-kd").textContent = par.kd.toFixed(1) + " kN·s/m";
+      $("c-kp").textContent = par.kp.toFixed(2) + " kN/m"; $("c-ki").textContent = par.ki.toFixed(3) + " kN/(m·s)"; $("c-d").textContent = par.d.toFixed(1) + " kN";
+    }
     $("r-L").textContent = par.m.toFixed(1) + " H";
     $("r-R").textContent = c.toFixed(1) + " Ω";
     $("r-C").textContent = par.kp > 0 ? (1 / par.kp).toFixed(1) + " F" : "∞ F";
@@ -2149,7 +2200,7 @@ svg.bd .bv{font-size:16px}
       else { walk(document.body, function (n) { if (orig.has(n)) n.nodeValue = orig.get(n); }); attrs(false); document.title = "PID กับการเข้าท่าของเรือ"; }
       if (lb) lb.querySelectorAll("span").forEach(function (sp) { sp.classList.toggle("on", sp.getAttribute("data-l") === l); });
       if (save) { try { localStorage.setItem("pidLang", l); } catch (e) {} }
-      lastUi = 0; try { updateTune(); render(); if (gl && gl.relabel) gl.relabel(); } catch (e) {}
+      lastUi = 0; try { updateTune(); updateAnalogy(); render(); if (gl && gl.relabel) gl.relabel(); } catch (e) {}
     }
     if (lb) lb.addEventListener("click", function () { setLang(lang === "th" ? "en" : "th", true); });
     var saved = null; try { saved = localStorage.getItem("pidLang"); } catch (e) {}
