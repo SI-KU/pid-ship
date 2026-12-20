@@ -232,6 +232,76 @@ section.page-hid{height:0;overflow:hidden;visibility:hidden;margin:0!important;p
   .topnav .langbtn,.topnav .themebtn{padding:8px 9px;font-size:.78rem}
 }
 @media (max-width:360px){.navbtn span:last-child{display:none}.navbtn{padding:9px 10px}}
+
+section.page{padding:0}
+main.pages{padding:0}
+.read-layout .vars.v7,.read-layout .vars.v6{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:620px){.read-layout .vars.v7,.read-layout .vars.v6{grid-template-columns:minmax(0,1fr)}}
+/* ===== v8 layout: site header + page hero + article/toc (after reference) ===== */
+body{background:var(--paper)}
+.topnav{background:var(--card);border-bottom:1px solid var(--line);box-shadow:none;color:var(--ink)}
+.topnav .navin{min-height:60px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);flex:0 0 auto;margin-right:10px}
+.brand .bm{font:800 1rem/1 var(--font-display);background:var(--ac);color:#fff;border-radius:8px;padding:8px 9px;letter-spacing:.04em}
+.brand .bt{font:700 .98rem/1.1 var(--font-display)}
+.navlinks{justify-content:flex-end;margin-left:auto}
+.navlinks a{color:var(--ink-2);border-radius:0;padding:0 14px;height:60px;position:relative;font-weight:650;font-size:.95rem}
+.navlinks a i{background:var(--line);color:var(--ink)}
+.navlinks a:hover{background:transparent;color:var(--ac)}
+.navlinks a.on{background:transparent;color:var(--ac)}
+.navlinks a.on i{background:var(--ac);color:#fff}
+.navlinks a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:3px;background:var(--ac);border-radius:3px 3px 0 0}
+.topnav .fixbar{margin-left:10px}
+.navlinks a:focus-visible,.navbtn:focus-visible{outline-color:var(--ac)}
+.topnav .navbtn,.topnav .navbtn:hover,.topnav .navbtn:active,.topnav .navbtn:focus,.topnav .navbtn[aria-expanded]{background:var(--paper);color:var(--ink);border:1.5px solid var(--line)}
+.topnav .navbtn .bars,.topnav .navbtn .bars{background:var(--ink);box-shadow:0 5px 0 var(--ink),0 -5px 0 var(--ink)}
+.topnav .navbtn[aria-expanded="true"]{background:var(--ac);color:#fff;border-color:var(--ac)}
+.topnav .navbtn[aria-expanded="true"] .bars{background:#fff;box-shadow:0 5px 0 #fff,0 -5px 0 #fff}
+.inner-hero{background:linear-gradient(105deg,#092742,#103e62);color:#fff;border-bottom:5px solid var(--ac)}
+.inner-hero .wrap{padding-block:26px 34px}
+.inner-hero .crumb{display:flex;flex-wrap:wrap;gap:7px;align-items:center;color:#bad4e5;font-size:.82rem;line-height:1.4;margin-bottom:18px}
+.inner-hero .crumb a{color:#bad4e5;text-decoration:none}.inner-hero .crumb a:hover{color:#fff;text-decoration:underline}
+.inner-hero .crumb i{font-style:normal;opacity:.7}
+.inner-hero .kicker{display:inline-flex;align-items:center;gap:9px;font:700 .75rem/1.4 var(--font-body);letter-spacing:.14em;color:#92dafa;text-transform:uppercase;margin:0}
+.inner-hero .kicker::before{content:"";width:26px;height:2px;background:#64cdf9}
+.inner-hero h1{color:#fff;font-size:clamp(1.7rem,3.4vw,2.7rem);line-height:1.28;margin:8px 0 10px;max-width:960px}
+.inner-hero p{max-width:760px;color:#daebf5;margin:0;font-size:1.04rem;line-height:1.65}
+.inner-hero .pidtags{margin-top:18px}
+.pbody{padding-top:26px;padding-bottom:56px}
+.readbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,38px);min-width:0}
+.readbox>h2,.pbody>h2{font-size:clamp(1.3rem,2vw,1.7rem);margin:34px 0 12px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink)}
+.readbox>h2.first{margin-top:0;padding-top:0;border-top:0}
+.read-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px;align-items:start}
+aside.toc{position:sticky;top:76px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+aside.toc h2{font-size:1.1rem;margin:0 0 10px}
+aside.toc nav{display:grid;gap:2px}
+aside.toc nav a,.toc-h a{display:block;padding:8px 10px;border-radius:8px;color:var(--ink-2);text-decoration:none;font-size:.93rem;line-height:1.4}
+aside.toc nav a:hover,.toc-h a:hover{background:var(--paper);color:var(--ac)}
+.toc a.on{background:var(--ac)!important;color:#fff!important}
+aside.toc .tocgo{display:block;margin-top:14px;text-align:center;background:var(--ac);color:#fff;border-radius:10px;padding:11px;text-decoration:none;font-weight:700}
+.toc-h{position:sticky;top:60px;z-index:50;display:flex;gap:6px;align-items:center;overflow-x:auto;background:var(--card);border-bottom:1px solid var(--line);padding:8px max(16px,calc((100% - 1280px)/2 + 20px));scrollbar-width:none}
+.toc-h::-webkit-scrollbar{display:none}
+.toc-h b{flex:0 0 auto;font-size:.82rem;color:var(--ink-2);margin-right:6px;white-space:nowrap}
+.toc-h a{flex:0 0 auto;white-space:nowrap;background:var(--paper);border:1px solid var(--line)}
+.tgt{height:0}
+#lab-inside,.tryit>h3.gh{font-size:clamp(1.3rem,2vw,1.7rem);margin:36px 0 12px;padding-top:18px;border-top:1px solid var(--line)}
+#lab-think{margin-top:30px}
+#lab-sim,#lab-inside,#lab-try,#lab-think,#s1-vars,#s1-eq,#s1-labels{scroll-margin-top:124px}
+@media (max-width:980px){
+  .read-layout{grid-template-columns:minmax(0,1fr)}
+  aside.toc{position:static;order:-1;padding:14px}
+  aside.toc nav{display:flex;gap:8px;overflow-x:auto}
+  aside.toc nav a{flex:0 0 auto;background:var(--paper);border:1px solid var(--line);white-space:nowrap}
+  aside.toc .tocgo{display:none}
+}
+@media (max-width:860px){
+  .brand .bt{display:none}
+  .navlinks a{height:auto;padding:12px}
+  .navlinks a.on::after{display:none}
+  .navlinks a.on{background:var(--paper)}
+  .toc-h{top:60px}
+  .inner-hero .wrap{padding-block:18px 24px}
+}
 .tryit{margin-top:28px}
 .thinks{display:grid;gap:8px;margin-top:8px}
 .thinks details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
@@ -705,6 +775,7 @@ svg.bd .bv{font-size:16px}
 
 <nav class="topnav" aria-label="เมนู">
   <div class="wrap navin">
+    <a class="brand" href="#story" data-go="story" aria-label="PID × Ship docking"><span class="bm">PID</span><span class="bt" data-en="Ship docking">เทียบท่าเรือ</span></a>
     <button type="button" class="navbtn" id="navBtn" aria-expanded="false" aria-controls="navLinks"><span class="bars" aria-hidden="true"></span><span data-en="Menu">เมนู</span></button>
     <ul class="navlinks" id="navLinks">
       <li><a href="#story" data-sec="story"><i>1</i><span data-en="Variables">ระบบและตัวแปร</span></a></li>
@@ -715,23 +786,19 @@ svg.bd .bv{font-size:16px}
     <div class="fixbar"><button type="button" class="langbtn" id="langBtn" aria-label="Language"><span data-l="th" class="on">ไทย</span><span data-l="en">EN</span></button><input type="checkbox" id="themeToggle" aria-label="สลับโหมดสว่าง/มืด"><label class="themebtn" for="themeToggle">◐ สว่าง / มืด</label></div>
   </div>
 </nav>
-<header class="hero">
-  <div class="wrap">
-    <div class="kicker">ระบบควบคุม · บทเรียนเชิงโต้ตอบ</div>
-    <h1>PID กับการเข้าท่าของเรือ</h1>
-    <p class="lead" data-en="PID is a controller that computes thrust from the <b>distance remaining to the target</b>. This page uses docking a ship at a pier as the example. Adjust Kp, Ki and Kd and watch the ship, the graphs and the Block Diagram respond together in the lab.">PID คือตัวควบคุมที่คำนวณแรงขับจาก <b>ระยะที่เหลือถึงเป้าหมาย</b> หน้านี้ใช้การนำเรือเข้าจอดที่ท่าเป็นตัวอย่าง ปรับค่า Kp, Ki, Kd แล้วดูผลต่อเรือ กราฟ และ Block Diagram พร้อมกันในห้องทดลอง</p>
+
+
+<main class="pages">
+
+<section id="story" class="page">
+<div class="inner-hero"><div class="wrap"><nav class="crumb" aria-label="breadcrumb"><a href="#story" data-go="story" data-en="PID learning media">สื่อการเรียนรู้ PID</a><i>›</i><span data-en="Variables">ระบบและตัวแปร</span></nav><span class="kicker" data-en="Part 1 · PID Control × ship docking">ตอนที่ 1 · PID Control × เทียบท่าเรือ</span><h1 data-en="Learning Media: Applying PID Control to Ship Docking">สื่อการเรียนรู้การประยุกต์ใช้ PID Control ร่วมกับการเทียบท่าของเรือ</h1><p data-en="See how PID turns the distance left to the berth into thrust, then tune Kp, Ki and Kd in the lab and watch the ship respond.">ดูว่า PID เปลี่ยนระยะที่เหลือถึงท่าเป็นแรงขับอย่างไร แล้วปรับ Kp, Ki, Kd ในห้องทดลองเพื่อดูผลต่อเรือทันที</p>
     <div class="pidtags" aria-label="สรุป P I D">
       <div class="tag p"><b>P</b><span data-en="Proportional · far from the pier, push hard">Proportional · ไกลท่า ออกแรงมาก</span></div>
       <div class="tag d"><b>D</b><span data-en="Derivative · ship fast, brake in proportion">Derivative · เรือเร็ว เบรกตาม</span></div>
       <div class="tag i"><b>I</b><span data-en="Integral · stuck off the pier, build up pull-back force">Integral · ค้างห่างท่า สะสมแรงดึงกลับ</span></div>
-    </div>
-  </div>
-</header>
-
-<main class="wrap">
-
-<section id="story">
-  <div class="sec-head"><span class="num">ตอนที่ 1</span><h2 data-en="The System and Its Variables">ระบบและตัวแปร</h2></div>
+    </div></div></div>
+<div class="wrap pbody read-layout"><article class="readbox">
+  <h2 id="s1-vars" class="first" data-en="Variables in the system">ตัวแปรในระบบ</h2>
   <p data-en="The goal is to stop the ship exactly at the berth. The controller measures the ship's position, compares it with the berth, and commands thrust from the engine, continuously. This is called feedback control.">โจทย์คือให้เรือหยุดที่จุดจอดพอดี ตัวควบคุมวัดตำแหน่งเรือ เทียบกับจุดจอด แล้วสั่งแรงขับให้เครื่องยนต์ ทำซ้ำต่อเนื่อง วิธีนี้เรียกว่าการควบคุมแบบป้อนกลับ (feedback control)</p>
   <div class="vars v7">
     <div class="vr"><b>r</b><div><strong data-en="Setpoint">จุดหมาย (Setpoint)</strong><span data-en="Berth position, set to 100 m in the lab">ตำแหน่งจุดจอด ในห้องทดลองตั้งไว้ที่ 100 ม.</span></div></div>
@@ -742,7 +809,7 @@ svg.bd .bv{font-size:16px}
     <div class="vr"><b>d</b><div><strong data-en="Ocean current d (Disturbance)">กระแสน้ำ d (แรงรบกวน, Disturbance)</strong><span data-en="Force the current exerts on the ship, in kN. It always pushes the ship away from the pier (0 = no current); a larger value is a stronger current. This is the “Ocean current” slider in the lab">แรงที่กระแสน้ำกระทำต่อเรือ หน่วย kN ผลักเรือออกจากท่าเสมอ (0 = ไม่มีกระแส) ค่ามากคือกระแสแรง คือแถบ "กระแสน้ำ" ในห้องทดลอง</span></div></div>
     <div class="vr"><b>m, b</b><div><strong data-en="Ship mass and water drag (fixed ship constants)">มวลเรือและแรงต้านน้ำ (ค่าคงที่ของเรือ)</strong><span data-en="m in tonnes, b in kN·s/m; the lab starts at m = 10, b = 1 and you can change them under “Ship settings (advanced)”. The ship responds according to m·dv/dt = u − b·v − d">m หน่วยตัน, b หน่วย kN·s/m ห้องทดลองเริ่มที่ m = 10, b = 1 ปรับได้ที่ "ตั้งค่าเรือ (ขั้นสูง)" ตัวเรือตอบสนองตาม m·dv/dt = u − b·v − d</span></div></div>
   </div>
-  <h3 class="gh" data-en="The PID Controller Equation">สมการของตัวควบคุม PID</h3>
+  <h2 id="s1-eq" data-en="The PID Controller Equation">สมการของตัวควบคุม PID</h2>
   <div class="formula">u = <span class="fp">Kp · e</span> + <span class="fi">Ki · ∫e dt</span> + <span class="fd">Kd · de/dt</span></div>
   <div class="gnames">
     <div class="gn p"><b>Kp</b><span data-en="<strong>Proportional gain</strong> unit kN/m<br>1 m remaining gives Kp kN of force"><strong>อัตราขยายสัดส่วน</strong> หน่วย kN/m<br>เหลืออีก 1 ม. ให้แรง Kp kN</span></div>
@@ -750,7 +817,7 @@ svg.bd .bv{font-size:16px}
     <div class="gn d"><b>Kd</b><span data-en="<strong>Derivative gain</strong> unit kN·s/m<br>1 m/s of speed gives Kd kN of braking force"><strong>อัตราขยายอนุพันธ์</strong> หน่วย kN·s/m<br>ความเร็ว 1 m/s ให้แรงเบรก Kd kN</span></div>
   </div>
   <p class="hint" data-en="In the lab, the D term is computed as −Kd·v. When the setpoint is constant, de/dt = −v, so this gives the same result as Kd·de/dt.">ในห้องทดลองคำนวณเทอม D จาก −Kd·v เมื่อจุดหมายคงที่ de/dt = −v จึงให้ผลเท่ากับ Kd·de/dt</p>
-  <h3 class="gh" data-en="What each label in the lab means">ป้ายต่าง ๆ ในห้องทดลองหมายถึงอะไร</h3>
+  <h2 id="s1-labels" data-en="What each label in the lab means">ป้ายต่าง ๆ ในห้องทดลองหมายถึงอะไร</h2>
   <div class="vars v6">
     <div class="vr key"><b>e</b><div><strong data-en="Distance remaining to the berth (graph and summary strip)">ระยะที่เหลือถึงจุดจอด (กราฟและแถบสรุป)</strong><span data-en="e = r − x, in metres. The graph starts at 100 m and should fall to 0. Below 0 means the ship has passed the berth">e = r − x หน่วยเมตร กราฟเริ่มที่ 100 ม. และควรลดลงมาที่ 0 ถ้าต่ำกว่า 0 แปลว่าเรือเลยท่าไปแล้ว</span></div></div>
     <div class="vr"><b>0</b><div><strong data-en="Berth line and berth zone ±2 m">เส้นจุดจอดและกรอบจอด ±2 ม.</strong><span data-en="The dashed green line is e = 0. The shaded band is the berth zone: the ship counts as docked when it stays inside">เส้นประสีเขียวคือ e = 0 แถบสีเขียวอ่อนคือกรอบจอด เรือถือว่าเข้าท่าเมื่ออยู่ในกรอบนี้</span></div></div>
@@ -760,11 +827,12 @@ svg.bd .bv{font-size:16px}
     <div class="vr"><b>SS</b><div><strong data-en="Transient and Steady State">ช่วงเปลี่ยนผ่าน (Transient) และสภาวะคงตัว (Steady State)</strong><span data-en="Transient = the ship is still changing. Steady State = |v| &lt; 0.08 m/s and |a| &lt; 0.01 m/s² for 2.5 s in a row. A ship can be steady yet still outside the berth zone (P only leaves an offset)">Transient = เรือยังเปลี่ยนตำแหน่งอยู่ Steady State = |v| &lt; 0.08 m/s และ |a| &lt; 0.01 m/s² ต่อเนื่อง 2.5 วิ เรืออาจนิ่งแล้วแต่ยังอยู่นอกกรอบจอดได้ (P อย่างเดียวจะค้างห่างท่า)</span></div></div>
   </div>
 <div class="pager"><span></span><a href="#pid3" class="pg next" data-go="pid3"><small data-en="Next">ถัดไป</small><b data-en="P · I · D">P · I · D</b></a></div>
+</article><aside class="toc"><h2 data-en="On this page">ในหน้านี้</h2><nav aria-label="toc"><a href="#s1-vars" data-toc="s1-vars" data-en="Variables in the system">ตัวแปรในระบบ</a><a href="#s1-eq" data-toc="s1-eq" data-en="The PID equation">สมการของตัวควบคุม PID</a><a href="#s1-labels" data-toc="s1-labels" data-en="Labels in the lab">ป้ายต่าง ๆ ในห้องทดลอง</a></nav><a class="btn tocgo" href="#lab" data-go="lab" data-en="Go to the lab">ไปที่ห้องทดลอง</a></aside></div>
 </section>
 
-<section id="pid3">
-  <div class="sec-head"><span class="num">ตอนที่ 2</span><h2 data-en="What Each of P, I and D Does">P I D แต่ละตัวทำอะไร</h2></div>
-  <p data-en="All three terms act together, but each one's role is clearest in a different stage of docking.">ทั้งสามเทอมทำงานพร้อมกัน แต่บทบาทของแต่ละตัวเห็นชัดในแต่ละช่วงของการเข้าจอด</p>
+<section id="pid3" class="page">
+<div class="inner-hero"><div class="wrap"><nav class="crumb" aria-label="breadcrumb"><a href="#story" data-go="story" data-en="PID learning media">สื่อการเรียนรู้ PID</a><i>›</i><span data-en="What P, I and D do">P I D แต่ละตัวทำอะไร</span></nav><span class="kicker" data-en="Part 2 · PID Control × ship docking">ตอนที่ 2 · PID Control × เทียบท่าเรือ</span><h1 data-en="What Each of P, I and D Does">P I D แต่ละตัวทำอะไร</h1><p data-en="All three terms act together, but each one's role is clearest in a different stage of docking.">ทั้งสามเทอมทำงานพร้อมกัน แต่บทบาทของแต่ละตัวเห็นชัดในแต่ละช่วงของการเข้าจอด</p></div></div>
+<div class="wrap pbody"><div class="readbox">
   <div class="phases">
     <article class="phase p">
       <div class="when">ช่วงไกลท่า</div>
@@ -798,11 +866,14 @@ svg.bd .bv{font-size:16px}
     </article>
   </div>
 <div class="pager"><a href="#story" class="pg prev" data-go="story"><small data-en="Previous">ก่อนหน้า</small><b data-en="Variables">ระบบและตัวแปร</b></a><a href="#lab" class="pg next" data-go="lab"><small data-en="Next">ถัดไป</small><b data-en="Lab">ห้องทดลอง</b></a></div>
+</div></div>
 </section>
 
-<section id="lab">
-  <div class="sec-head"><span class="num">ตอนที่ 3</span><h2>ห้องทดลอง</h2></div>
-  <p data-en="The ferry starts 100 m from the berth. Move the sliders while it is under way; new values take effect immediately in the scene, the graphs and the Block Diagram.">เรือโดยสารเริ่มห่างจุดจอด 100 ม. ปรับแถบเลื่อนระหว่างที่เรือวิ่งได้ ค่าใหม่มีผลทันทีทั้งในฉาก กราฟ และ Block Diagram</p>
+<section id="lab" class="page">
+<div class="inner-hero"><div class="wrap"><nav class="crumb" aria-label="breadcrumb"><a href="#story" data-go="story" data-en="PID learning media">สื่อการเรียนรู้ PID</a><i>›</i><span data-en="Lab">ห้องทดลอง</span></nav><span class="kicker" data-en="Part 3 · PID Control × ship docking">ตอนที่ 3 · PID Control × เทียบท่าเรือ</span><h1 data-en="Lab">ห้องทดลอง</h1><p data-en="The ferry starts 100 m from the berth. Move the sliders while it is under way; new values take effect immediately in the scene, the graphs and the Block Diagram.">เรือโดยสารเริ่มห่างจุดจอด 100 ม. ปรับแถบเลื่อนระหว่างที่เรือวิ่งได้ ค่าใหม่มีผลทันทีทั้งในฉาก กราฟ และ Block Diagram</p></div></div>
+<nav class="toc toc-h" aria-label="toc"><b data-en="On this page">ในหน้านี้</b><a href="#lab-sim" data-toc="lab-sim" data-en="Simulator">แบบจำลอง</a><a href="#lab-inside" data-toc="lab-inside" data-en="Inside the system">ดูภายในระบบ</a><a href="#lab-try" data-toc="lab-try" data-en="Try it">ลองทำ</a><a href="#lab-think" data-toc="lab-think" data-en="Think about it">ชวนคิด</a></nav>
+<div class="wrap pbody">
+  <div id="lab-sim" class="tgt"></div>
   <div class="lab simlab">
   <div class="howto">
     <div><b class="n">1</b><span data-en="Pick a Gain preset, or drag Kp · Ki · Kd yourself.">เลือกชุดค่า Gain ตั้งต้น หรือเลื่อน Kp · Ki · Kd เอง</span></div>
@@ -904,7 +975,7 @@ svg.bd .bv{font-size:16px}
     </div>
     <span class="nowchip" id="nowchip" style="display:none"></span>
   </div>
-  <h3 class="gh" data-en="Inside the system">ดูภายในระบบ</h3>
+  <h3 class="gh" id="lab-inside" data-en="Inside the system">ดูภายในระบบ</h3>
   <div class="insight">
     <div class="panel bdpanel">
           <input type="checkbox" id="bdLB" class="lbchk" aria-label="เปิดหน้าต่างขยายบล็อกไดอะแกรม"><input type="checkbox" id="bdRot" class="lbchk" aria-label="หมุนภาพ">
@@ -1037,13 +1108,13 @@ svg.bd .bv{font-size:16px}
         </details>
 </div>
   <div class="tryit">
-    <h3 class="gh" data-en="Try it">ลองทำ</h3>
+    <h3 class="gh" id="lab-try" data-en="Try it">ลองทำ</h3>
     <ol class="missions">
       <li><p><b data-en="Predict first">ทำนายก่อนกด</b> <span data-en="Kp = 0.2 with a 0.5 kN current: how many metres from the berth will the ship stay? Then press start and check.">Kp = 0.2 มีกระแส 0.5 kN เรือจะค้างห่างท่ากี่เมตร แล้วกดเริ่มดู</span></p><button type="button" data-preset="p" data-en="Set it up">ตั้งค่า</button></li>
       <li><p><b data-en="Tune in order">เรียงลำดับปรับ</b> <span data-en="Start from Kp, add Kd until the swing stops, then add a little Ki until the ship settles within ±2 m in 60 s with at most 5 m overshoot.">เริ่มจาก Kp เพิ่ม Kd จนหยุดแกว่ง แล้วเพิ่ม Ki เล็กน้อยจนเรือนิ่งใน ±2 ม. ภายใน 60 วิ และเลยท่าไม่เกิน 5 ม.</span></p><button type="button" data-preset="p" data-en="Start from P">เริ่มจาก P</button></li>
       <li><p><b data-en="Challenge">โจทย์ท้าทาย</b> <span data-en="Current 2 kN and ship mass 30 t: tune it to meet both targets.">แรงรบกวน 2 kN มวลเรือ 30 ตัน ปรับให้ผ่านทั้งสองเป้าหมาย</span></p><button type="button" id="btn-hard" data-en="Set the challenge">ตั้งโจทย์</button></li>
     </ol>
-    <h3 class="gh" data-en="Think about it">ชวนคิด</h3>
+    <h3 class="gh" id="lab-think" data-en="Think about it">ชวนคิด</h3>
     <p class="hint" data-en="Think first, try it in the lab, then open the answer.">คิดก่อน ลองในห้องทดลอง แล้วค่อยเปิดดูเฉลย</p>
     <div class="thinks">
       <details><summary data-en="If Kp is set very high, will the ship dock faster? What stops it from simply working?">ถ้าตั้ง Kp สูงมาก ๆ เรือจะเข้าท่าเร็วขึ้นไหม อะไรที่ทำให้วิธีนี้ไม่ได้ผลอย่างที่คิด</summary><p data-en="Only up to a point. Thrust is capped at 5 kN, so a larger Kp cannot push harder when the ship is far away. Near the berth a large Kp pulls hard while the only braking is the water drag b, so ζ falls and the ship overshoots and swings for a long time.">ได้เร็วขึ้นแค่ระดับหนึ่ง เพราะแรงขับถูกจำกัดที่ 5 kN เรือที่ยังอยู่ไกลจึงไม่ได้รับแรงเพิ่ม แต่ตอนเข้าใกล้ท่า Kp สูงจะดึงแรง ขณะที่ตัวเบรกมีแค่แรงต้านน้ำ b ค่า ζ จึงลดลง เรือเลยท่าและแกว่งนาน</p></details>
@@ -1053,11 +1124,12 @@ svg.bd .bv{font-size:16px}
     </div>
   </div>
 <div class="pager"><a href="#pid3" class="pg prev" data-go="pid3"><small data-en="Previous">ก่อนหน้า</small><b data-en="P · I · D">P · I · D</b></a><a href="#analogy" class="pg next" data-go="analogy"><small data-en="Next">ถัดไป</small><b data-en="Circuit analogy">เทียบกับวงจร</b></a></div>
+</div>
 </section>
 
-<section id="analogy">
-  <div class="sec-head"><span class="num">ตอนที่ 4</span><h2 data-en="m, b, k vs. R, L, C vs. Kp, Ki, Kd">เทียบ m, b, k และ R, L, C และ Kp, Ki, Kd</h2></div>
-  <p>เรือที่มีมวลและถูกน้ำต้านเป็นระบบ มวล–ตัวหน่วง–สปริง เหมือนวงจร RLC ตัวควบคุมไม่ได้เปลี่ยนเรือ แต่เติมชิ้นส่วนเสมือนเข้าไป</p>
+<section id="analogy" class="page">
+<div class="inner-hero"><div class="wrap"><nav class="crumb" aria-label="breadcrumb"><a href="#story" data-go="story" data-en="PID learning media">สื่อการเรียนรู้ PID</a><i>›</i><span data-en="Circuit analogy">เทียบกับวงจร</span></nav><span class="kicker" data-en="Part 4 · PID Control × ship docking">ตอนที่ 4 · PID Control × เทียบท่าเรือ</span><h1 data-en="m, b, k vs. R, L, C vs. Kp, Ki, Kd">เทียบ m, b, k และ R, L, C และ Kp, Ki, Kd</h1><p data-en="A ship with mass and water drag is a mass–damper–spring system, just like an RLC circuit. The controller does not change the ship; it adds virtual parts.">เรือที่มีมวลและถูกน้ำต้านเป็นระบบ มวล–ตัวหน่วง–สปริง เหมือนวงจร RLC ตัวควบคุมไม่ได้เปลี่ยนเรือ แต่เติมชิ้นส่วนเสมือนเข้าไป.</p></div></div>
+<div class="wrap pbody"><div class="readbox">
   <div class="tablewrap">
     <table class="cmp">
       <thead><tr><th>คือ</th><th>เรือ</th><th>วงจร</th><th>ตัวควบคุม</th></tr></thead>
@@ -1084,6 +1156,7 @@ svg.bd .bv{font-size:16px}
   </div>
 
 <div class="pager"><a href="#lab" class="pg prev" data-go="lab"><small data-en="Previous">ก่อนหน้า</small><b data-en="Lab">ห้องทดลอง</b></a></div>
+</div></div>
 </section>
 
 
@@ -2321,6 +2394,14 @@ svg.bd .bv{font-size:16px}
     setTimeout(function(){window.dispatchEvent(new Event("resize"))},30);
     setTimeout(function(){window.dispatchEvent(new Event("resize"))},300);
   }
+
+  /* in-page sub menu */
+  var tocs=[].slice.call(document.querySelectorAll("[data-toc]"));
+  document.addEventListener("click",function(e){var a=e.target.closest("a[data-toc]");if(!a)return;e.preventDefault();var t=document.getElementById(a.getAttribute("data-toc"));if(t)t.scrollIntoView({behavior:"smooth",block:"start"})});
+  function tocSpy(){
+    var groups=[];[].forEach.call(document.querySelectorAll("section.page:not(.page-hid)"),function(sec){var items=[].slice.call(sec.querySelectorAll("a[data-toc]"));if(!items.length)return;var cur=null;items.forEach(function(a){var t=document.getElementById(a.getAttribute("data-toc"));if(t&&t.getBoundingClientRect().top<=150)cur=a});if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-6)cur=items[items.length-1];items.forEach(function(a){a.classList.toggle("on",a===cur)})});
+  }
+  window.addEventListener("scroll",tocSpy,{passive:true});
   window.goPage=function(id){show(id,true)};
   document.addEventListener("click",function(e){var a=e.target.closest("a[data-sec],a[data-go]");if(!a)return;e.preventDefault();close();show(a.getAttribute("data-sec")||a.getAttribute("data-go"),true)});
   window.addEventListener("popstate",function(){show(location.hash.slice(1),false)});
