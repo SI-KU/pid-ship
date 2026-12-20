@@ -194,6 +194,18 @@ td.pcell { color: var(--pc); font-weight: 600; } td.icell { color: var(--ic); fo
 .missions li::before { content: counter(m); position: absolute; left: 16px; top: 14px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--paper); font: 600 1rem/1 var(--font-display); }
 .missions p { margin: 0 0 8px; max-width: none; }
 
+
+/* pages */
+.page-off{display:none!important}
+section.page-hid{height:0;overflow:hidden;visibility:hidden;margin:0!important;padding:0!important;border:0;pointer-events:none}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+.pager .pg{display:flex;flex-direction:column;gap:2px;min-width:0;max-width:48%;padding:12px 18px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none}
+.pager .pg small{font-size:.78rem;color:var(--ink-2)}
+.pager .pg b{font:700 1.02rem/1.3 var(--font-display)}
+.pager .pg.next{text-align:right;margin-left:auto;background:var(--ac);border-color:var(--ac);color:#fff}
+.pager .pg.next small{color:rgba(255,255,255,.8)}
+.pager .pg:hover{border-color:var(--ac)}
+.pager .pg.next:hover{filter:brightness(1.12)}
 /* top menu */
 .topnav{position:sticky;top:0;z-index:70;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.14);box-shadow:0 2px 10px rgba(0,0,0,.25)}
 .navin{display:flex;align-items:center;gap:12px;min-height:52px;position:relative}
@@ -209,7 +221,7 @@ td.pcell { color: var(--pc); font-weight: 600; } td.icell { color: var(--ic); fo
 .navbtn .bars{width:16px;height:2px;background:#fff;position:relative;display:block;box-shadow:0 5px 0 #fff,0 -5px 0 #fff}
 .topnav .navbtn,.topnav .navbtn:hover,.topnav .navbtn:active,.topnav .navbtn:focus,.topnav .navbtn[aria-expanded]{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.35);box-shadow:none;transform:none}
 .topnav .navbtn[aria-expanded="true"]{background:var(--ac);border-color:var(--ac)}
-section[id]{scroll-margin-top:64px}
+
 @media (max-width:860px){
   .navbtn{display:inline-flex}
   .navlinks{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:2px;padding:8px 12px 12px;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.14);box-shadow:0 12px 20px rgba(0,0,0,.35);max-height:calc(100vh - 60px);overflow:auto}
@@ -747,6 +759,7 @@ svg.bd .bv{font-size:16px}
     <div class="vr"><b>Gain</b><div><strong data-en="Gain preset">ชุดค่า Gain ตั้งต้น</strong><span data-en="A ready-made set of Kp · Ki · Kd to compare: P only, P + D, P + I + D, and Ki too high. Moving any slider changes it to “Custom”">ชุด Kp · Ki · Kd ที่ตั้งไว้ให้เทียบกัน ได้แก่ P อย่างเดียว, P + D, P + I + D และ Ki สูงเกินไป เมื่อเลื่อนแถบใด ๆ รายการจะเปลี่ยนเป็น "กำหนดเอง"</span></div></div>
     <div class="vr"><b>SS</b><div><strong data-en="Transient and Steady State">ช่วงเปลี่ยนผ่าน (Transient) และสภาวะคงตัว (Steady State)</strong><span data-en="Transient = the ship is still changing. Steady State = |v| &lt; 0.08 m/s and |a| &lt; 0.01 m/s² for 2.5 s in a row. A ship can be steady yet still outside the berth zone (P only leaves an offset)">Transient = เรือยังเปลี่ยนตำแหน่งอยู่ Steady State = |v| &lt; 0.08 m/s และ |a| &lt; 0.01 m/s² ต่อเนื่อง 2.5 วิ เรืออาจนิ่งแล้วแต่ยังอยู่นอกกรอบจอดได้ (P อย่างเดียวจะค้างห่างท่า)</span></div></div>
   </div>
+<div class="pager"><span></span><a href="#pid3" class="pg next" data-go="pid3"><small data-en="Next">ถัดไป</small><b data-en="P · I · D">P · I · D</b></a></div>
 </section>
 
 <section id="pid3">
@@ -784,6 +797,7 @@ svg.bd .bv{font-size:16px}
       <button type="button" data-preset="pid">ดู P + I + D</button>
     </article>
   </div>
+<div class="pager"><a href="#story" class="pg prev" data-go="story"><small data-en="Previous">ก่อนหน้า</small><b data-en="Variables">ระบบและตัวแปร</b></a><a href="#lab" class="pg next" data-go="lab"><small data-en="Next">ถัดไป</small><b data-en="Lab">ห้องทดลอง</b></a></div>
 </section>
 
 <section id="lab">
@@ -1038,6 +1052,7 @@ svg.bd .bv{font-size:16px}
       <details><summary data-en="Double the ship mass but keep Kp and Kd. Does the offset change? Does the swing change?">เพิ่มมวลเรือเป็น 2 เท่า แต่คง Kp, Kd เดิม ค่าค้างเปลี่ยนไหม การแกว่งเปลี่ยนไหม</summary><p data-en="The offset does not change, because it is d/Kp and mass is not in it. The swing gets worse: a heavier ship has more inertia, so ζ falls and it overshoots more. Raise Kd to compensate.">ค่าค้างไม่เปลี่ยน เพราะเท่ากับ d/Kp ซึ่งไม่มีมวลอยู่ในสูตร แต่การแกว่งแย่ลง เรือที่หนักขึ้นมีแรงเฉื่อยมากขึ้น ζ จึงลดลงและเรือเลยท่ามากขึ้น แก้ได้โดยเพิ่ม Kd</p></details>
     </div>
   </div>
+<div class="pager"><a href="#pid3" class="pg prev" data-go="pid3"><small data-en="Previous">ก่อนหน้า</small><b data-en="P · I · D">P · I · D</b></a><a href="#analogy" class="pg next" data-go="analogy"><small data-en="Next">ถัดไป</small><b data-en="Circuit analogy">เทียบกับวงจร</b></a></div>
 </section>
 
 <section id="analogy">
@@ -1068,6 +1083,7 @@ svg.bd .bv{font-size:16px}
     <p><b>F</b> <span data-en="= the external force on the ship (in the circuit, the source voltage V).">= แรงภายนอกที่กระทำต่อเรือ (ในวงจรคือแรงดัน V)</span></p>
   </div>
 
+<div class="pager"><a href="#lab" class="pg prev" data-go="lab"><small data-en="Previous">ก่อนหน้า</small><b data-en="Lab">ห้องทดลอง</b></a></div>
 </section>
 
 
@@ -2167,7 +2183,7 @@ svg.bd .bv{font-size:16px}
   document.querySelectorAll("[data-preset]").forEach(function (b) {
     b.addEventListener("click", function () {
       applyPreset(b.dataset.preset);
-      if (!b.closest(".lab")) $("lab").scrollIntoView({ block: "start" });
+      if (!b.closest(".lab")) window.goPage("lab");
     });
   });
   var psel0 = $("presetSel");
@@ -2178,7 +2194,7 @@ svg.bd .bv{font-size:16px}
   });
   $("btn-hard").addEventListener("click", function () {
     par.kp = 0.2; par.ki = 0; par.kd = 0; par.d = 2; par.m = 30; par.b = 1;
-    writeSliders(); resetSim(); running = true; setPlayLabel(); $("lab").scrollIntoView({ block: "start" });
+    writeSliders(); resetSim(); running = true; setPlayLabel(); window.goPage("lab");
   });
   window.addEventListener("resize", function () { if (sim) render(); });
 
@@ -2289,16 +2305,24 @@ svg.bd .bv{font-size:16px}
   if(!nb||!nl)return;
   function close(){nl.classList.remove("open");nb.setAttribute("aria-expanded","false")}
   nb.addEventListener("click",function(e){e.stopPropagation();var o=nl.classList.toggle("open");nb.setAttribute("aria-expanded",o?"true":"false")});
-  nl.addEventListener("click",function(e){if(e.target.closest("a"))close()});
   document.addEventListener("click",function(e){if(!e.target.closest(".topnav"))close()});
   document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
-  var links={};[].forEach.call(nl.querySelectorAll("a[data-sec]"),function(a){links[a.getAttribute("data-sec")]=a});
-  function spy(){
-    var y=window.innerHeight*0.35,cur=null;
-    Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=y)cur=id});
-    Object.keys(links).forEach(function(id){links[id].classList.toggle("on",id===cur)});
+  var ids=["story","pid3","lab","analogy"],links={};
+  [].forEach.call(nl.querySelectorAll("a[data-sec]"),function(a){links[a.getAttribute("data-sec")]=a});
+  var hero=document.querySelector("header.hero");
+  function show(id,push){
+    if(ids.indexOf(id)<0)id="story";
+    ids.forEach(function(k){var el=document.getElementById(k);if(el)el.classList.toggle("page-hid",k!==id);links[k].classList.toggle("on",k===id);if(k===id)links[k].setAttribute("aria-current","page");else links[k].removeAttribute("aria-current")});
+    if(hero)hero.classList.toggle("page-off",id!=="story");
+    if(push&&location.hash!=="#"+id)history.pushState(null,"","#"+id);
+    window.scrollTo(0,0);
+    setTimeout(function(){window.dispatchEvent(new Event("resize"))},30);
+    setTimeout(function(){window.dispatchEvent(new Event("resize"))},300);
   }
-  window.addEventListener("scroll",spy,{passive:true});window.addEventListener("resize",spy);spy();
+  window.goPage=function(id){show(id,true)};
+  document.addEventListener("click",function(e){var a=e.target.closest("a[data-sec],a[data-go]");if(!a)return;e.preventDefault();close();show(a.getAttribute("data-sec")||a.getAttribute("data-go"),true)});
+  window.addEventListener("popstate",function(){show(location.hash.slice(1),false)});
+  show(location.hash.slice(1),false);
 })();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
