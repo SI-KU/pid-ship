@@ -786,8 +786,6 @@ svg.bd .bv{font-size:16px}
 .sitefoot b{color:#fff;font-weight:700;letter-spacing:.02em}
 .sitefoot .fb{background:var(--ac);color:#fff;font-weight:700;border-radius:8px;padding:5px 10px;font-size:.82rem}
 @media (max-width:980px){.simrow{grid-template-columns:minmax(0,1fr)}}
-</style>
-<noscript><style>.langbtn{display:none!important}.hud,.shiptag,.modebar,.zoombar{display:none!important}
 /* ===== v10 header title + intro ===== */
 .brand .bt{font:700 .8rem/1.25 var(--font-display);max-width:250px;white-space:normal}
 .brand .bm{flex:0 0 auto}
@@ -798,6 +796,13 @@ svg.bd .bv{font-size:16px}
 .intro .pidtags{margin:0}
 .credit2{margin:12px 0 0;font-size:.85rem;color:var(--ink-2)}
 .readbox h2.first{border-top:1px solid var(--line);padding-top:22px;margin-top:22px}
+
+/* v11 anchor offsets: heading stays visible under sticky bars */
+.readbox [id],#analogy [id],#think [id]{scroll-margin-top:92px}
+#lab [id]{scroll-margin-top:136px}
+
+</style>
+<noscript><style>.langbtn{display:none!important}.hud,.shiptag,.modebar,.zoombar{display:none!important}
 </style></noscript>
 </head>
 <body>
@@ -896,7 +901,7 @@ svg.bd .bv{font-size:16px}
     <div class="vr"><b>SS</b><div><strong data-en="Transient and Steady State">ช่วงเปลี่ยนผ่าน (Transient) และสภาวะคงตัว (Steady State)</strong><span data-en="Transient = the ship is still changing. Steady State = |v| &lt; 0.08 m/s and |a| &lt; 0.01 m/s² for 2.5 s in a row. A ship can be steady yet still outside the berth zone (P only leaves an offset)">Transient = เรือยังเปลี่ยนตำแหน่งอยู่ Steady State = |v| &lt; 0.08 m/s และ |a| &lt; 0.01 m/s² ต่อเนื่อง 2.5 วิ เรืออาจนิ่งแล้วแต่ยังอยู่นอกกรอบจอดได้ (P อย่างเดียวจะค้างห่างท่า)</span></div></div>
   </div>
 <div class="pager"><span></span><a href="#lab" class="pg next" data-go="lab"><small data-en="Next">ถัดไป</small><b data-en="Lab">ห้องทดลอง</b></a></div>
-</article><aside class="toc"><h2 data-en="On this page">ในหน้านี้</h2><nav aria-label="toc"><a href="#s1-sys" data-toc="s1-sys" data-en="System and variables">ระบบและตัวแปร</a><a href="#s1-pid" data-toc="s1-pid" data-en="What P, I and D do">P, I และ D ทำอะไร</a><a href="#s1-eq" data-toc="s1-eq" data-en="The PID equation">สมการ PID</a><a href="#s1-sym" data-toc="s1-sym" data-en="Symptoms">อาการที่ควรแยก</a><a href="#s1-spec" data-toc="s1-spec" data-en="Fixed values">ค่าที่กำหนดไว้</a><a href="#s1-labels" data-toc="s1-labels" data-en="Labels in the lab">ป้ายในห้องทดลอง</a></nav><a class="btn tocgo" href="#lab" data-go="lab" data-en="Go to the lab">ไปที่ห้องทดลอง</a></aside></div>
+</article><aside class="toc"><h2 data-en="On this page">ในหน้านี้</h2><nav aria-label="toc"><a href="#s1-sys" data-toc="s1-sys" data-en="System and variables">ระบบและตัวแปร</a><a href="#s1-pid" data-toc="s1-pid" data-en="What P, I and D do">P, I และ D ทำอะไร</a><a href="#s1-eq" data-toc="s1-eq" data-en="The PID equation">สมการ PID</a><a href="#s1-sym" data-toc="s1-sym" data-en="Symptoms">อาการที่ควรแยก</a><a href="#s1-spec" data-toc="s1-spec" data-en="Fixed values">ค่าที่กำหนดไว้</a><a href="#s1-labels" data-toc="s1-labels" data-en="Labels in the lab">ป้ายในห้องทดลอง</a></nav></aside></div>
 </section>
 
 
