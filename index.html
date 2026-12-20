@@ -787,7 +787,18 @@ svg.bd .bv{font-size:16px}
 .sitefoot .fb{background:var(--ac);color:#fff;font-weight:700;border-radius:8px;padding:5px 10px;font-size:.82rem}
 @media (max-width:980px){.simrow{grid-template-columns:minmax(0,1fr)}}
 </style>
-<noscript><style>.langbtn{display:none!important}.hud,.shiptag,.modebar,.zoombar{display:none!important}</style></noscript>
+<noscript><style>.langbtn{display:none!important}.hud,.shiptag,.modebar,.zoombar{display:none!important}
+/* ===== v10 header title + intro ===== */
+.brand .bt{font:700 .8rem/1.25 var(--font-display);max-width:250px;white-space:normal}
+.brand .bm{flex:0 0 auto}
+@media (max-width:1180px){.brand .bt{display:none}}
+.intro{margin:0 0 6px}
+.intro .lead{font-size:1rem;margin:0 0 14px;color:var(--ink-2)}
+#story .readbox>.intro{margin-top:-6px}
+.intro .pidtags{margin:0}
+.credit2{margin:12px 0 0;font-size:.85rem;color:var(--ink-2)}
+.readbox h2.first{border-top:1px solid var(--line);padding-top:22px;margin-top:22px}
+</style></noscript>
 </head>
 <body>
 
@@ -795,7 +806,7 @@ svg.bd .bv{font-size:16px}
 
 <nav class="topnav" aria-label="เมนู">
   <div class="wrap navin">
-    <a class="brand" href="#story" data-go="story" aria-label="PID × Ship docking"><span class="bm">PID</span><span class="bt" data-en="Ship docking">เทียบท่าเรือ</span></a>
+    <a class="brand" href="#story" data-go="story" aria-label="PID × Ship docking"><span class="bm">PID</span><span class="bt" data-en="Learning Media: Applying PID Control to Ship Docking">สื่อการเรียนรู้การประยุกต์ใช้ PID Control ร่วมกับการเทียบท่าของเรือ</span></a>
     <button type="button" class="navbtn" id="navBtn" aria-expanded="false" aria-controls="navLinks"><span class="bars" aria-hidden="true"></span><span data-en="Menu">เมนู</span></button>
     <ul class="navlinks" id="navLinks">
       <li><a href="#story" data-sec="story"><i>1</i><span data-en="System &amp; PID">ระบบและ PID</span></a></li>
@@ -811,14 +822,14 @@ svg.bd .bv{font-size:16px}
 <main class="pages">
 
 <section id="story" class="page">
-<div class="inner-hero"><div class="wrap"><nav class="crumb" aria-label="breadcrumb"><a href="#story" data-go="story" data-en="PID learning media">สื่อการเรียนรู้ PID</a><i>›</i><span data-en="System and PID">ระบบและ PID</span></nav><span class="kicker" data-en="Part 1 · PID Control × ship docking">ตอนที่ 1 · PID Control × เทียบท่าเรือ</span><h1 data-en="Learning Media: Applying PID Control to Ship Docking">สื่อการเรียนรู้การประยุกต์ใช้ PID Control ร่วมกับการเทียบท่าของเรือ</h1><p data-en="See how PID turns the distance left to the berth into thrust, then tune Kp, Ki and Kd in the lab and watch the ship respond.">ดูว่า PID เปลี่ยนระยะที่เหลือถึงท่าเป็นแรงขับอย่างไร แล้วปรับ Kp, Ki, Kd ในห้องทดลองเพื่อดูผลต่อเรือทันที</p>
-    <div class="pidtags" aria-label="สรุป P I D">
+<div class="inner-hero"><div class="wrap"><nav class="crumb" aria-label="breadcrumb"><a href="#story" data-go="story" data-en="PID learning media">สื่อการเรียนรู้ PID</a><i>›</i><span data-en="System and PID">ระบบและ PID</span></nav><span class="kicker" data-en="Part 1 · PID Control × ship docking">ตอนที่ 1 · PID Control × เทียบท่าเรือ</span><h1 data-en="System and PID">ระบบและ PID</h1><p data-en="How the ship system works, what P, I and D each do, and what to check before tuning.">ระบบเรือทำงานอย่างไร P, I, D ทำหน้าที่อะไร และต้องดูอะไรก่อนปรับค่า</p></div></div>
+<div class="wrap pbody read-layout"><article class="readbox">
+  <div class="intro"><p class="lead" data-en="See how PID turns the distance left to the berth into thrust, then tune Kp, Ki and Kd in the lab and watch the ship respond.">ดูว่า PID เปลี่ยนระยะที่เหลือถึงท่าเป็นแรงขับอย่างไร แล้วปรับ Kp, Ki, Kd ในห้องทดลองเพื่อดูผลต่อเรือทันที</p><div class="pidtags" aria-label="สรุป P I D">
       <div class="tag p"><b>P</b><span data-en="Proportional · far from the pier, push hard">Proportional · ไกลท่า ออกแรงมาก</span></div>
       <div class="tag d"><b>D</b><span data-en="Derivative · ship fast, brake in proportion">Derivative · เรือเร็ว เบรกตาม</span></div>
       <div class="tag i"><b>I</b><span data-en="Integral · stuck off the pier, build up pull-back force">Integral · ค้างห่างท่า สะสมแรงดึงกลับ</span></div>
-    </div><p class="credit" data-en="Created by KU-PowerX">จัดทำโดย KU-PowerX</p></div></div>
-<div class="wrap pbody read-layout"><article class="readbox">
-  <h2 id="s1-sys" class="first" data-en="The system and its variables">ระบบและตัวแปร</h2>
+    </div><p class="credit2" data-en="Created by KU-PowerX">จัดทำโดย KU-PowerX</p></div>
+    <h2 id="s1-sys" class="first" data-en="The system and its variables">ระบบและตัวแปร</h2>
   <p data-en="The goal is to stop the ship exactly at the berth. The controller measures the ship's position, compares it with the berth, and commands thrust from the engine, continuously. This is called feedback control.">โจทย์คือให้เรือหยุดที่จุดจอดพอดี ตัวควบคุมวัดตำแหน่งเรือ เทียบกับจุดจอด แล้วสั่งแรงขับให้เครื่องยนต์ ทำซ้ำต่อเนื่อง วิธีนี้เรียกว่าการควบคุมแบบป้อนกลับ (feedback control)</p>
   <div class="vars v7">
     <div class="vr"><b>r</b><div><strong data-en="Setpoint">จุดหมาย (Setpoint)</strong><span data-en="Berth position, set to 100 m in the lab">ตำแหน่งจุดจอด ในห้องทดลองตั้งไว้ที่ 100 ม.</span></div></div>
@@ -2472,6 +2483,8 @@ svg.bd .bv{font-size:16px}
   document.addEventListener("click",function(e){var a=e.target.closest("a[data-sec],a[data-go]");if(!a)return;e.preventDefault();close();show(a.getAttribute("data-sec")||a.getAttribute("data-go"),true)});
   window.addEventListener("popstate",function(){show(location.hash.slice(1),false)});
   show(location.hash.slice(1),false);
+  if("scrollRestoration" in history)history.scrollRestoration="manual";
+  window.addEventListener("load",function(){setTimeout(function(){window.scrollTo(0,0)},50)});
 })();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
