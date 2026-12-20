@@ -985,17 +985,6 @@ svg.bd .bv{font-size:16px}
     <p><b>F</b> <span data-en="= the external force on the ship (in the circuit, the source voltage V).">= แรงภายนอกที่กระทำต่อเรือ (ในวงจรคือแรงดัน V)</span></p>
   </div>
 
-  <div class="live">
-    <h4 class="glh" data-en="The lab ship as a circuit now">เรือในห้องทดลองตอนนี้ เทียบเป็นวงจร</h4>
-    <div class="livegrid">
-      <div>L = m<b id="r-L">10.0 H</b></div>
-      <div>R = b + Kd<b id="r-R">1.0 Ω</b></div>
-      <div>C = 1 / Kp<b id="r-C">5.0 F</b></div>
-      <div>ζ = R / (2√(L/C))<b id="r-z">0.35</b><span id="r-n" class="badge warn"></span></div>
-    </div>
-    <p class="hint" data-en="Calculated from the PD equation (Ki excluded). It describes the stage where thrust is below its limit, such as when the ship is near the berth. Far from the pier, where the engine is at full power, the ship accelerates at the 5 kN limit.">คำนวณจากสมการ PD (ไม่รวม Ki) ใช้อธิบายช่วงที่แรงขับยังไม่เต็มกำลัง เช่น ตอนเรือใกล้จุดจอด ช่วงไกลท่าที่เครื่องเต็มกำลัง เรือจะเร่งตามขีดจำกัด 5 kN</p>
-    <p class="hint"><span id="r-warn" class="badge bad" style="display:none">Ki สูงเกิน ระบบไม่เสถียร</span></p>
-  </div>
 </section>
 
 <section id="missions">
@@ -2024,6 +2013,7 @@ svg.bd .bv{font-size:16px}
     else { gs.className = "chip no"; gs.textContent = "เข้าท่านิ่งภายใน 60 วิ ไม่ผ่าน"; }
   }
   function updateAnalogy() {
+    if (!$("r-L")) return;
     var c = par.b + par.kd, z = par.kp > 0 ? c / (2 * Math.sqrt(par.m * par.kp)) : Infinity;
     document.querySelectorAll("[id=c-L]").forEach(function (e) { e.textContent = par.m.toFixed(1) + " H"; });
     document.querySelectorAll("[id=c-R]").forEach(function (e) { e.textContent = c.toFixed(1) + " Ω"; });
