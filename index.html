@@ -811,11 +811,6 @@ table{max-width:100%}
 .tablewrap,.tablewrap table{overflow-wrap:anywhere}
 
 /* v16 vertical gain sliders, current direction, sound */
-.ctl-pid .sl{display:grid;grid-template-columns:54px minmax(0,1fr);grid-template-areas:"s t" "s f";column-gap:12px;align-items:start}
-.ctl-pid .sl .top{grid-area:t}
-.ctl-pid .sl small.fx{grid-area:f}
-.ctl-pid .sl .vs{grid-area:s;display:flex;flex-direction:column;align-items:center;gap:4px;font:600 .8rem var(--font-mono);color:var(--ink-2)}
-.vs input.vert{writing-mode:vertical-lr;direction:rtl;-webkit-appearance:slider-vertical;appearance:slider-vertical;width:30px;height:150px;margin:0}
 .dscale{display:flex;justify-content:space-between;align-items:center;font:500 .78rem var(--font-body);color:var(--ink-2);margin-top:-2px}
 .dscale b{font:700 .85rem var(--font-mono);color:var(--ink)}
 .labbar .rstbtn{background:var(--card);border:2px solid var(--ac);color:var(--ac);font-weight:700;border-radius:10px;padding:8px 14px;cursor:pointer;box-shadow:none}
@@ -825,7 +820,6 @@ table{max-width:100%}
 .labbar .sndvol{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;color:var(--ink-2)}
 .labbar .sndvol[hidden],.labbar .sndbtn[hidden]{display:none}
 .labbar .sndvol input{width:90px;height:20px;margin:0}
-@media (max-width:640px){.ctl-pid .sl{grid-template-columns:48px minmax(0,1fr)}}
 
 /* v17 lab: Tune left | animation centre | graphs right */
 .simrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -833,21 +827,48 @@ table{max-width:100%}
 .simT .simctl{padding:14px}
 @media (max-width:980px){.simrow{grid-template-columns:minmax(0,1fr)}.simT{grid-column:auto;order:1}.simR{order:2}.simL{order:0}}
 @media (min-width:1200px){
-  .simrow{grid-template-columns:minmax(250px,290px) minmax(0,1.3fr) minmax(0,1fr)}
+  .simrow{grid-template-columns:minmax(260px,300px) minmax(0,1.3fr) minmax(0,1fr)}
   .simT{grid-column:auto}
-  .simT .simctl{padding:12px}
-  .simT .ctl-top{grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:12px}
-  .simT .ctl-pid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-  .simT .ctl-pid .sl{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
-  .simT .ctl-pid .sl .top{flex-direction:column;align-items:center;gap:2px;order:0}
-  .simT .ctl-pid .sl label{font-size:.82rem;line-height:1.25}
-  .simT .ctl-pid .sl label .u{display:block;margin:1px 0 0}
-  .simT .ctl-pid .sl .vs{order:1}
-  .simT .ctl-pid .sl output{font-size:.9rem;font-weight:700}
-  .simT .ctl-pid .sl small.fx{display:none}
-  .simT .vs input.vert{height:140px}
+  .simT .simctl{padding:14px}
+  .simT .ctl-top{grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:14px}
+  .simT .ctl-pid{grid-template-columns:minmax(0,1fr);gap:12px}
   .simT .presetbox select{flex:1 1 100%}
 }
+/* calmer lab: hide long hints, keep the one-line live value */
+.simT small.fx .fxs{display:none}
+.simT small.fx{margin-top:2px}
+.simT small.fx .fxd{margin-top:4px;font-size:.76rem}
+.simT .sl .top{align-items:baseline}
+.simT .sl label{font-size:.9rem}
+details.lgd{margin:0 0 4px}
+details.lgd>summary{cursor:pointer;font:600 .88rem var(--font-body);color:var(--ink-2);padding:6px 0}
+}
+
+/* v18 two-row header: title + tools on top, menu tabs below (no overlap) */
+:root{--navh:60px}
+@media (min-width:861px){
+  :root{--navh:106px}
+  .topnav .navin{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand fix" "links links";column-gap:14px;align-items:center;min-height:0}
+  .topnav .brand{grid-area:brand;min-width:0;margin:0;padding:8px 0}
+  .topnav .brand .bt{display:block;max-width:none;font:700 1rem/1.3 var(--font-display);white-space:normal}
+  .topnav .fixbar{grid-area:fix;margin:0}
+  .topnav .navlinks{grid-area:links;margin:0;justify-content:flex-start;border-top:1px solid var(--line);gap:2px}
+  .topnav .navlinks a{height:44px;padding:0 14px;font-size:.93rem}
+  .topnav .navlinks a.on::after{left:8px;right:8px}
+  .toc-h{top:var(--navh)}
+  .readbox [id],#analogy [id],#think [id]{scroll-margin-top:calc(var(--navh) + 22px)}
+  #lab [id]{scroll-margin-top:calc(var(--navh) + 78px)}
+}
+@media (max-width:860px){.topnav .brand .bt{display:none}}
+
+/* v18 side padding for blocks outside .wrap + calmer spacing */
+section.page>.pager,section.page>.tryit{width:calc(100% - 40px);max-width:1240px;margin-left:auto;margin-right:auto;box-sizing:border-box}
+@media (min-width:1700px){section.page>.pager,section.page>.tryit{max-width:1400px}}
+@media (min-width:2200px){section.page>.pager,section.page>.tryit{max-width:1560px}}
+section.page>.pager{margin-bottom:36px}
+details.lgd{padding:0 4px}
+.simleg{padding:8px 14px}
+.simlab{display:block}
 </style>
 <noscript><style>.langbtn{display:none!important}.hud,.shiptag,.modebar,.zoombar{display:none!important}
 </style></noscript>
@@ -861,7 +882,7 @@ table{max-width:100%}
     <a class="brand" href="#story" data-go="story" aria-label="PID × Ship docking"><span class="bm">PID</span><span class="bt" data-en="Learning Media: Applying PID Control to Ship Docking">สื่อการเรียนรู้การประยุกต์ใช้ PID Control ร่วมกับการเทียบท่าของเรือ</span></a>
     <button type="button" class="navbtn" id="navBtn" aria-expanded="false" aria-controls="navLinks"><span class="bars" aria-hidden="true"></span><span data-en="Menu">เมนู</span></button>
     <ul class="navlinks" id="navLinks">
-      <li><a href="#story" data-sec="story"><i>1</i><span data-en="System &amp; PID">ระบบและ PID</span></a></li>
+      <li><a href="#story" data-sec="story"><i>1</i><span data-en="Control System">ระบบควบคุม</span></a></li>
       <li><a href="#lab" data-sec="lab"><i>2</i><span data-en="Gain Tuning Lab">ทดลองปรับ Gain</span></a></li>
       <li><a href="#analogy" data-sec="analogy"><i>3</i><span data-en="PID vs. mechanical and electrical variables">เปรียบเทียบ PID กับตัวแปรทางกลและไฟฟ้า</span></a></li>
       <li><a href="#think" data-sec="think"><i>4</i><span data-en="Think about it">ชวนคิด</span></a></li>
@@ -958,20 +979,15 @@ table{max-width:100%}
 <div class="wrap pbody">
   <div id="lab-sim" class="tgt"></div>
   <div class="lab simlab">
-  <div class="howto">
-    <div><b class="n">1</b><span data-en="Pick a Gain preset, or drag Kp · Ki · Kd yourself.">เลือกชุดค่า Gain ตั้งต้น หรือเลื่อน Kp · Ki · Kd เอง</span></div>
-    <div><b class="n">2</b><span data-en="Set the ocean current d and see which way it pushes the ship.">ตั้งกระแสน้ำ d แล้วดูว่าเรือถูกผลักไปทางไหน</span></div>
-    <div><b class="n">3</b><span data-en="Read the result from the ship, the graph of e and the summary strip below it.">อ่านผลจากภาพเรือ กราฟ e และแถบสรุปที่อยู่ด้านล่าง</span></div>
-  </div>
   <div class="panel simcard">
     <div class="simleg">
-      <div class="lgs" aria-label="สัญลักษณ์">
+      <details class="lgd"><summary data-en="Symbols in the picture">สัญลักษณ์ในภาพ</summary><div class="lgs" aria-label="สัญลักษณ์">
         <span class="lgi"><i class="ln"></i><span class="lgt"><b data-en="Distance remaining e">ระยะที่เหลือ e</b><small data-en="the graph line; the closer to 0, the closer to the berth">เส้นในกราฟ ยิ่งใกล้ 0 ยิ่งใกล้ท่า</small></span></span>
         <span class="lgi"><i class="ln dash"></i><span class="lgt"><b data-en="Berth, e = 0">จุดจอด e = 0</b><small data-en="dashed green line, the ship's target">เส้นประเขียว เป้าหมายของเรือ</small></span></span>
         <span class="lgi"><i class="band"></i><span class="lgt"><b data-en="Berth zone ±2 m">กรอบจอด ±2 ม.</b><small data-en="green band; inside it = docked">แถบเขียว เรืออยู่ในแถบนี้ = เข้าท่า</small></span></span>
         <span class="lgi"><i class="carr"></i><span class="lgt"><b data-en="Current d">กระแสน้ำ d</b><small data-en="blue arrows on the water, showing which way it pushes">ลูกศรฟ้าบนผิวน้ำ ชี้ทางที่กระแสผลักเรือ</small></span></span>
         <span class="lgi"><i class="dot" style="background:var(--pc)"></i><i class="dot" style="background:var(--ic)"></i><i class="dot" style="background:var(--dc)"></i><span class="lgt"><b data-en="Thrust u">แรงขับ u</b><small data-en="arrow on the ship; its colour is the leading term: orange P, green I, blue D">ลูกศรบนเรือ สีบอกเทอมที่คุมอยู่ ส้ม P · เขียว I · น้ำเงิน D</small></span></span>
-      </div>
+      </div></details>
       <div class="labbar">
       <button type="button" class="primary" id="btn-play" aria-pressed="false">หยุดชั่วคราว</button>
       <button type="button" id="btn-reset" class="rstbtn" data-en="Start / Reset">เริ่ม / Reset</button>
@@ -1001,13 +1017,13 @@ table{max-width:100%}
       </div>
       <div class="ctl-pid">
         <div class="sl p"><div class="top"><label for="kp" data-en="Kp · Proportional gain <span class=&quot;u&quot;>kN/m</span>">Kp · อัตราขยายสัดส่วน <span class="u">kN/m</span></label><output id="o-kp" for="kp">0.20</output></div>
-            <div class="vs"><b>1</b><input type="range" id="kp" class="vert" min="0" max="1" step="0.01" value="0.2" orient="vertical" aria-orientation="vertical"><b>0</b></div>
+            <input type="range" id="kp" min="0" max="1" step="0.01" value="0.2">
             <small class="fx"><span class="fxs" data-en="Higher → faster approach, smaller offset, but more overshoot and swing · 0 = P off">เพิ่ม → เข้าเร็วขึ้น ค่าค้างลด แต่เลยท่าและแกว่งมากขึ้น · 0 = ปิด P</span><span class="fxd" id="fx-kp"></span></small></div>
         <div class="sl i"><div class="top"><label for="ki" data-en="Ki · Integral gain <span class=&quot;u&quot;>kN/(m·s)</span>">Ki · อัตราขยายปริพันธ์ <span class="u">kN/(m·s)</span></label><output id="o-ki" for="ki">0.000</output></div>
-            <div class="vs"><b>1</b><input type="range" id="ki" class="vert" min="0" max="1" step="0.01" value="0.0" orient="vertical" aria-orientation="vertical"><b>0</b></div>
+            <input type="range" id="ki" min="0" max="1" step="0.01" value="0.0">
             <small class="fx"><span class="fxs" data-en="Higher → offset removed faster, but more swing; past the limit = unstable · 0 = I off">เพิ่ม → ล้างค่าค้างเร็วขึ้น แต่แกว่งมากขึ้น เกินเกณฑ์ = ไม่เสถียร · 0 = ปิด I</span><span class="fxd" id="fx-ki"></span></small></div>
         <div class="sl d"><div class="top"><label for="kd" data-en="Kd · Derivative gain <span class=&quot;u&quot;>kN·s/m</span>">Kd · อัตราขยายอนุพันธ์ <span class="u">kN·s/m</span></label><output id="o-kd" for="kd">0.0</output></div>
-            <div class="vs"><b>1</b><input type="range" id="kd" class="vert" min="0" max="1" step="0.01" value="0.0" orient="vertical" aria-orientation="vertical"><b>0</b></div>
+            <input type="range" id="kd" min="0" max="1" step="0.01" value="0.0">
             <small class="fx"><span class="fxs" data-en="Higher → more braking, less overshoot and swing, but slower approach · does not reduce the offset · 0 = D off">เพิ่ม → เบรกมากขึ้น เลยท่าและแกว่งลด แต่เข้าช้าลง · ไม่ช่วยลดค่าค้าง · 0 = ปิด D</span><span class="fxd" id="fx-kd"></span></small></div>
       </div>
       <details class="adv"><summary data-en="Ship settings (advanced): mass m and water drag b">ตั้งค่าเรือ (ขั้นสูง): มวล m และแรงต้านน้ำ b</summary>
@@ -2589,7 +2605,7 @@ table{max-width:100%}
   var tocs=[].slice.call(document.querySelectorAll("[data-toc]"));
   document.addEventListener("click",function(e){var a=e.target.closest("a[data-toc]");if(!a)return;e.preventDefault();var t=document.getElementById(a.getAttribute("data-toc"));if(t)t.scrollIntoView({behavior:"smooth",block:"start"})});
   function tocSpy(){
-    var groups=[];[].forEach.call(document.querySelectorAll("section.page:not(.page-hid)"),function(sec){var items=[].slice.call(sec.querySelectorAll("a[data-toc]"));if(!items.length)return;var cur=null;items.forEach(function(a){var t=document.getElementById(a.getAttribute("data-toc"));if(t&&t.getBoundingClientRect().top<=150)cur=a});if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-6)cur=items[items.length-1];items.forEach(function(a){a.classList.toggle("on",a===cur)})});
+    var groups=[];[].forEach.call(document.querySelectorAll("section.page:not(.page-hid)"),function(sec){var items=[].slice.call(sec.querySelectorAll("a[data-toc]"));if(!items.length)return;var cur=null;items.forEach(function(a){var t=document.getElementById(a.getAttribute("data-toc"));if(t&&t.getBoundingClientRect().top<=(document.querySelector(".topnav").offsetHeight+54))cur=a});if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-6)cur=items[items.length-1];items.forEach(function(a){a.classList.toggle("on",a===cur)})});
   }
   window.addEventListener("scroll",tocSpy,{passive:true});
   window.goPage=function(id){show(id,true)};
