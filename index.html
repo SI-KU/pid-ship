@@ -925,6 +925,11 @@ details.lgd{padding:0 4px}
 .simT small.fx .fxd{display:none!important}
 .bigsub{margin:10px 0 2px;font-size:.95rem;color:var(--ink)}
 .howto{margin:8px 0 10px;padding-left:1.3em;font-size:.92rem;line-height:1.6}.howto li{margin:2px 0}
+.goalh{font-weight:700;font-size:.85rem;margin:6px 0 4px;color:var(--ink-2)}
+.insight .goals{flex-direction:column;gap:6px}
+.insight .goals .chip{border-radius:10px;font-size:.9rem;padding:9px 12px;line-height:1.4}
+.insight .goals .chip.ok{background:color-mix(in srgb,var(--good) 14%,var(--card))}
+.insight .goals .chip.no{background:color-mix(in srgb,var(--bad) 14%,var(--card))}
 </style>
 <noscript><style>.langbtn{display:none!important}.hud,.shiptag,.modebar,.zoombar{display:none!important}
 </style></noscript>
@@ -1258,12 +1263,13 @@ details.lgd{padding:0 4px}
     <div class="panel dres">
           <h3 data-en="Docking result">ผลการเทียบท่า</h3>
           <div class="metrics">
-            <div class="metric"><span>เวลา</span><b id="m-t">0 วิ</b></div>
-            <div class="metric"><span>ห่างอีก</span><b id="m-e">100.0 ม.</b></div>
-            <div class="metric"><span>เลยท่าสูงสุด</span><b id="m-over">0.0 ม.</b></div>
-            <div class="metric"><span>ออกนอกแถบ ±2 ม. ล่าสุด</span><b id="m-settle">0 วิ</b></div>
-            <div class="metric"><span>เข้าสู่ Steady State ที่</span><b id="m-ss">ยังไม่นิ่ง</b></div>
+            <div class="metric"><span data-en="Time elapsed">เวลาที่ผ่านไป</span><b id="m-t">0 วิ</b></div>
+            <div class="metric"><span data-en="Distance to berth now">ห่างจากจุดจอดตอนนี้</span><b id="m-e">100.0 ม.</b></div>
+            <div class="metric"><span data-en="Furthest past the berth">เลยท่าไปไกลสุด</span><b id="m-over">0.0 ม.</b></div>
+            <div class="metric"><span data-en="Last time outside the ±2 m zone">ครั้งล่าสุดที่ออกนอกกรอบจอด ±2 ม. (วินาทีที่)</span><b id="m-settle">0 วิ</b></div>
+            <div class="metric"><span data-en="Settled (Steady State) since">นิ่งแล้ว (Steady State) ตั้งแต่วินาทีที่</span><b id="m-ss">ยังไม่นิ่ง</b></div>
           </div>
+          <div class="goalh" data-en="Goals">เป้าหมาย 2 ข้อ</div>
           <div class="goals">
             <span class="chip wait" id="g-over">เลยท่าไม่เกิน 5 ม.</span>
             <span class="chip wait" id="g-settle">นิ่งภายใน 60 วิ</span>
@@ -2335,7 +2341,7 @@ details.lgd{padding:0 4px}
     var WHY = { P: "ยิ่งห่างยิ่งเร่ง ตามระยะห่าง", D: "เบรกตามความเร็ว ไม่ให้ไหลเลยท่า", I: "ค้างห่างท่ามานาน จึงเพิ่มแรงชดเชยกระแส" };
     var cmap = { P: "var(--pc)", I: "var(--ic)", D: "var(--dc)" };
     var sat = Math.abs(sim.uRaw) > FMAX ? ' <span class="sat">· เครื่องเต็มกำลัง</span>' : "";
-    $("domline").innerHTML = dom ? '<b style="color:' + cmap[dom] + '">' + dom + " คุมอยู่</b> · " + WHY[dom] + sat : "ทรงตัวอยู่ที่จุดจอด ไม่ต้องออกแรงมาก";
+    $("domline").innerHTML = dom ? '<b style="color:' + cmap[dom] + '">' + dom + " คุมอยู่</b>" : "ทรงตัวอยู่ที่จุดจอด ไม่ต้องออกแรงมาก";
     ["p", "i", "d"].forEach(function (k) {
       $("hc-" + k).classList.toggle("on", dom === k.toUpperCase());
       $("hv-" + k).textContent = (k === "p" ? sim.pT : k === "i" ? sim.iT : sim.dT).toFixed(1);
@@ -2364,9 +2370,9 @@ details.lgd{padding:0 4px}
     updateMode();
     var nc = $("nowchip");
     nc.className = "nowchip" + (dom ? " " + dom.toLowerCase() : "");
-    nc.innerHTML = dom ? dom + " คุมอยู่<small>" + WHY[dom] + "</small>" : "ทรงตัวที่จุดจอด";
+    nc.innerHTML = dom ? dom + " คุมอยู่" : "ทรงตัวที่จุดจอด";
     var tg = $("shiptag");
-    if (gl) { tg.hidden = false; tg.className = "shiptag " + (dom ? dom.toLowerCase() : "p"); tg.innerHTML = dom ? dom + " คุมอยู่<small>" + WHY[dom] + "</small>" : "ทรงตัวที่จุดจอด"; if (!dom) tg.className = "shiptag i"; }
+    if (gl) { tg.hidden = false; tg.className = "shiptag " + (dom ? dom.toLowerCase() : "p"); tg.innerHTML = dom ? dom + " คุมอยู่" : "ทรงตัวที่จุดจอด"; if (!dom) tg.className = "shiptag i"; }
     else tg.hidden = true;
     var e = TARGET - sim.s;
     $("hud-e").textContent = "ห่าง " + e.toFixed(1) + " ม."; $("hud-v").textContent = "v " + sim.v.toFixed(2) + " m/s";
@@ -2395,11 +2401,12 @@ details.lgd{padding:0 4px}
     $("m-over").textContent = sim.maxOver.toFixed(1) + " ม.";
     $("m-settle").textContent = sim.lastOut.toFixed(0) + " วิ";
     var go = $("g-over"), gs = $("g-settle");
-    if (sim.maxOver > 5) { go.className = "chip no"; go.textContent = "เลยท่าเกิน 5 ม. ไม่ผ่าน"; }
-    else { go.className = sim.t >= 60 ? "chip ok" : "chip wait"; go.textContent = sim.t >= 60 ? "เลยท่าไม่เกิน 5 ม. ผ่าน" : "เลยท่าไม่เกิน 5 ม. ยังไม่เกิน"; }
-    if (sim.t < 60) { gs.className = "chip wait"; gs.textContent = "เข้าท่านิ่งภายใน 60 วิ รอผลที่ 60 วิ"; }
-    else if (sim.lastOut < 60) { gs.className = "chip ok"; gs.textContent = "เข้าท่านิ่งภายใน 60 วิ ผ่าน"; }
-    else { gs.className = "chip no"; gs.textContent = "เข้าท่านิ่งภายใน 60 วิ ไม่ผ่าน"; }
+    if (sim.maxOver > 5) { go.className = "chip no"; go.textContent = TT("✗ ไม่ผ่าน · เลยท่าไปไกลสุด " + sim.maxOver.toFixed(1) + " ม. (ต้องไม่เกิน 5 ม.)", "✗ Fail · overshot " + sim.maxOver.toFixed(1) + " m (must stay under 5 m)"); }
+    else if (sim.t >= 60) { go.className = "chip ok"; go.textContent = TT("✓ ผ่าน · เลยท่าไปไกลสุด " + sim.maxOver.toFixed(1) + " ม. (ไม่เกิน 5 ม.)", "✓ Pass · overshot " + sim.maxOver.toFixed(1) + " m (under 5 m)"); }
+    else { go.className = "chip wait"; go.textContent = TT("○ กำลังดู · เลยท่าไม่เกิน 5 ม. (ตอนนี้ " + sim.maxOver.toFixed(1) + " ม.)", "○ Watching · overshoot under 5 m (now " + sim.maxOver.toFixed(1) + " m)"); }
+    if (sim.t < 60) { gs.className = "chip wait"; gs.textContent = TT("○ รอผลที่ 60 วิ · ต้องนิ่งในกรอบจอด ±2 ม. ภายใน 60 วิ", "○ Result at 60 s · must settle inside ±2 m within 60 s"); }
+    else if (sim.lastOut < 60) { gs.className = "chip ok"; gs.textContent = TT("✓ ผ่าน · นิ่งในกรอบจอดภายใน 60 วิ", "✓ Pass · settled in the berth zone within 60 s"); }
+    else { gs.className = "chip no"; gs.textContent = TT("✗ ไม่ผ่าน · ยังออกนอกกรอบจอดหลัง 60 วิ (ล่าสุดที่ " + sim.lastOut.toFixed(0) + " วิ)", "✗ Fail · still outside the zone after 60 s (last at " + sim.lastOut.toFixed(0) + " s)"); }
   }
   function updateAnalogy() {
     if (!$("r-L")) return;
