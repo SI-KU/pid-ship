@@ -2070,7 +2070,7 @@ details.lgd{padding:0 4px}
   function nice(range, n) { var p = Math.pow(10, Math.floor(Math.log10(range / n))), m = range / n / p; return (m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10) * p; }
   function fmt(v) { return String(Math.round(v * 100) / 100); }
 
-  var view = { x0: 0, x1: TMAX, auto: true }, yv = { e: null, u: null }, MINSPAN = 3, autoE = null;
+  var view = { x0: 0, x1: TMAX, auto: true }, yv = { e: null, u: null }, MINSPAN = 3, autoE = null, autoUc = null;
   function tLo() { return sim.h.t.length ? sim.h.t[0] : 0; }
   function tHi() { return Math.max(TMAX, sim.t); }
   function syncView() { if (view.auto) { var hi = Math.max(TMAX, sim.t); view.x1 = hi; view.x0 = hi - TMAX; } }
@@ -2101,7 +2101,7 @@ details.lgd{padding:0 4px}
       if (Math.abs(v) > 1e-9 && Math.abs(py - lastPy) < 15) continue;
       lastPy = py;
       ctx.strokeStyle = Math.abs(v) < 1e-9 ? cols["--ink-2"] : cols["--line"]; ctx.lineWidth = Math.abs(v) < 1e-9 ? 1.4 : 1;
-      ctx.beginPath(); ctx.moveTo(ml, py); ctx.lineTo(W - mr, py); ctx.stroke();
+      if (!(key === "e" && Math.abs(v) < 1e-9)) { ctx.beginPath(); ctx.moveTo(ml, py); ctx.lineTo(W - mr, py); ctx.stroke(); }
       ctx.fillStyle = cols["--ink-2"]; ctx.fillText(fmt(v), ml - 6, py);
     }
     ctx.textAlign = "center"; ctx.textBaseline = "top";
@@ -2158,13 +2158,13 @@ details.lgd{padding:0 4px}
       for (var i = 0; i < h.e.length; i++) { if (h.e[i] < mn) mn = h.e[i]; if (h.e[i] > mx) mx = h.e[i]; }
       return { def: autoE || [Math.floor(Math.min(-10, mn - 5) / 10) * 10, Math.ceil(Math.max(105, mx + 5) / 10) * 10],
                series: [{ name: "ระยะห่าง", data: h.e, color: cols["--ink"], w: 2.4 }],
-               bands: [{ lo: -TOL, hi: TOL, color: cols["--good"] }], hl: [{ v: 0, color: cols["--good"] }] };
+               bands: [{ lo: -TOL, hi: TOL, color: cols["--good"] }], hl: [{ v: 0, color: cols["--good"] }, { v: TOL, color: cols["--good"] }, { v: -TOL, color: cols["--good"] }] };
     }
     var L = FMAX * 1.5, KK = 5, tf = { L: L, f: function (v) { var a = Math.abs(v); return a <= L ? v : (v < 0 ? -1 : 1) * (L + KK * Math.log(1 + (a - L) / KK)); } };
     var lo = -L, hi = L, note = null;
     [h.p, h.i, h.d, h.u].forEach(function (arr, ai) { if (ai === 0 && !(par.kp > 0) || ai === 1 && !(par.ki > 0) || ai === 2 && !(par.kd > 0)) return; for (var q = 0; q < arr.length; q++) { var tv = tf.f(arr[q]); if (tv < lo) lo = tv; if (tv > hi) hi = tv; if (Math.abs(arr[q]) > L) note = "แกนย่อ >±7.5 kN"; } });
     lo = Math.floor((lo - 0.5) / 2.5) * 2.5; hi = Math.ceil((hi + 0.5) / 2.5) * 2.5;
-    return { note: note, tf: tf, def: [lo, hi], series: [
+    return { note: autoUc ? null : note, tf: tf, def: autoUc || [lo, hi], series: [
       par.kp > 0 ? { name: "P", data: h.p, color: cols["--pc"], w: 1.8 } : null, par.ki > 0 ? { name: "I", data: h.i, color: cols["--ic"], w: 1.8 } : null,
       par.kd > 0 ? { name: "D", data: h.d, color: cols["--dc"], w: 1.8 } : null, { name: "รวม", data: h.u, color: cols["--ink"], w: 2.6 }].filter(Boolean),
       bands: null, hl: [{ v: FMAX, color: cols["--bad"] }, { v: -FMAX, color: cols["--bad"] }] };
@@ -2182,8 +2182,19 @@ details.lgd{padding:0 4px}
     var k = 0.22; autoE = [autoE[0] + (tg[0] - autoE[0]) * k, autoE[1] + (tg[1] - autoE[1]) * k];
     if (Math.abs(autoE[0] - tg[0]) < 0.05 && Math.abs(autoE[1] - tg[1]) < 0.05) autoE = tg.slice();
   }
+  function updateAutoU() {
+    var keep = autoUc; autoUc = null; var ov = chartSpec("u").def; autoUc = keep; var tg = ov, h = sim.h;
+    if (sim.ssT !== null && h.u.length) {
+      var m = 0, arrs = [h.u]; if (par.kp > 0) arrs.push(h.p); if (par.ki > 0) arrs.push(h.i); if (par.kd > 0) arrs.push(h.d);
+      arrs.forEach(function (a) { for (var i = Math.max(0, a.length - 80); i < a.length; i++) m = Math.max(m, Math.abs(a[i])); });
+      var half = Math.max(1, Math.ceil(m * 1.8 * 2) / 2); tg = [-half, half];
+    }
+    if (!autoUc) autoUc = ov.slice();
+    var k = 0.22; autoUc = [autoUc[0] + (tg[0] - autoUc[0]) * k, autoUc[1] + (tg[1] - autoUc[1]) * k];
+    if (Math.abs(autoUc[0] - tg[0]) < 0.03 && Math.abs(autoUc[1] - tg[1]) < 0.03) autoUc = tg === ov ? null : tg.slice();
+  }
   function drawCharts() {
-    syncView(); updateAutoE();
+    syncView(); updateAutoE(); updateAutoU();
     ["e", "u"].forEach(function (k) { var sp = chartSpec(k); drawChart(charts[k], k, sp.def, sp.series, sp.bands, sp.hl, sp.note, sp.tf); });
     if (big.open) { [[big, "e"], [big2, "u"]].forEach(function (q) { var sp2 = chartSpec(q[1]); drawChart(q[0], q[1], sp2.def, sp2.series, sp2.bands, sp2.hl, sp2.note, sp2.tf); }); }
   }
