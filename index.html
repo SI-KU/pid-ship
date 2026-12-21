@@ -1074,9 +1074,9 @@ details.lgd{padding:0 4px}
 <div class="simcol simT">
     <div class="simctl">
       <div class="ctl-top">
-        <div class="sl env"><div class="top"><label for="dist" data-en="d · Current direction and strength (left − / right +) <span class=&quot;u&quot;>kN</span>">d · ทิศและแรงของกระแสน้ำ (ซ้าย − / ขวา +) <span class="u">kN</span></label><output id="o-dist" for="dist">1.0 kN</output></div>
+        <div class="sl env"><div class="top"><label for="dist" data-en="d · Current (left − / right +) <span class=&quot;u&quot;>kN</span>">d · กระแสน้ำ (ซ้าย − / ขวา +) <span class="u">kN</span></label><output id="o-dist" for="dist">1.0 kN</output></div>
             <input type="range" id="dist" min="-3" max="3" step="0.1" value="-0.5"><div class="dscale"><span data-en="◀ − flows left">◀ − น้ำไหลไปซ้าย</span><b>0</b><span data-en="+ flows right ▶">+ น้ำไหลไปขวา ▶</span></div>
-            <small class="fx"><span class="fxs" data-en="Slide right (+) = water flows right · slide left (−) = water flows left. The pier is on the right">เลื่อนขวา (+) = น้ำไหลไปทางขวา · เลื่อนซ้าย (−) = น้ำไหลไปทางซ้าย (ท่าอยู่ทางขวา)</span><span class="fxd" id="fx-dist"></span></small></div>
+            <small class="fx"><span class="fxd" id="fx-dist"></span></small></div>
         <div class="presetbox">
           <label for="presetSel" data-en="Gain preset (Kp · Ki · Kd)">ชุดค่า Gain ตั้งต้น (Kp · Ki · Kd)</label>
           <div class="prow"><select id="presetSel" aria-label="Gain preset">
@@ -2371,7 +2371,7 @@ details.lgd{padding:0 4px}
     var bal = $("hud-bal"), accN = (sim.u - par.b * sim.v + par.d) / par.m;
     if (Math.abs(par.d) < 0.05) bal.textContent = "";
     else bal.textContent = "แรงขับ " + sim.u.toFixed(1) + " kN สู้กระแส " + Math.abs(par.d).toFixed(1) + " kN · " +
-      (Math.abs(accN) < 0.01 && Math.abs(sim.v) < 0.05 ? "สมดุล เรือต้านกระแสอยู่ได้" : accN * (par.d < 0 ? 1 : -1) > 0 ? "แรงขับชนะ เรือไปทางท่า" : "กระแสชนะ เรือถูกพัดห่างท่า");
+      (Math.abs(accN) < 0.01 && Math.abs(sim.v) < 0.05 ? (par.ki === 0 && Math.abs(TARGET - sim.s) > TOL ? TT("สมดุล เรือขับสู้กระแสพอดี P อย่างเดียวเพิ่มแรงต่อไม่ได้ ลองเพิ่ม Ki", "Balanced: engine just cancels the current. P alone cannot push harder, try Ki") : TT("สมดุล เรือต้านกระแสอยู่ได้", "Balanced: holding against the current")) : accN * (par.d < 0 ? 1 : -1) > 0 ? "แรงขับชนะ เรือไปทางท่า" : "กระแสชนะ เรือถูกพัดห่างท่า");
     $("m-t").textContent = sim.t.toFixed(0) + " วิ";
     $("m-e").textContent = e.toFixed(1) + " ม.";
     $("m-over").textContent = sim.maxOver.toFixed(1) + " ม.";
@@ -2473,9 +2473,9 @@ details.lgd{padding:0 4px}
       w.connect(wf); wf.connect(N.water); N.water.connect(N.pan); N.pan.connect(N.master); w.start();
       var lfo2 = ctx.createOscillator(), l2g = ctx.createGain(); lfo2.frequency.value = 0.37; l2g.gain.value = 300; lfo2.connect(l2g); l2g.connect(wf.frequency); lfo2.start();
       var v = mkNoise(ctx, true), vf = ctx.createBiquadFilter(); vf.type = "lowpass"; vf.frequency.value = 380;
-      N.wave = ctx.createGain(); N.wave.gain.value = 0.14;
+      N.wave = ctx.createGain(); N.wave.gain.value = 0.32;
       v.connect(vf); vf.connect(N.wave); N.wave.connect(N.master); v.start();
-      var lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = 0.14; lg.gain.value = 0.08; lfo.connect(lg); lg.connect(N.wave.gain); lfo.start();
+      var lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = 0.14; lg.gain.value = 0.18; lfo.connect(lg); lg.connect(N.wave.gain); lfo.start();
       /* soft background pad (slow chord) */
       var pf = ctx.createBiquadFilter(); pf.type = "lowpass"; pf.frequency.value = 900; N.pad = ctx.createGain(); N.pad.gain.value = 0.05; pf.connect(N.pad); N.pad.connect(N.master);
       [110, 164.81, 220, 277.18].forEach(function (hz, i) {
@@ -2511,9 +2511,9 @@ details.lgd{padding:0 4px}
     function update(u, d, running) {
       if (!ctx || !want) return;
       var t = ctx.currentTime, lab = labVisible(), a = Math.min(Math.abs(u) / FMAX, 1), ds = Math.min(Math.abs(d) / 3, 1);
-      N.water.gain.setTargetAtTime(lab ? 0.02 + 0.06 * ds : 0.025, t, 0.3);
+      N.water.gain.setTargetAtTime(lab ? 0.04 + 0.1 * ds : 0.05, t, 0.3);
       if (N.pan.pan) N.pan.pan.setTargetAtTime(lab ? Math.max(-0.8, Math.min(0.8, d / 3 * 0.8)) : 0, t, 0.3);
-      N.eng.gain.setTargetAtTime(lab && running ? 0.12 + 0.5 * a : 0, t, 0.25); N.o3.frequency.setTargetAtTime(68 + 70 * a, t, 0.25);
+      N.eng.gain.setTargetAtTime(lab && running ? 0.07 + 0.3 * a : 0, t, 0.25); N.o3.frequency.setTargetAtTime(68 + 70 * a, t, 0.25);
       N.o1.frequency.setTargetAtTime(38 + 34 * a, t, 0.25); N.o2.frequency.setTargetAtTime(57 + 51 * a, t, 0.25);
     }
     function vol(v) { if (N.master) N.master.gain.setTargetAtTime(v, ctx.currentTime, 0.05); }
@@ -2606,7 +2606,7 @@ details.lgd{padding:0 4px}
     var wide = window.innerWidth > 980, hs = vw < 600 ? clamp(vw * 0.95, 300, 380) : wide ? clamp(vw * 0.6, 300, 400) : clamp(vw * 0.46, 260, Math.min(480, Math.max(260, vh * 0.55)));
     s3.dataset.h = Math.round(hs); if (s2) s2.dataset.h = Math.round(clamp(vw * 0.4, 200, 300));
     var cw = ce.clientWidth || vw, hc = wide ? 150 : Math.round(clamp(cw * 0.36, 160, 240));
-    ce.dataset.h = wide ? Math.max(190, Math.round(hs) - 108) : hc; cu.dataset.h = wide ? 170 : hc;
+    ce.dataset.h = wide ? Math.max(170, Math.round((hs - 60) / 2)) : hc; cu.dataset.h = ce.dataset.h; ce.style.height = ""; cu.style.height = "";
     
   }
   /* ทำให้ฝั่งซ้าย (ฉาก + ใครออกแรง) สูงเท่าฝั่งขวา (Block Diagram + กราฟ) */
@@ -2629,7 +2629,8 @@ details.lgd{padding:0 4px}
     }
     /* 2) right column (chart e) takes up the rest */
     var tH = Math.max(L.getBoundingClientRect().height, T && wide3 ? T.getBoundingClientRect().height : 0), diff = tH - R.getBoundingClientRect().height;
-    if (Math.abs(diff) >= 3) { var h = clamp(Math.round((+ce.dataset.h) + diff), 160, 760); ce.dataset.h = h; ce.style.height = h + "px"; }
+    var cuE = $("chart-u");
+    if (Math.abs(diff) >= 3) { var h = clamp(Math.round(((+ce.dataset.h) + (+cuE.dataset.h) + diff) / 2), 150, 420); ce.dataset.h = h; cuE.dataset.h = h; ce.style.height = h + "px"; cuE.style.height = h + "px"; }
     if (T && wide3) T.style.minHeight = Math.round(Math.max(tH, R.getBoundingClientRect().height)) + "px";
   }
   applyHeights();
