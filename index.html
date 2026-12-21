@@ -930,6 +930,10 @@ details.lgd{padding:0 4px}
 .insight .goals .chip{border-radius:10px;font-size:.9rem;padding:9px 12px;line-height:1.4}
 .insight .goals .chip.ok{background:color-mix(in srgb,var(--good) 14%,var(--card))}
 .insight .goals .chip.no{background:color-mix(in srgb,var(--bad) 14%,var(--card))}
+.tnow{font:500 .78rem var(--font-body);color:var(--ink-2);margin-left:8px}.tnow b{font:700 .85rem var(--font-mono);color:var(--ink)}
+.rgrp{margin:10px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+.rgrp .rh{font-size:.84rem;color:var(--ink-2);margin-bottom:2px}.rgrp .rh b{font-size:.95rem;color:var(--ink);font-family:var(--font-display)}
+.rgrp.perf{border-left:4px solid var(--pc)}.rgrp.stab{border-left:4px solid var(--dc)}
 </style>
 <noscript><style>.langbtn{display:none!important}.hud,.shiptag,.modebar,.zoombar{display:none!important}
 </style></noscript>
@@ -1261,18 +1265,22 @@ details.lgd{padding:0 4px}
           <div class="domline" id="domline">&nbsp;</div>
         </div>
     <div class="panel dres">
-          <h3 data-en="Docking result">ผลการเทียบท่า</h3>
-          <div class="metrics">
-            <div class="metric"><span data-en="Time elapsed">เวลาที่ผ่านไป</span><b id="m-t">0 วิ</b></div>
-            <div class="metric"><span data-en="Distance to berth now">ห่างจากจุดจอดตอนนี้</span><b id="m-e">100.0 ม.</b></div>
-            <div class="metric"><span data-en="Furthest past the berth">เลยท่าไปไกลสุด</span><b id="m-over">0.0 ม.</b></div>
-            <div class="metric"><span data-en="Last time outside the ±2 m zone">ครั้งล่าสุดที่ออกนอกกรอบจอด ±2 ม. (วินาทีที่)</span><b id="m-settle">0 วิ</b></div>
-            <div class="metric"><span data-en="Settled (Steady State) since">นิ่งแล้ว (Steady State) ตั้งแต่วินาทีที่</span><b id="m-ss">ยังไม่นิ่ง</b></div>
+          <h3><span data-en="Docking result">ผลการเทียบท่า</span> <small class="tnow"><span data-en="time since last change">เวลาหลังปรับค่าล่าสุด</span> <b id="m-t">0 วิ</b></small></h3>
+          <div class="rgrp perf">
+            <div class="rh"><b>Performance</b> <span data-en="how fast and how accurate it docks">เข้าท่าได้เร็วและตรงจุดแค่ไหน</span></div>
+            <div class="metrics">
+              <div class="metric"><span data-en="e · distance to berth now">e · ระยะห่างตอนนี้</span><b id="m-e">100.0 ม.</b></div>
+              <div class="metric"><span data-en="Ts · settling time (when it stops moving)">Ts · เวลาที่นิ่ง (หยุดเคลื่อนที่)</span><b id="m-ss">ยังไม่นิ่ง</b></div>
+              <div class="metric"><span data-en="ess · steady-state error (gap left once settled)">ess · ระยะที่ค้างเมื่อนิ่ง</span><b id="m-settle">ยังไม่นิ่ง</b></div>
+            </div>
+            <div class="goals"><span class="chip wait" id="g-settle">นิ่งภายใน 60 วิ</span></div>
           </div>
-          <div class="goalh" data-en="Goals">เป้าหมาย 2 ข้อ</div>
-          <div class="goals">
-            <span class="chip wait" id="g-over">เลยท่าไม่เกิน 5 ม.</span>
-            <span class="chip wait" id="g-settle">นิ่งภายใน 60 วิ</span>
+          <div class="rgrp stab">
+            <div class="rh"><b>Stability</b> <span data-en="does it swing or overshoot">เรือแกว่งหรือเลยท่ามากไหม</span></div>
+            <div class="metrics">
+              <div class="metric"><span data-en="Mp · overshoot (furthest past the berth)">Mp · Overshoot (เลยท่าไปไกลสุด)</span><b id="m-over">0.0 ม.</b></div>
+            </div>
+            <div class="goals"><span class="chip wait" id="g-over">เลยท่าไม่เกิน 5 ม.</span></div>
           </div>
         </div>
   </div>
@@ -2391,22 +2399,22 @@ details.lgd{padding:0 4px}
       var shortB = window.innerWidth <= 600;
       pb.textContent = "Steady State · " + (shortB ? "นิ่งแล้ว " : "เรือนิ่งแล้ว ") + (Math.abs(e) <= TOL ? "อยู่ในกรอบจอด ✓" : (e > 0 ? "ค้างห่าง " : "เลยท่า ") + Math.abs(e).toFixed(1) + " ม." + (shortB ? "" : " (steady-state error)"));
     }
-    $("m-ss").textContent = sim.ssT === null ? "ยังไม่นิ่ง" : sim.ssT.toFixed(0) + " วิ";
+    $("m-ss").textContent = sim.ssT === null ? TT("ยังไม่นิ่ง", "not settled") : Math.max(0, sim.ssT - t0).toFixed(0) + " วิ";
     var bal = $("hud-bal"), accN = (sim.u - par.b * sim.v + par.d) / par.m;
     if (Math.abs(par.d) < 0.05) bal.textContent = "";
     else bal.textContent = "แรงขับ " + sim.u.toFixed(1) + " kN สู้กระแส " + Math.abs(par.d).toFixed(1) + " kN · " +
       (Math.abs(accN) < 0.01 && Math.abs(sim.v) < 0.05 ? (par.ki === 0 && Math.abs(TARGET - sim.s) > TOL ? TT("สมดุล เรือขับสู้กระแสพอดี P อย่างเดียวเพิ่มแรงต่อไม่ได้ ลองเพิ่ม Ki", "Balanced: engine just cancels the current. P alone cannot push harder, try Ki") : TT("สมดุล เรือต้านกระแสอยู่ได้", "Balanced: holding against the current")) : accN * (par.d < 0 ? 1 : -1) > 0 ? "แรงขับชนะ เรือไปทางท่า" : "กระแสชนะ เรือถูกพัดห่างท่า");
-    $("m-t").textContent = sim.t.toFixed(0) + " วิ";
+    var t0 = sim.t0 || 0, rel = sim.t - t0; $("m-t").textContent = rel.toFixed(0) + " วิ";
     $("m-e").textContent = e.toFixed(1) + " ม.";
     $("m-over").textContent = sim.maxOver.toFixed(1) + " ม.";
-    $("m-settle").textContent = sim.lastOut.toFixed(0) + " วิ";
-    var go = $("g-over"), gs = $("g-settle");
-    if (sim.maxOver > 5) { go.className = "chip no"; go.textContent = TT("✗ ไม่ผ่าน · เลยท่าไปไกลสุด " + sim.maxOver.toFixed(1) + " ม. (ต้องไม่เกิน 5 ม.)", "✗ Fail · overshot " + sim.maxOver.toFixed(1) + " m (must stay under 5 m)"); }
-    else if (sim.t >= 60) { go.className = "chip ok"; go.textContent = TT("✓ ผ่าน · เลยท่าไปไกลสุด " + sim.maxOver.toFixed(1) + " ม. (ไม่เกิน 5 ม.)", "✓ Pass · overshot " + sim.maxOver.toFixed(1) + " m (under 5 m)"); }
-    else { go.className = "chip wait"; go.textContent = TT("○ กำลังดู · เลยท่าไม่เกิน 5 ม. (ตอนนี้ " + sim.maxOver.toFixed(1) + " ม.)", "○ Watching · overshoot under 5 m (now " + sim.maxOver.toFixed(1) + " m)"); }
-    if (sim.t < 60) { gs.className = "chip wait"; gs.textContent = TT("○ รอผลที่ 60 วิ · ต้องนิ่งในกรอบจอด ±2 ม. ภายใน 60 วิ", "○ Result at 60 s · must settle inside ±2 m within 60 s"); }
-    else if (sim.lastOut < 60) { gs.className = "chip ok"; gs.textContent = TT("✓ ผ่าน · นิ่งในกรอบจอดภายใน 60 วิ", "✓ Pass · settled in the berth zone within 60 s"); }
-    else { gs.className = "chip no"; gs.textContent = TT("✗ ไม่ผ่าน · ยังออกนอกกรอบจอดหลัง 60 วิ (ล่าสุดที่ " + sim.lastOut.toFixed(0) + " วิ)", "✗ Fail · still outside the zone after 60 s (last at " + sim.lastOut.toFixed(0) + " s)"); }
+    $("m-settle").textContent = sim.ssT === null ? TT("ยังไม่นิ่ง", "not settled") : e.toFixed(1) + " ม.";
+    var go = $("g-over"), gs = $("g-settle"), inZ = Math.abs(e) <= TOL, tsRel = sim.ssT === null ? null : Math.max(0, sim.ssT - t0), mp = sim.maxOver.toFixed(1);
+    if (sim.maxOver > 5) { go.className = "chip no"; go.textContent = TT("✗ ไม่ผ่าน · Mp = " + mp + " ม. เลยท่าเกิน 5 ม.", "✗ Fail · Mp = " + mp + " m, past the 5 m limit"); }
+    else if (sim.ssT !== null || rel >= 60) { go.className = "chip ok"; go.textContent = TT("✓ ผ่าน · Mp = " + mp + " ม. ไม่เกิน 5 ม.", "✓ Pass · Mp = " + mp + " m, within 5 m"); }
+    else { go.className = "chip wait"; go.textContent = TT("○ กำลังวัด · Mp ตอนนี้ " + mp + " ม. (ต้องไม่เกิน 5 ม.)", "○ Measuring · Mp now " + mp + " m (must stay under 5 m)"); }
+    if (sim.ssT !== null && inZ && tsRel <= 60) { gs.className = "chip ok"; gs.textContent = TT("✓ ผ่าน · นิ่งในกรอบ ±2 ม. ที่ Ts = " + tsRel.toFixed(0) + " วิ (ไม่เกิน 60 วิ)", "✓ Pass · settled inside ±2 m at Ts = " + tsRel.toFixed(0) + " s (within 60 s)"); }
+    else if (rel > 60) { gs.className = "chip no"; gs.textContent = sim.ssT !== null && !inZ ? TT("✗ ไม่ผ่าน · นิ่งแล้วแต่ค้างห่าง ess = " + Math.abs(e).toFixed(1) + " ม. (นอกกรอบ ±2 ม.)", "✗ Fail · settled but stuck ess = " + Math.abs(e).toFixed(1) + " m (outside ±2 m)") : sim.ssT !== null ? TT("✗ ไม่ผ่าน · นิ่งช้าเกิน 60 วิ (Ts = " + tsRel.toFixed(0) + " วิ)", "✗ Fail · settled too late (Ts = " + tsRel.toFixed(0) + " s)") : TT("✗ ไม่ผ่าน · ยังไม่นิ่งในกรอบ ±2 ม. ภายใน 60 วิ", "✗ Fail · not settled inside ±2 m within 60 s"); }
+    else { gs.className = "chip wait"; gs.textContent = TT("○ กำลังวัด · ต้องนิ่งในกรอบ ±2 ม. ภายใน 60 วิ (เหลือ " + Math.max(0, 60 - rel).toFixed(0) + " วิ)", "○ Measuring · must settle inside ±2 m within 60 s (" + Math.max(0, 60 - rel).toFixed(0) + " s left)"); }
   }
   function updateAnalogy() {
     if (!$("r-L")) return;
@@ -2437,6 +2445,7 @@ details.lgd{padding:0 4px}
   }
   var GMAX = { kp: 1, ki: 0.15, kd: 10 };
   function readSliders() {
+    if (sim) { sim.t0 = sim.t; sim.maxOver = Math.max(0, sim.s - TARGET); sim.lastOut = sim.t; }
     par.kp = +$("kp").value * GMAX.kp; par.kd = +$("kd").value * GMAX.kd; par.ki = +$("ki").value * GMAX.ki;
     par.d = +$("dist").value; par.m = +$("mass").value; par.b = +$("drag").value;
     syncOutputs(); updateAnalogy();
