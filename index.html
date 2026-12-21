@@ -1218,6 +1218,7 @@ details.lgd{padding:0 4px}
         </div></div>
 <div class="simcol simR"><div class="chartbox chart-main">
           <div class="chhead"><h3 data-en="Distance to berth e (m)">ระยะห่างถึงจุดจอด e (ม.)</h3><button type="button" class="mini" data-expand="e">ขยาย ⤢</button></div>
+          <p class="legend"><span style="--c:var(--ink)"><i></i><span data-en="Distance to berth">ระยะห่าง</span></span><span style="--c:var(--good)"><i class="dash"></i><span data-en="Berth 0 and berth zone ±2 m">จุดจอด 0 และกรอบจอด ±2 ม.</span></span></p>
           <canvas id="chart-e" data-h="190" role="img" aria-label="กราฟระยะห่างถึงจุดจอดตามเวลา"></canvas>
         
           
@@ -2123,7 +2124,13 @@ details.lgd{padding:0 4px}
       ctx.stroke();
     });
     ctx.restore();
-    ctx.font = "600 11px " + FONT; ctx.textBaseline = "middle"; ctx.textAlign = "left";
+    ctx.font = "600 11px " + FONT; ctx.textBaseline = "middle"; ctx.textAlign = "right";
+    (hlines || []).forEach(function (hl) {
+      if (!hl.label) return; var yy = Y(hl.v);
+      if (yy < mt) { ctx.fillStyle = hl.color; ctx.fillText(TT(hl.label, hl.v > 0 ? "▲ limit +5 kN (above the graph)" : "▼ limit −5 kN (below the graph)"), ml + pw - 4, mt + 9); }
+      else if (yy > mt + ph) { ctx.fillStyle = hl.color; ctx.fillText(TT(hl.label, hl.v > 0 ? "▲ limit +5 kN (above the graph)" : "▼ limit −5 kN (below the graph)"), ml + pw - 4, mt + ph - 9); }
+    });
+    ctx.textAlign = "left";
     function stripLabel(x0, x1, longT, shortT, color) {
       var avail = x1 - x0 - 8, tx = ctx.measureText(longT).width <= avail ? longT : (ctx.measureText(shortT).width <= avail ? shortT : null);
       if (tx) { ctx.fillStyle = color; ctx.fillText(tx, x0 + 4, 8); }
@@ -2167,7 +2174,7 @@ details.lgd{padding:0 4px}
     return { note: autoUc ? null : note, tf: tf, def: autoUc || [lo, hi], series: [
       par.kp > 0 ? { name: "P", data: h.p, color: cols["--pc"], w: 1.8 } : null, par.ki > 0 ? { name: "I", data: h.i, color: cols["--ic"], w: 1.8 } : null,
       par.kd > 0 ? { name: "D", data: h.d, color: cols["--dc"], w: 1.8 } : null, { name: "รวม", data: h.u, color: cols["--ink"], w: 2.6 }].filter(Boolean),
-      bands: null, hl: [{ v: FMAX, color: cols["--bad"] }, { v: -FMAX, color: cols["--bad"] }] };
+      bands: null, hl: [{ v: FMAX, color: cols["--bad"], label: "▲ ขีดจำกัด +5 kN (เหนือกราฟ)" }, { v: -FMAX, color: cols["--bad"], label: "▼ ขีดจำกัด −5 kN (ใต้กราฟ)" }] };
   }
   var big = { c: $("chart-big"), yr: [0, 1], g: null, hx: null, key: "e", open: false }, big2 = { c: $("chart-big2"), yr: [0, 1], g: null, hx: null, key: "u", open: false };
   function updateAutoE() {
