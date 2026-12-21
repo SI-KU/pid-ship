@@ -1032,6 +1032,18 @@ details.lgd{padding:0 4px}
 <nav class="toc toc-h" aria-label="toc"><b data-en="On this page">ในหน้านี้</b><a href="#lab-sim" data-toc="lab-sim" data-en="Simulator">แบบจำลอง</a><a href="#lab-inside" data-toc="lab-inside" data-en="Force and result">แรงและผลลัพธ์</a><a href="#lab-try" data-toc="lab-try" data-en="Try it">ลองทำ</a></nav>
 <div class="wrap pbody">
   <div id="lab-sim" class="tgt"></div>
+  <div class="wrap-note" style="margin-bottom:14px">
+<details class="panel dnotes">
+          <summary><h3 data-en="How to Play">วิธีเล่น</h3></summary>
+          <p class="stagenote"><b>คลื่นน้ำที่วิ่งไปทางไหน</b> = กระแสน้ำไหลไปทางนั้น (ริ้วคลื่นยิ่งถี่และเร็ว กระแสยิ่งแรง) · <b>ลูกศรฟ้าเหนือเรือ</b> = แรงที่กระแสดันเรือ · <b>ลูกศรสี P/I/D</b> = แรงขับของเรือที่ต้านกระแส · <b>กรอบเหลือง</b> = กรอบจอด (เขียวเมื่อเข้าท่า) · <b>Transient</b> = ช่วงที่เรือยังเคลื่อนที่อยู่ · <b>Steady State</b> = เรือนิ่งแล้ว ค่าไม่เปลี่ยนอีก</p>
+          <span class="zh2">คลิกที่กราฟ = ขยายเต็มจอ · ล้อเมาส์ = ซูมเวลา · Shift + ล้อ = ซูมแนวตั้ง · ลาก = เลื่อน · ชี้เพื่ออ่านค่า</span>
+          <ul class="bdnote">
+            <li data-en="<b>e = r − x</b> is the input to P and I (I accumulates e over time)"><b>e = r − x</b> เป็นอินพุตของ P และ I (I สะสม e ตามเวลา)</li>
+            <li data-en="<b>P, I and D all take e</b> directly. D uses the rate of change de/dt"><b>P, I, D รับ e</b> โดยตรง D ใช้อัตราการเปลี่ยนของ e (de/dt)</li>
+            <li data-en="P + I + D = <b>u</b>, which passes the ±5 kN limit; subtracting the disturbance d gives the net force <b>F = u − d</b>. The ship, 1/(m·s + b), turns force into speed v, and integrating v gives position x">P + I + D = <b>u</b> ผ่านขีดจำกัด ±5 kN แล้วหักแรงรบกวน d ได้แรงสุทธิ <b>F = u − d</b> เรือ = 1/(m·s + b) ให้ความเร็ว v แล้วอินทิเกรตได้ตำแหน่ง x</li>
+          </ul>
+        </details>
+  </div>
   <div class="lab simlab">
   <div class="panel simcard">
     <div class="simleg">
@@ -1251,16 +1263,7 @@ details.lgd{padding:0 4px}
           </div>
         </div>
   </div>
-  <details class="panel dnotes">
-          <summary><h3 data-en="How to Read the Display">วิธีอ่านภาพ</h3></summary>
-          <p class="stagenote"><b>คลื่นน้ำที่วิ่งไปทางไหน</b> = กระแสน้ำไหลไปทางนั้น (ริ้วคลื่นยิ่งถี่และเร็ว กระแสยิ่งแรง) · <b>ลูกศรฟ้าเหนือเรือ</b> = แรงที่กระแสดันเรือ · <b>ลูกศรสี P/I/D</b> = แรงขับของเรือที่ต้านกระแส · <b>กรอบเหลือง</b> = กรอบจอด (เขียวเมื่อเข้าท่า) · <b>Transient</b> = ช่วงที่เรือยังเคลื่อนที่อยู่ · <b>Steady State</b> = เรือนิ่งแล้ว ค่าไม่เปลี่ยนอีก</p>
-          <span class="zh2">คลิกที่กราฟ = ขยายเต็มจอ · ล้อเมาส์ = ซูมเวลา · Shift + ล้อ = ซูมแนวตั้ง · ลาก = เลื่อน · ชี้เพื่ออ่านค่า</span>
-          <ul class="bdnote">
-            <li data-en="<b>e = r − x</b> is the input to P and I (I accumulates e over time)"><b>e = r − x</b> เป็นอินพุตของ P และ I (I สะสม e ตามเวลา)</li>
-            <li data-en="<b>P, I and D all take e</b> directly. D uses the rate of change de/dt"><b>P, I, D รับ e</b> โดยตรง D ใช้อัตราการเปลี่ยนของ e (de/dt)</li>
-            <li data-en="P + I + D = <b>u</b>, which passes the ±5 kN limit; subtracting the disturbance d gives the net force <b>F = u − d</b>. The ship, 1/(m·s + b), turns force into speed v, and integrating v gives position x">P + I + D = <b>u</b> ผ่านขีดจำกัด ±5 kN แล้วหักแรงรบกวน d ได้แรงสุทธิ <b>F = u − d</b> เรือ = 1/(m·s + b) ให้ความเร็ว v แล้วอินทิเกรตได้ตำแหน่ง x</li>
-          </ul>
-        </details>
+
 </div>
   <div class="tryit">
     <h3 class="gh" id="lab-try" data-en="Try it">ลองทำ</h3>
