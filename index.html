@@ -869,6 +869,18 @@ section.page>.pager{margin-bottom:36px}
 details.lgd{padding:0 4px}
 .simleg{padding:8px 14px}
 .simlab{display:block}
+
+/* v19 balance: equal-height columns, tune panel spreads its content */
+@media (min-width:1200px){
+  .simrow{align-items:start}
+  .simT{display:flex;flex-direction:column}
+  .simT .simctl{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+  .simT .ctl-top,.simT .ctl-pid{margin:0}
+  .simT small.fx{display:none}
+  .simT details.adv{margin:0}
+}
+
+.simL>*,.simR>*{flex-shrink:0}
 </style>
 <noscript><style>.langbtn{display:none!important}.hud,.shiptag,.modebar,.zoombar{display:none!important}
 </style></noscript>
@@ -2501,10 +2513,13 @@ details.lgd{padding:0 4px}
     if (Math.abs(h - s3.getBoundingClientRect().height) > 2) { s3.dataset.h = h; s3.style.height = h + "px"; if (sim) render(); }
   }
   function balanceR() {
-    var L = document.querySelector(".simL"), R = document.querySelector(".simR"), ce = $("chart-e");
+    var L = document.querySelector(".simL"), R = document.querySelector(".simR"), ce = $("chart-e"), T = document.querySelector(".simT");
     if (!L || !R || !ce || window.innerWidth <= 980 || !L.offsetHeight) return;
-    var diff = L.getBoundingClientRect().height - R.getBoundingClientRect().height; if (Math.abs(diff) < 3) return;
-    var h = clamp(Math.round((+ce.dataset.h) + diff), 160, 560); ce.dataset.h = h; ce.style.height = h + "px";
+    var wide3 = window.innerWidth >= 1200;
+    if (T) T.style.minHeight = "";
+    var tH = L.getBoundingClientRect().height, diff = tH - R.getBoundingClientRect().height;
+    if (Math.abs(diff) >= 3) { var h = clamp(Math.round((+ce.dataset.h) + diff), 160, 560); ce.dataset.h = h; ce.style.height = h + "px"; }
+    if (T && wide3) T.style.minHeight = Math.round(Math.max(tH, R.getBoundingClientRect().height)) + "px";
   }
   applyHeights();
   [400, 1200, 2500].forEach(function (t) { setTimeout(function () { balanceR(); if (sim) render(); }, t); });
