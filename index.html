@@ -934,6 +934,7 @@ details.lgd{padding:0 4px}
 .rgrp{margin:10px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
 .rgrp .rh{font-size:.84rem;color:var(--ink-2);margin-bottom:2px}.rgrp .rh b{font-size:.95rem;color:var(--ink);font-family:var(--font-display)}
 .rgrp.perf{border-left:4px solid var(--pc)}.rgrp.stab{border-left:4px solid var(--dc)}
+.legend [data-vis]{cursor:pointer;user-select:none;padding:2px 6px;border-radius:6px}.legend [data-vis]:hover{background:var(--paper)}.legend [data-vis].off{opacity:.4;text-decoration:line-through}
 </style>
 <noscript><style>.langbtn{display:none!important}.hud,.shiptag,.modebar,.zoombar{display:none!important}
 </style></noscript>
@@ -1227,14 +1228,14 @@ details.lgd{padding:0 4px}
         </div></div>
 <div class="simcol simR"><div class="chartbox chart-main">
           <div class="chhead"><h3 data-en="Distance to berth e (m)">ระยะห่างถึงจุดจอด e (ม.)</h3><button type="button" class="mini" data-expand="e">ขยาย ⤢</button></div>
-          <p class="legend"><span style="--c:var(--ink)"><i></i><span data-en="Distance to berth">ระยะห่าง</span></span><span style="--c:var(--good)"><i class="dash"></i><span data-en="Berth 0 and berth zone ±2 m">จุดจอด 0 และกรอบจอด ±2 ม.</span></span></p>
+          <p class="legend"><span data-vis="e" style="--c:var(--ink)"><i></i><span data-en="Distance to berth">ระยะห่าง</span></span><span data-vis="band" style="--c:var(--good)"><i class="dash"></i><span data-en="Berth 0 and berth zone ±2 m">จุดจอด 0 และกรอบจอด ±2 ม.</span></span></p>
           <canvas id="chart-e" data-h="190" role="img" aria-label="กราฟระยะห่างถึงจุดจอดตามเวลา"></canvas>
         
           
         </div>
 <div class="chartbox" style="margin-bottom:0">
-          <div class="chhead"><h3 data-en="Thrust u (kN)">แรงขับ u (kN)</h3><button type="button" class="mini" data-expand="u">ขยาย ⤢</button></div>
-          <p class="legend"><span id="lg-p" style="--c:var(--pc)"><i></i>P</span><span id="lg-i" style="--c:var(--ic)"><i></i>I</span><span id="lg-d" style="--c:var(--dc)"><i></i>D</span><span style="--c:var(--ink)"><i></i>รวม</span><span style="--c:var(--bad)"><i class="dash"></i>ขีดจำกัด ±5</span></p>
+          <div class="chhead"><h3 data-en="Thrust u (kN)">แรงขับ u (kN)</h3></div>
+          <p class="legend"><span id="lg-p" data-vis="p" style="--c:var(--pc)"><i></i>P</span><span id="lg-i" data-vis="i" style="--c:var(--ic)"><i></i>I</span><span id="lg-d" data-vis="d" style="--c:var(--dc)"><i></i>D</span><span data-vis="u" style="--c:var(--ink)"><i></i>รวม</span><span data-vis="lim" style="--c:var(--bad)"><i class="dash"></i>ขีดจำกัด ±5</span></p>
           <canvas id="chart-u" data-h="190" role="img" aria-label="กราฟแรงขับจาก P I D และแรงรวมตามเวลา"></canvas>
         </div></div>
 </div>
@@ -1397,6 +1398,7 @@ details.lgd{padding:0 4px}
             pT: 0, iT: 0, dT: 0, uRaw: 0, u: 0,
             h: { t: [], e: [], p: [], i: [], d: [], u: [] } };
     record();
+    if (typeof view !== "undefined" && view) { view.auto = true; view.x0 = 0; view.x1 = TMAX; yv.e = null; yv.u = null; autoE = null; autoUc = null; }
   }
   function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
   function step() {
@@ -2085,10 +2087,23 @@ details.lgd{padding:0 4px}
   function nice(range, n) { var p = Math.pow(10, Math.floor(Math.log10(range / n))), m = range / n / p; return (m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10) * p; }
   function fmt(v) { return String(Math.round(v * 100) / 100); }
 
+  var vis = { e: 1, band: 1, p: 1, i: 1, d: 1, u: 1, lim: 1 };
+  function syncLegend() { document.querySelectorAll("[data-vis]").forEach(function (el) { var off = !vis[el.getAttribute("data-vis")]; el.classList.toggle("off", off); el.setAttribute("role", "button"); el.setAttribute("tabindex", "0"); el.setAttribute("aria-pressed", off ? "false" : "true"); el.title = TT("คลิกเพื่อเปิด/ปิดเส้นนี้", "Click to show/hide this line"); }); }
+  function toggleVis(el) { var k = el.getAttribute("data-vis"); vis[k] = vis[k] ? 0 : 1; syncLegend(); drawCharts(); }
+  document.addEventListener("click", function (e) { var el = e.target.closest("[data-vis]"); if (el) toggleVis(el); });
+  document.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target.closest && e.target.closest("[data-vis]")) { e.preventDefault(); toggleVis(e.target.closest("[data-vis]")); } });
   var view = { x0: 0, x1: TMAX, auto: true }, yv = { e: null, u: null }, MINSPAN = 3, autoE = null, autoUc = null;
   function tLo() { return sim.h.t.length ? sim.h.t[0] : 0; }
   function tHi() { return Math.max(TMAX, sim.t); }
-  function syncView() { if (view.auto) { var hi = Math.max(TMAX, sim.t); view.x1 = hi; view.x0 = hi - TMAX; } }
+  function winX0() { return sim.ssT !== null ? Math.max(tLo(), sim.ssT - 8) : null; }
+  function winIdx(w) { var t = sim.h.t, i = 0; if (w === null) return Math.max(0, t.length - 80); while (i < t.length && t[i] < w) i++; return i; }
+  function syncView() {
+    if (!view.auto) return;
+    var hi = Math.max(TMAX, sim.t), tx0 = hi - TMAX, tx1 = hi, w = winX0();
+    if (w !== null) { tx0 = w; tx1 = w + Math.max(60, (sim.t - w) * 1.15); }
+    view.x0 += (tx0 - view.x0) * 0.25; view.x1 += (tx1 - view.x1) * 0.25;
+    if (Math.abs(view.x0 - tx0) < 0.05 && Math.abs(view.x1 - tx1) < 0.05) { view.x0 = tx0; view.x1 = tx1; }
+  }
   var charts = { e: { c: cE, yr: [0, 100], g: null, hx: null }, u: { c: cU, yr: [-7.5, 7.5], g: null, hx: null } };
 
   function drawChart(ch, key, defY, series, bands, hlines, note, tf) {
@@ -2131,7 +2146,7 @@ details.lgd{padding:0 4px}
     if (tS !== null) { ctx.fillStyle = cols["--good"]; ctx.globalAlpha = 0.13; ctx.fillRect(X(tS), mt, X(tEnd) - X(tS), ph); ctx.strokeStyle = cols["--good"]; ctx.globalAlpha = 0.9; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(X(tS), mt); ctx.lineTo(X(tS), mt + ph); ctx.stroke(); ctx.setLineDash([]); }
     ctx.globalAlpha = 1;
     (bands || []).forEach(function (bd) { ctx.fillStyle = bd.color; ctx.globalAlpha = 0.18; ctx.fillRect(ml, Y(bd.hi), pw, Y(bd.lo) - Y(bd.hi)); ctx.globalAlpha = 1; });
-    (hlines || []).forEach(function (hl) { ctx.setLineDash([6, 4]); ctx.strokeStyle = hl.color; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(ml, Y(hl.v)); ctx.lineTo(W - mr, Y(hl.v)); ctx.stroke(); ctx.setLineDash([]); });
+    (hlines || []).forEach(function (hl) { if (hl.sub && Math.abs(Y(hl.v) - Y(0)) < 8) return; ctx.setLineDash([6, 4]); ctx.strokeStyle = hl.color; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(ml, Y(hl.v)); ctx.lineTo(W - mr, Y(hl.v)); ctx.stroke(); ctx.setLineDash([]); });
     series.forEach(function (sr) {
       ctx.strokeStyle = sr.color; ctx.lineWidth = sr.w || 2; ctx.lineJoin = "round"; ctx.beginPath();
       for (var i = 0; i < sim.h.t.length; i++) { var x = X(sim.h.t[i]), y = Y(sr.data[i]); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
@@ -2153,7 +2168,7 @@ details.lgd{padding:0 4px}
     if (tS !== null) stripLabel(Math.max(ml, X(tS)), Math.min(ml + pw, X(tEnd)), "Steady State (นิ่งแล้ว)", "Steady State", cols["--good"]);
     if (note) { ctx.textAlign = "right"; ctx.fillStyle = cols["--bad"]; ctx.fillText(note, ml + pw - 4, mt + 10); ctx.textAlign = "left"; }
     var last = sim.h.t.length - 1;
-    if (last >= 0) {
+    if (last >= 0 && series.length) {
       var s0 = series[series.length - 1], nx = X(sim.h.t[last]);
       if (nx >= ml && nx <= ml + pw) { ctx.fillStyle = s0.color; ctx.beginPath(); ctx.arc(nx, clamp(Y(s0.data[last]), mt, mt + ph), 4, 0, 7); ctx.fill(); }
     }
@@ -2178,17 +2193,17 @@ details.lgd{padding:0 4px}
       var mn = 0, mx = 0;
       for (var i = 0; i < h.e.length; i++) { if (h.e[i] < mn) mn = h.e[i]; if (h.e[i] > mx) mx = h.e[i]; }
       return { def: autoE || [Math.floor(Math.min(-10, mn - 5) / 10) * 10, Math.ceil(Math.max(105, mx + 5) / 10) * 10],
-               series: [{ name: "ระยะห่าง", data: h.e, color: cols["--ink"], w: 2.4 }],
-               bands: [{ lo: -TOL, hi: TOL, color: cols["--good"] }], hl: [{ v: 0, color: cols["--good"] }, { v: TOL, color: cols["--good"] }, { v: -TOL, color: cols["--good"] }] };
+               series: vis.e ? [{ name: "ระยะห่าง", data: h.e, color: cols["--ink"], w: 2.4 }] : [],
+               bands: vis.band ? [{ lo: -TOL, hi: TOL, color: cols["--good"] }] : null, hl: vis.band ? [{ v: 0, color: cols["--good"] }, { v: TOL, color: cols["--good"], sub: 1 }, { v: -TOL, color: cols["--good"], sub: 1 }] : [] };
     }
     var L = FMAX * 1.5, KK = 5, tf = { L: L, f: function (v) { var a = Math.abs(v); return a <= L ? v : (v < 0 ? -1 : 1) * (L + KK * Math.log(1 + (a - L) / KK)); } };
     var lo = -L, hi = L, note = null;
     [h.p, h.i, h.d, h.u].forEach(function (arr, ai) { if (ai === 0 && !(par.kp > 0) || ai === 1 && !(par.ki > 0) || ai === 2 && !(par.kd > 0)) return; for (var q = 0; q < arr.length; q++) { var tv = tf.f(arr[q]); if (tv < lo) lo = tv; if (tv > hi) hi = tv; if (Math.abs(arr[q]) > L) note = "แกนย่อ >±7.5 kN"; } });
     lo = Math.floor((lo - 0.5) / 2.5) * 2.5; hi = Math.ceil((hi + 0.5) / 2.5) * 2.5;
     return { note: autoUc ? null : note, tf: tf, def: autoUc || [lo, hi], series: [
-      par.kp > 0 ? { name: "P", data: h.p, color: cols["--pc"], w: 1.8 } : null, par.ki > 0 ? { name: "I", data: h.i, color: cols["--ic"], w: 1.8 } : null,
-      par.kd > 0 ? { name: "D", data: h.d, color: cols["--dc"], w: 1.8 } : null, { name: "รวม", data: h.u, color: cols["--ink"], w: 2.6 }].filter(Boolean),
-      bands: null, hl: [{ v: FMAX, color: cols["--bad"], label: "▲ ขีดจำกัด +5 kN (เหนือกราฟ)" }, { v: -FMAX, color: cols["--bad"], label: "▼ ขีดจำกัด −5 kN (ใต้กราฟ)" }] };
+      par.kp > 0 && vis.p ? { name: "P", data: h.p, color: cols["--pc"], w: 1.8 } : null, par.ki > 0 && vis.i ? { name: "I", data: h.i, color: cols["--ic"], w: 1.8 } : null,
+      par.kd > 0 && vis.d ? { name: "D", data: h.d, color: cols["--dc"], w: 1.8 } : null, vis.u ? { name: "รวม", data: h.u, color: cols["--ink"], w: 2.6 } : null].filter(Boolean),
+      bands: null, hl: !vis.lim ? [] : [{ v: FMAX, color: cols["--bad"], label: "▲ ขีดจำกัด +5 kN (เหนือกราฟ)" }, { v: -FMAX, color: cols["--bad"], label: "▼ ขีดจำกัด −5 kN (ใต้กราฟ)" }] };
   }
   var big = { c: $("chart-big"), yr: [0, 1], g: null, hx: null, key: "e", open: false }, big2 = { c: $("chart-big2"), yr: [0, 1], g: null, hx: null, key: "u", open: false };
   function updateAutoE() {
@@ -2196,7 +2211,7 @@ details.lgd{padding:0 4px}
     for (i = 0; i < h.e.length; i++) { if (h.e[i] < mn) mn = h.e[i]; if (h.e[i] > mx) mx = h.e[i]; }
     var ov = [Math.floor(Math.min(-10, mn - 5) / 10) * 10, Math.ceil(Math.max(105, mx + 5) / 10) * 10], tg = ov;
     if (sim.ssT !== null && h.e.length) {
-      var m = 0; for (i = Math.max(0, h.e.length - 80); i < h.e.length; i++) m = Math.max(m, Math.abs(h.e[i]));
+      var m = 0; for (i = winIdx(winX0()); i < h.e.length; i++) m = Math.max(m, Math.abs(h.e[i]));
       var half = Math.max(4, Math.ceil(m * 1.6)); tg = [-half, half];
     }
     if (!autoE) autoE = ov.slice();
@@ -2207,7 +2222,7 @@ details.lgd{padding:0 4px}
     var keep = autoUc; autoUc = null; var ov = chartSpec("u").def; autoUc = keep; var tg = ov, h = sim.h;
     if (sim.ssT !== null && h.u.length) {
       var m = 0, arrs = [h.u]; if (par.kp > 0) arrs.push(h.p); if (par.ki > 0) arrs.push(h.i); if (par.kd > 0) arrs.push(h.d);
-      arrs.forEach(function (a) { for (var i = Math.max(0, a.length - 80); i < a.length; i++) m = Math.max(m, Math.abs(a[i])); });
+      arrs.forEach(function (a) { for (var i = winIdx(winX0()); i < a.length; i++) m = Math.max(m, Math.abs(a[i])); });
       var half = Math.max(1, Math.ceil(m * 1.8 * 2) / 2); tg = [-half, half];
     }
     if (!autoUc) autoUc = ov.slice();
@@ -2261,8 +2276,9 @@ details.lgd{padding:0 4px}
   function bigSize() { var hh = Math.max(150, Math.min(300, Math.round((window.innerHeight - 250) / 2))); big.c.dataset.h = hh; big2.c.dataset.h = hh; }
   function openBig() {
     big.hx = null; big2.hx = null; bigSize();
-    $("biglegend").innerHTML = '<span style="--c:var(--ink)"><i></i>ระยะห่าง</span><span style="--c:var(--good)"><i></i>แถบเข้าท่า ±2 ม.</span>';
-    $("biglegend2").innerHTML = (par.kp > 0 ? '<span style="--c:var(--pc)"><i></i>P</span>' : "") + (par.ki > 0 ? '<span style="--c:var(--ic)"><i></i>I</span>' : "") + (par.kd > 0 ? '<span style="--c:var(--dc)"><i></i>D</span>' : "") + '<span style="--c:var(--ink)"><i></i>รวม</span><span style="--c:var(--bad)"><i class="dash"></i>ขีดจำกัด ±5</span>';
+    $("biglegend").innerHTML = '<span data-vis="e" style="--c:var(--ink)"><i></i>ระยะห่าง</span><span data-vis="band" style="--c:var(--good)"><i class="dash"></i>จุดจอด 0 และกรอบจอด ±2 ม.</span>';
+    $("biglegend2").innerHTML = '<span data-vis="p" style="--c:var(--pc)"><i></i>P</span><span data-vis="i" style="--c:var(--ic)"><i></i>I</span><span data-vis="d" style="--c:var(--dc)"><i></i>D</span><span data-vis="u" style="--c:var(--ink)"><i></i>รวม</span><span data-vis="lim" style="--c:var(--bad)"><i class="dash"></i>ขีดจำกัด ±5</span>';
+    syncLegend();
     big.open = big2.open = true;
     if (dlg.showModal) { try { dlg.showModal(); } catch (err) { dlg.setAttribute("open", ""); } } else dlg.setAttribute("open", "");
   }
