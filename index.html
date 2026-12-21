@@ -919,6 +919,10 @@ details.lgd{padding:0 4px}
   .navin{gap:6px}.brand{margin-right:2px}.brand .bm{padding:7px 7px;font-size:.9rem}
   .topnav .fixbar{gap:5px}
 }
+
+/* v22 tune: short "what happens" lines only */
+.simT small.fx .fxs{display:block!important;font-size:.84rem;line-height:1.5;color:var(--ink-2)}
+.simT small.fx .fxd{display:none!important}
 </style>
 <noscript><style>.langbtn{display:none!important}.hud,.shiptag,.modebar,.zoombar{display:none!important}
 </style></noscript>
@@ -1052,7 +1056,7 @@ details.lgd{padding:0 4px}
       <div class="ctl-top">
         <div class="sl env"><div class="top"><label for="dist" data-en="d · Direction and strength of the current <span class=&quot;u&quot;>kN</span>">d · ทิศและแรงของกระแสน้ำ <span class="u">kN</span></label><output id="o-dist" for="dist">1.0 kN</output></div>
             <input type="range" id="dist" min="-3" max="3" step="0.1" value="0.5"><div class="dscale"><span data-en="− toward the pier">− ดันเข้าหาท่า</span><b>0</b><span data-en="+ away from the pier">+ ดันออกจากท่า</span></div>
-            <small class="fx"><span class="fxs" data-en="Slide right (+) → the current pushes the ship away from the pier; left (−) → toward the pier; 0 = no current. The bigger the push, the larger the offset under P">เลื่อนขวา (+) → กระแสดันเรือออกจากท่า เลื่อนซ้าย (−) → ดันเข้าหาท่า 0 = ไม่มีกระแส ยิ่งแรง P ยิ่งค้างห่างมาก</span><span class="fxd" id="fx-dist"></span></small></div>
+            <small class="fx"><span class="fxs" data-en="Right (+) pushes the ship away from the pier · left (−) toward it">ขวา (+) ดันเรือออกจากท่า · ซ้าย (−) ดันเข้าหาท่า</span><span class="fxd" id="fx-dist"></span></small></div>
         <div class="presetbox">
           <label for="presetSel" data-en="Gain preset (Kp · Ki · Kd)">ชุดค่า Gain ตั้งต้น (Kp · Ki · Kd)</label>
           <div class="prow"><select id="presetSel" aria-label="Gain preset">
@@ -1067,20 +1071,20 @@ details.lgd{padding:0 4px}
       <div class="ctl-pid">
         <div class="sl p"><div class="top"><label for="kp" data-en="Kp · Proportional gain <span class=&quot;u&quot;>kN/m</span>">Kp · อัตราขยายสัดส่วน <span class="u">kN/m</span></label><output id="o-kp" for="kp">0.20</output></div>
             <input type="range" id="kp" min="0" max="1" step="0.01" value="0.2">
-            <small class="fx"><span class="fxs" data-en="Higher → faster approach, smaller offset, but more overshoot and swing · 0 = P off">เพิ่ม → เข้าเร็วขึ้น ค่าค้างลด แต่เลยท่าและแกว่งมากขึ้น · 0 = ปิด P</span><span class="fxd" id="fx-kp"></span></small></div>
+            <small class="fx"><span class="fxs" data-en="Raise: docks faster, but overshoots and swings more">เพิ่ม: เข้าท่าเร็วขึ้น แต่เลยท่าและแกว่งมากขึ้น</span><span class="fxd" id="fx-kp"></span></small></div>
         <div class="sl i"><div class="top"><label for="ki" data-en="Ki · Integral gain <span class=&quot;u&quot;>kN/(m·s)</span>">Ki · อัตราขยายปริพันธ์ <span class="u">kN/(m·s)</span></label><output id="o-ki" for="ki">0.000</output></div>
             <input type="range" id="ki" min="0" max="1" step="0.01" value="0.0">
-            <small class="fx"><span class="fxs" data-en="Higher → offset removed faster, but more swing; past the limit = unstable · 0 = I off">เพิ่ม → ล้างค่าค้างเร็วขึ้น แต่แกว่งมากขึ้น เกินเกณฑ์ = ไม่เสถียร · 0 = ปิด I</span><span class="fxd" id="fx-ki"></span></small></div>
+            <small class="fx"><span class="fxs" data-en="Raise: stops on the berth sooner, but too high swings forever">เพิ่ม: หยุดตรงท่าเร็วขึ้น แต่สูงเกินไปจะแกว่งไม่หยุด</span><span class="fxd" id="fx-ki"></span></small></div>
         <div class="sl d"><div class="top"><label for="kd" data-en="Kd · Derivative gain <span class=&quot;u&quot;>kN·s/m</span>">Kd · อัตราขยายอนุพันธ์ <span class="u">kN·s/m</span></label><output id="o-kd" for="kd">0.0</output></div>
             <input type="range" id="kd" min="0" max="1" step="0.01" value="0.0">
-            <small class="fx"><span class="fxs" data-en="Higher → more braking, less overshoot and swing, but slower approach · does not reduce the offset · 0 = D off">เพิ่ม → เบรกมากขึ้น เลยท่าและแกว่งลด แต่เข้าช้าลง · ไม่ช่วยลดค่าค้าง · 0 = ปิด D</span><span class="fxd" id="fx-kd"></span></small></div>
+            <small class="fx"><span class="fxs" data-en="Raise: brakes harder, swings less, but docks slower">เพิ่ม: เบรกมากขึ้น แกว่งน้อยลง แต่เข้าท่าช้า</span><span class="fxd" id="fx-kd"></span></small></div>
       </div>
       <details class="adv"><summary data-en="Ship settings (advanced): mass m and water drag b">ตั้งค่าเรือ (ขั้นสูง): มวล m และแรงต้านน้ำ b</summary>
           <div class="advgrid"><div class="sl env"><div class="top"><label for="mass" data-en="m · Ship mass <span class=&quot;u&quot;>tonnes</span>">m · มวลเรือ <span class="u">ตัน</span></label><output id="o-mass" for="mass">10 t</output></div>
             <input type="range" id="mass" min="5" max="30" step="1" value="10">
-            <small class="fx"><span class="fxs" data-en="Higher → harder to accelerate and stop, swings more easily">เพิ่ม → เรือเร่งและหยุดยากขึ้น แกว่งง่ายขึ้น</span><span class="fxd" id="fx-mass"></span></small></div><div class="sl env" style="margin-bottom:0"><div class="top"><label for="drag" data-en="b · Water drag <span class=&quot;u&quot;>kN·s/m</span>">b · แรงต้านน้ำ <span class="u">kN·s/m</span></label><output id="o-drag" for="drag">1.0 kN·s/m</output></div>
+            <small class="fx"><span class="fxs" data-en="Raise: heavier ship, harder to speed up and stop">เพิ่ม: เรือหนักขึ้น เร่งและหยุดยากขึ้น</span><span class="fxd" id="fx-mass"></span></small></div><div class="sl env" style="margin-bottom:0"><div class="top"><label for="drag" data-en="b · Water drag <span class=&quot;u&quot;>kN·s/m</span>">b · แรงต้านน้ำ <span class="u">kN·s/m</span></label><output id="o-drag" for="drag">1.0 kN·s/m</output></div>
             <input type="range" id="drag" min="0.2" max="5" step="0.1" value="1">
-            <small class="fx"><span class="fxs" data-en="Higher → more sluggish, less swing, but lower top speed">เพิ่ม → เรือหนืดขึ้น แกว่งน้อยลง แต่ความเร็วสูงสุดลด</span><span class="fxd" id="fx-drag"></span></small></div></div>
+            <small class="fx"><span class="fxs" data-en="Raise: more drag, the ship moves slower">เพิ่ม: เรือหนืดขึ้น เคลื่อนช้าลง</span><span class="fxd" id="fx-drag"></span></small></div></div>
         </details>
     </div>
 </div>
