@@ -874,13 +874,29 @@ details.lgd{padding:0 4px}
 @media (min-width:1200px){
   .simrow{align-items:start}
   .simT{display:flex;flex-direction:column}
-  .simT .simctl{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+  .simT .simctl{flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-start;gap:16px}
   .simT .ctl-top,.simT .ctl-pid{margin:0}
   .simT small.fx{display:none}
   .simT details.adv{margin:0}
 }
 
 .simL>*,.simR>*{flex-shrink:0}
+
+/* v20 custom dropdown (opens downward) + compact tune */
+.cdd{position:relative;flex:1 1 100%;min-width:0}
+.cdd-native{position:absolute!important;opacity:0;pointer-events:none;width:1px;height:1px}
+.cdd-btn{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:500 .95rem var(--font-body);cursor:pointer;box-shadow:none;transform:none}
+.cdd-btn::after{content:"▾";color:var(--ink-2)}
+.cdd-btn[aria-expanded="true"]{border-color:var(--ac)}
+.cdd-list{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:40;margin:0;padding:4px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+.cdd-list[hidden]{display:none}
+.cdd-list li{padding:9px 10px;border-radius:7px;cursor:pointer;font:500 .92rem var(--font-body);color:var(--ink)}
+.cdd-list li:hover,.cdd-list li[aria-selected="true"]{background:var(--paper);color:var(--ac)}
+@media (min-width:1200px){
+  .simT .simctl{justify-content:flex-start;gap:16px}
+  .simT small.fx{display:block}
+  .simT small.fx .fxd{display:block}
+}
 </style>
 <noscript><style>.langbtn{display:none!important}.hud,.shiptag,.modebar,.zoombar{display:none!important}
 </style></noscript>
@@ -2469,6 +2485,35 @@ details.lgd{padding:0 4px}
     par.kp = p.kp; par.ki = p.ki; par.kd = p.kd;
     writeSliders(); resetSim(); running = true; setPlayLabel();
   });
+
+  /* custom preset dropdown: always opens downward */
+  (function () {
+    var sel = $("presetSel"); if (!sel) return;
+    var wrap = document.createElement("div"); wrap.className = "cdd";
+    var btn = document.createElement("button"); btn.type = "button"; btn.className = "cdd-btn"; btn.setAttribute("aria-haspopup", "listbox"); btn.setAttribute("aria-expanded", "false");
+    var list = document.createElement("ul"); list.className = "cdd-list"; list.setAttribute("role", "listbox"); list.hidden = true;
+    sel.parentNode.insertBefore(wrap, sel); wrap.appendChild(btn); wrap.appendChild(list); sel.classList.add("cdd-native");
+    function label() { var o = sel.options[sel.selectedIndex]; var t = o ? o.textContent : ""; if (btn.textContent !== t) btn.textContent = t; }
+    function build() {
+      list.innerHTML = "";
+      [].forEach.call(sel.options, function (o, i) {
+        var li = document.createElement("li"); li.setAttribute("role", "option"); li.textContent = o.textContent; li.tabIndex = -1;
+        if (i === sel.selectedIndex) li.setAttribute("aria-selected", "true");
+        li.addEventListener("click", function () { sel.selectedIndex = i; sel.dispatchEvent(new Event("change", { bubbles: true })); close(); label(); });
+        list.appendChild(li);
+      });
+    }
+    function open() {
+      build(); list.hidden = false; btn.setAttribute("aria-expanded", "true");
+      var r = list.getBoundingClientRect(), over = r.bottom - window.innerHeight + 16;
+      if (over > 0) window.scrollBy({ top: over, behavior: "smooth" });
+    }
+    function close() { list.hidden = true; btn.setAttribute("aria-expanded", "false"); }
+    btn.addEventListener("click", function () { list.hidden ? open() : close(); });
+    document.addEventListener("click", function (e) { if (!wrap.contains(e.target)) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+    label(); setInterval(label, 250);
+  })();
   $("btn-hard").addEventListener("click", function () {
     par.kp = 0.2; par.ki = 0; par.kd = 0; par.d = 2; par.m = 30; par.b = 1;
     writeSliders(); resetSim(); running = true; setPlayLabel(); window.goPage("lab");
@@ -2513,11 +2558,17 @@ details.lgd{padding:0 4px}
     if (Math.abs(h - s3.getBoundingClientRect().height) > 2) { s3.dataset.h = h; s3.style.height = h + "px"; if (sim) render(); }
   }
   function balanceR() {
-    var L = document.querySelector(".simL"), R = document.querySelector(".simR"), ce = $("chart-e"), T = document.querySelector(".simT");
+    var L = document.querySelector(".simL"), R = document.querySelector(".simR"), ce = $("chart-e"), T = document.querySelector(".simT"), s3 = $("scene3d");
     if (!L || !R || !ce || window.innerWidth <= 980 || !L.offsetHeight) return;
     var wide3 = window.innerWidth >= 1200;
     if (T) T.style.minHeight = "";
-    var tH = L.getBoundingClientRect().height, diff = tH - R.getBoundingClientRect().height;
+    /* 1) centre column grows (taller 3D scene) until it matches the tune column */
+    if (wide3 && T && s3) {
+      var d1 = T.getBoundingClientRect().height - L.getBoundingClientRect().height;
+      if (Math.abs(d1) >= 3) { var hs = clamp(Math.round((+s3.dataset.h) + d1), 240, 600); s3.dataset.h = hs; s3.style.height = hs + "px"; }
+    }
+    /* 2) right column (chart e) takes up the rest */
+    var tH = Math.max(L.getBoundingClientRect().height, T && wide3 ? T.getBoundingClientRect().height : 0), diff = tH - R.getBoundingClientRect().height;
     if (Math.abs(diff) >= 3) { var h = clamp(Math.round((+ce.dataset.h) + diff), 160, 560); ce.dataset.h = h; ce.style.height = h + "px"; }
     if (T && wide3) T.style.minHeight = Math.round(Math.max(tH, R.getBoundingClientRect().height)) + "px";
   }
