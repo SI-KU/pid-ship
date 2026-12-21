@@ -923,6 +923,8 @@ details.lgd{padding:0 4px}
 /* v22 tune: short "what happens" lines only */
 .simT small.fx .fxs{display:block!important;font-size:.84rem;line-height:1.5;color:var(--ink-2)}
 .simT small.fx .fxd{display:none!important}
+.bigsub{margin:10px 0 2px;font-size:.95rem;color:var(--ink)}
+.howto{margin:8px 0 10px;padding-left:1.3em;font-size:.92rem;line-height:1.6}.howto li{margin:2px 0}
 </style>
 <noscript><style>.langbtn{display:none!important}.hud,.shiptag,.modebar,.zoombar{display:none!important}
 </style></noscript>
@@ -951,7 +953,7 @@ details.lgd{padding:0 4px}
 <section id="story" class="page">
 <div class="inner-hero"><div class="wrap"><nav class="crumb" aria-label="breadcrumb"><a href="#story" data-go="story" data-en="PID learning media">สื่อการเรียนรู้ PID</a><i>›</i><span data-en="Control System">ระบบควบคุม</span></nav><span class="kicker" data-en="Part 1 · PID Control × ship docking">ตอนที่ 1 · PID Control × เทียบท่าเรือ</span><h1 data-en="Control System">ระบบควบคุม</h1><p data-en="How the ship system works, what P, I and D each do, and what to check before tuning.">ระบบเรือทำงานอย่างไร P, I, D ทำหน้าที่อะไร และต้องดูอะไรก่อนปรับค่า</p></div></div>
 <div class="wrap pbody read-layout"><article class="readbox">
-  <div class="intro"><p class="lead" data-en="See how PID turns the distance left to the berth into thrust, then tune Kp, Ki and Kd in the lab and watch the ship respond.">ดูว่า PID เปลี่ยนระยะที่เหลือถึงท่าเป็นแรงขับอย่างไร แล้วปรับ Kp, Ki, Kd ในห้องทดลองเพื่อดูผลต่อเรือทันที</p><div class="pidtags" aria-label="สรุป P I D">
+  <div class="intro"><p class="lead" data-en="See how PID turns the distance left to the berth into thrust, then tune Kp, Ki and Kd in the lab and watch the ship respond.">ดูว่า PID เปลี่ยนระยะห่างถึงท่าเป็นแรงขับอย่างไร แล้วปรับ Kp, Ki, Kd ในห้องทดลองเพื่อดูผลต่อเรือทันที</p><div class="pidtags" aria-label="สรุป P I D">
       <div class="tag p"><b>P</b><span data-en="Proportional · far from the pier, push hard">Proportional · ไกลท่า ออกแรงมาก</span></div>
       <div class="tag d"><b>D</b><span data-en="Derivative · ship fast, brake in proportion">Derivative · เรือเร็ว เบรกตาม</span></div>
       <div class="tag i"><b>I</b><span data-en="Integral · stuck off the pier, build up pull-back force">Integral · ค้างห่างท่า สะสมแรงดึงกลับ</span></div>
@@ -961,18 +963,18 @@ details.lgd{padding:0 4px}
   <div class="vars v7">
     <div class="vr"><b>r</b><div><strong data-en="Setpoint">จุดหมาย (Setpoint)</strong><span data-en="Berth position, set to 100 m in the lab">ตำแหน่งจุดจอด ในห้องทดลองตั้งไว้ที่ 100 ม.</span></div></div>
     <div class="vr"><b>x</b><div><strong data-en="Ship position (Process variable)">ตำแหน่งเรือ (Process variable)</strong><span data-en="The measured value, in metres">ค่าที่วัดได้ หน่วยเมตร</span></div></div>
-    <div class="vr key"><b>e</b><div><strong data-en="Distance remaining (Error) e = r − x">ระยะที่เหลือ (Error) e = r − x</strong><span data-en="How many metres are left to the berth. Negative means the ship has passed it">ห่างจุดจอดอีกกี่เมตร ถ้าติดลบแปลว่าเลยท่าแล้ว</span></div></div>
+    <div class="vr key"><b>e</b><div><strong data-en="Distance to berth (Error) e = r − x">ระยะห่าง (Error) e = r − x</strong><span data-en="How many metres are left to the berth. Negative means the ship has passed it">ห่างจุดจอดอีกกี่เมตร ถ้าติดลบแปลว่าเลยท่าแล้ว</span></div></div>
     <div class="vr"><b>v</b><div><strong data-en="Ship speed v = dx/dt">ความเร็วเรือ v = dx/dt</strong><span data-en="Unit m/s. Positive = moving toward the pier">หน่วย m/s ค่าบวก = เคลื่อนเข้าหาท่า</span></div></div>
     <div class="vr key"><b>u</b><div><strong data-en="Thrust (Control signal)">แรงขับ (Control signal)</strong><span data-en="The PID output, in kN. The engine can deliver at most ±5 kN">ผลลัพธ์ของ PID หน่วย kN เครื่องยนต์ให้ได้ไม่เกิน ±5 kN</span></div></div>
-    <div class="vr key"><b>d</b><div><strong data-en="Ocean current d (Disturbance)">กระแสน้ำ d (แรงรบกวน, Disturbance)</strong><span data-en="In the ship system, d is the external force from the water current (and wind and waves) that keeps pushing the hull away from the pier. The controller cannot command it; it can only push back. In the lab it is −3 to +3 kN (+ = away from the pier, − = toward it, 0 = no current).">ในระบบเรือ d คือแรงภายนอกจากกระแสน้ำ (รวมลมและคลื่น) ที่ดันลำเรือออกจากท่าอยู่ตลอด ตัวควบคุมสั่งมันไม่ได้ ทำได้เพียงออกแรงสู้ ในห้องทดลองปรับได้ −3 ถึง +3 kN (+ = ดันออกจากท่า, − = ดันเข้าหาท่า, 0 = ไม่มีกระแส)</span></div></div>
-    <div class="vr"><b>m, b</b><div><strong data-en="Ship mass and water drag (fixed ship constants)">มวลเรือและแรงต้านน้ำ (ค่าคงที่ของเรือ)</strong><span data-en="m in tonnes, b in kN·s/m; the lab starts at m = 10, b = 1 and you can change them under “Ship settings (advanced)”. The ship responds according to m·dv/dt = u − b·v − d">m หน่วยตัน, b หน่วย kN·s/m ห้องทดลองเริ่มที่ m = 10, b = 1 ปรับได้ที่ "ตั้งค่าเรือ (ขั้นสูง)" ตัวเรือตอบสนองตาม m·dv/dt = u − b·v − d</span></div></div>
+    <div class="vr key"><b>d</b><div><strong data-en="Ocean current d (Disturbance)">กระแสน้ำ d (แรงรบกวน, Disturbance)</strong><span data-en="In the ship system, d is the external force from the water current (and wind and waves) that keeps pushing the hull (left or right). The controller cannot command it; it can only push back. In the lab it is −3 to +3 kN (+ = water flows right, toward the pier, − = flows left, 0 = no current).">ในระบบเรือ d คือแรงภายนอกจากกระแสน้ำ (รวมลมและคลื่น) ที่ดันลำเรืออยู่ตลอด (ซ้ายหรือขวา) ตัวควบคุมสั่งมันไม่ได้ ทำได้เพียงออกแรงสู้ ในห้องทดลองปรับได้ −3 ถึง +3 kN (+ = น้ำไหลไปทางขวา คือทางท่า, − = ไหลไปทางซ้าย, 0 = ไม่มีกระแส)</span></div></div>
+    <div class="vr"><b>m, b</b><div><strong data-en="Ship mass and water drag (fixed ship constants)">มวลเรือและแรงต้านน้ำ (ค่าคงที่ของเรือ)</strong><span data-en="m in tonnes, b in kN·s/m; the lab starts at m = 10, b = 1 and you can change them under “Ship settings (advanced)”. The ship responds according to m·dv/dt = u − b·v + d">m หน่วยตัน, b หน่วย kN·s/m ห้องทดลองเริ่มที่ m = 10, b = 1 ปรับได้ที่ "ตั้งค่าเรือ (ขั้นสูง)" ตัวเรือตอบสนองตาม m·dv/dt = u − b·v + d</span></div></div>
   </div>
   <h2 id="s1-pid" data-en="What do P, I and D do?">P, I และ D ทำหน้าที่อย่างไร?</h2>
-  <div class="tablewrap"><table class="cmp"><thead><tr><th data-en="Term">องค์ประกอบ</th><th data-en="Responds to">ตอบสนองต่อ</th><th data-en="In the ship system">ในระบบเรือ</th></tr></thead><tbody><tr><th scope="row" data-en="P — Proportional">P — Proportional</th><td data-en="The distance left now (e)">ระยะที่เหลือตอนนี้ (e)</td><td data-en="Far from the pier, push hard; closer, push less">ไกลท่าออกแรงมาก ใกล้ท่าแรงลดลง</td></tr><tr><th scope="row" data-en="I — Integral">I — Integral</th><td data-en="The offset accumulated over time (∫e dt)">ระยะที่ค้างสะสมตามเวลา (∫e dt)</td><td data-en="The longer it stays off the pier, the more pull-back force builds up until it beats the current">ค้างห่างท่านาน แรงดึงกลับยิ่งเพิ่ม จนชนะกระแสน้ำ</td></tr><tr><th scope="row" data-en="D — Derivative">D — Derivative</th><td data-en="The ship speed (v)">ความเร็วเรือ (v)</td><td data-en="A fast ship gets braked, so it does not overshoot">เรือเร็วเกินไปก็เบรก ช่วยไม่ให้เลยท่า</td></tr></tbody></table></div>
+  <div class="tablewrap"><table class="cmp"><thead><tr><th data-en="Term">องค์ประกอบ</th><th data-en="Responds to">ตอบสนองต่อ</th><th data-en="In the ship system">ในระบบเรือ</th></tr></thead><tbody><tr><th scope="row" data-en="P — Proportional">P — Proportional</th><td data-en="The distance left now (e)">ระยะห่างตอนนี้ (e)</td><td data-en="Far from the pier, push hard; closer, push less">ไกลท่าออกแรงมาก ใกล้ท่าแรงลดลง</td></tr><tr><th scope="row" data-en="I — Integral">I — Integral</th><td data-en="The offset accumulated over time (∫e dt)">ระยะที่ค้างสะสมตามเวลา (∫e dt)</td><td data-en="The longer it stays off the pier, the more pull-back force builds up until it beats the current">ค้างห่างท่านาน แรงดึงกลับยิ่งเพิ่ม จนชนะกระแสน้ำ</td></tr><tr><th scope="row" data-en="D — Derivative">D — Derivative</th><td data-en="The ship speed (v)">ความเร็วเรือ (v)</td><td data-en="A fast ship gets braked, so it does not overshoot">เรือเร็วเกินไปก็เบรก ช่วยไม่ให้เลยท่า</td></tr></tbody></table></div>
   <div class="phases">
     <article class="phase p">
       <div class="when">ช่วงไกลท่า</div>
-      <h3 data-en="P (Proportional): push in proportion to the distance remaining">P (สัดส่วน): ออกแรงตามระยะที่เหลือ</h3>
+      <h3 data-en="P (Proportional): push in proportion to the distance to the berth">P (สัดส่วน): ออกแรงตามระยะห่าง</h3>
       <ul>
         <li data-en="Force = Kp × e. Far away means a large force; the force falls off by itself as the ship approaches">แรง = Kp × e ไกลมากออกแรงมาก พอใกล้เข้ามาแรงลดลงเอง</li>
         <li data-en="<b>Increasing Kp</b> speeds up the approach, but the ship overshoots and oscillates more"><b>เพิ่ม Kp</b> เข้าเร็วขึ้น แต่เรือเลยท่าและแกว่งมากขึ้น</li>
@@ -984,7 +986,7 @@ details.lgd{padding:0 4px}
       <div class="when">ช่วงใกล้ท่า</div>
       <h3 data-en="D (Derivative): resist the ship's speed">D (อนุพันธ์): ต้านความเร็วของเรือ</h3>
       <ul>
-        <li data-en="Force = Kd × de/dt. The faster e shrinks (the faster the ship closes in), the more D pushes back, which keeps it from overshooting the pier">แรง = Kd × de/dt ยิ่งระยะที่เหลือ e ลดเร็ว (เรือเข้าท่าเร็ว) ยิ่งต้านแรง ช่วยไม่ให้เรือพุ่งเลยท่า</li>
+        <li data-en="Force = Kd × de/dt. The faster e shrinks (the faster the ship closes in), the more D pushes back, which keeps it from overshooting the pier">แรง = Kd × de/dt ยิ่งระยะห่าง e ลดเร็ว (เรือเข้าท่าเร็ว) ยิ่งต้านแรง ช่วยไม่ให้เรือพุ่งเลยท่า</li>
         <li data-en="<b>Increasing Kd</b> reduces oscillation, but too much makes the ship creep in slowly"><b>เพิ่ม Kd</b> แกว่งน้อยลง แต่ถ้ามากเกินไปเรือจะเข้าช้า</li>
         <li data-en="<b>Limitation</b> When the ship is stationary (v = 0), the force from D is zero, so D cannot remove the offset"><b>ข้อจำกัด</b> เมื่อเรือหยุดนิ่ง (v = 0) แรงจาก D เป็นศูนย์ จึงแก้ระยะค้างไม่ได้</li>
       </ul>
@@ -992,7 +994,7 @@ details.lgd{padding:0 4px}
     </article>
     <article class="phase i">
       <div class="when" data-en="Docked, with a current pushing the ship away">ช่วงจอดแล้ว มีกระแสน้ำดันเรือออก</div>
-      <h3 data-en="I (Integral): accumulate the distance remaining over time">I (ปริพันธ์): สะสมระยะที่เหลือตามเวลา</h3>
+      <h3 data-en="I (Integral): accumulate the distance to the berth over time">I (ปริพันธ์): สะสมระยะห่างตามเวลา</h3>
       <ul>
         <li data-en="Force = Ki × ∫e dt. The longer the ship stays off the pier, the more this force grows, until it overcomes the current">แรง = Ki × ∫e dt ค้างห่างท่านานเท่าไร แรงนี้ยิ่งเพิ่ม จนชนะแรงกระแสน้ำ</li>
         <li data-en="<b>Result</b> The offset falls to zero once the system settles"><b>ผลลัพธ์</b> ระยะค้างลดลงเป็นศูนย์เมื่อระบบนิ่ง</li>
@@ -1004,18 +1006,18 @@ details.lgd{padding:0 4px}
   <h2 id="s1-eq" data-en="The PID Controller Equation">สมการของตัวควบคุม PID</h2>
   <div class="formula">u = <span class="fp">Kp · e</span> + <span class="fi">Ki · ∫e dt</span> + <span class="fd">Kd · de/dt</span></div>
   <div class="gnames">
-    <div class="gn p"><b>Kp</b><span data-en="<strong>Proportional gain</strong> unit kN/m<br>1 m remaining gives Kp kN of force"><strong>อัตราขยายสัดส่วน</strong> หน่วย kN/m<br>เหลืออีก 1 ม. ให้แรง Kp kN</span></div>
+    <div class="gn p"><b>Kp</b><span data-en="<strong>Proportional gain</strong> unit kN/m<br>1 m remaining gives Kp kN of force"><strong>อัตราขยายสัดส่วน</strong> หน่วย kN/m<br>ห่างอีก 1 ม. ให้แรง Kp kN</span></div>
     <div class="gn i"><b>Ki</b><span data-en="<strong>Integral gain</strong> unit kN/(m·s)<br>1 m off for 1 s adds Ki kN of force"><strong>อัตราขยายปริพันธ์</strong> หน่วย kN/(m·s)<br>ค้างห่าง 1 ม. นาน 1 วิ เพิ่มแรง Ki kN</span></div>
     <div class="gn d"><b>Kd</b><span data-en="<strong>Derivative gain</strong> unit kN·s/m<br>e changing at 1 m/s gives Kd kN of braking force"><strong>อัตราขยายอนุพันธ์</strong> หน่วย kN·s/m<br>e ลดลงเร็ว 1 m/s ให้แรงเบรก Kd kN</span></div>
   </div>
-  <p class="hint" data-en="P, I and D all take the error e directly and are added together. Because the setpoint is constant, de/dt equals −v, so D opposes the ship's speed.">P, I และ D รับค่าระยะที่เหลือ e โดยตรง แล้วนำมารวมกัน เพราะจุดหมายคงที่ de/dt จึงเท่ากับ −v เทอม D จึงต้านความเร็วของเรือ</p>
+  <p class="hint" data-en="P, I and D all take the error e directly and are added together. Because the setpoint is constant, de/dt equals −v, so D opposes the ship's speed.">P, I และ D รับค่าระยะห่าง e โดยตรง แล้วนำมารวมกัน เพราะจุดหมายคงที่ de/dt จึงเท่ากับ −v เทอม D จึงต้านความเร็วของเรือ</p>
     <h2 id="s1-sym" data-en="Symptoms to tell apart before tuning">อาการที่ควรแยกก่อนปรับ</h2>
   <div class="tablewrap"><table class="cmp"><thead><tr><th data-en="Symptom">อาการ</th><th data-en="What you see">สังเกตจาก</th><th data-en="What to try">แนวทางปรับ</th></tr></thead><tbody><tr><th scope="row" data-en="Offset (stuck off the pier)">Offset (ค้างห่างท่า)</th><td data-en="The ship has stopped but e is not 0; with P only it stays at d/Kp">เรือนิ่งแล้ว แต่ e ยังไม่เป็น 0 เช่น P อย่างเดียวจะค้างที่ d/Kp</td><td data-en="Raise Kp, or add a little Ki">เพิ่ม Kp หรือเพิ่ม Ki เล็กน้อย</td></tr><tr><th scope="row" data-en="Overshoot (past the berth)">Overshoot (เลยท่า)</th><td data-en="e goes negative, then comes back">e ติดลบ แล้วค่อยกลับ</td><td data-en="Raise Kd or lower Kp">เพิ่ม Kd หรือลด Kp</td></tr><tr><th scope="row" data-en="Hunting (keeps swinging)">Hunting (แกว่งไม่หยุด)</th><td data-en="e swings positive and negative many times">e แกว่งบวกและลบซ้ำหลายรอบ</td><td data-en="Raise Kd and lower Ki. Past the stability limit, the swing grows">เพิ่ม Kd และลด Ki ถ้า Ki เกินเงื่อนไขเสถียร เรือจะแกว่งใหญ่ขึ้นเรื่อย ๆ</td></tr><tr><th scope="row" data-en="Slow approach">เข้าท่าช้า</th><td data-en="e falls slowly and thrust is below the limit">e ลดลงช้า แรงขับยังไม่เต็ม</td><td data-en="Raise Kp or lower Kd">เพิ่ม Kp หรือลด Kd</td></tr><tr><th scope="row" data-en="Saturated thrust">แรงขับเต็ม (Saturation)</th><td data-en="Thrust stuck at ±5 kN">แรงขับค้างที่ ±5 kN</td><td data-en="The controller asks for more than the engine can give; lower Kp or accept a slower approach">ตัวควบคุมสั่งเกินที่เครื่องให้ได้ ลด Kp หรือยอมรับว่าเข้าท่าช้าลง</td></tr></tbody></table></div>
   <h2 id="s1-spec" data-en="What the lab fixes before you tune">ค่าที่กำหนดไว้ก่อนปรับ</h2>
-  <div class="tablewrap"><table class="cmp"><thead><tr><th data-en="Item">ประเด็น</th><th data-en="Value in the lab">ค่าในห้องทดลอง</th></tr></thead><tbody><tr><th scope="row" data-en="Setpoint r">จุดหมาย r</th><td data-en="100 m from the start">100 ม. จากจุดเริ่มต้น</td></tr><tr><th scope="row" data-en="Berth zone">กรอบจอด</th><td data-en="±2 m around e = 0">±2 ม. รอบ e = 0</td></tr><tr><th scope="row" data-en="Thrust limit">ขีดจำกัดแรงขับ</th><td data-en="±5 kN">±5 kN</td></tr><tr><th scope="row" data-en="Disturbance d (current)">แรงรบกวน d (กระแสน้ำ)</th><td data-en="−3 to +3 kN (+ pushes the ship away from the pier, − toward it); default +0.5 kN">−3 ถึง +3 kN (+ ดันเรือออกจากท่า, − ดันเข้าหาท่า) ค่าเริ่มต้น +0.5 kN</td></tr><tr><th scope="row" data-en="Pass criteria">เกณฑ์ผ่านโจทย์</th><td data-en="Settle within ±2 m in 60 s with at most 5 m overshoot">นิ่งในกรอบ ±2 ม. ภายใน 60 วินาที และเลยท่าไม่เกิน 5 ม.</td></tr></tbody></table></div>
+  <div class="tablewrap"><table class="cmp"><thead><tr><th data-en="Item">ประเด็น</th><th data-en="Value in the lab">ค่าในห้องทดลอง</th></tr></thead><tbody><tr><th scope="row" data-en="Setpoint r">จุดหมาย r</th><td data-en="100 m from the start">100 ม. จากจุดเริ่มต้น</td></tr><tr><th scope="row" data-en="Berth zone">กรอบจอด</th><td data-en="±2 m around e = 0">±2 ม. รอบ e = 0</td></tr><tr><th scope="row" data-en="Thrust limit">ขีดจำกัดแรงขับ</th><td data-en="±5 kN">±5 kN</td></tr><tr><th scope="row" data-en="Disturbance d (current)">แรงรบกวน d (กระแสน้ำ)</th><td data-en="−3 to +3 kN (+ = water flows right, − = flows left); default −0.5 kN">−3 ถึง +3 kN (+ = น้ำไหลไปทางขวา, − = ไหลไปทางซ้าย) ค่าเริ่มต้น −0.5 kN</td></tr><tr><th scope="row" data-en="Pass criteria">เกณฑ์ผ่านโจทย์</th><td data-en="Settle within ±2 m in 60 s with at most 5 m overshoot">นิ่งในกรอบ ±2 ม. ภายใน 60 วินาที และเลยท่าไม่เกิน 5 ม.</td></tr></tbody></table></div>
   <h2 id="s1-labels" data-en="What each label in the lab means">ป้ายต่าง ๆ ในห้องทดลองหมายถึงอะไร</h2>
   <div class="vars v6">
-    <div class="vr key"><b>e</b><div><strong data-en="Distance remaining to the berth (graph and summary strip)">ระยะที่เหลือถึงจุดจอด (กราฟและแถบสรุป)</strong><span data-en="e = r − x, in metres. The graph starts at 100 m and should fall to 0. Below 0 means the ship has passed the berth">e = r − x หน่วยเมตร กราฟเริ่มที่ 100 ม. และควรลดลงมาที่ 0 ถ้าต่ำกว่า 0 แปลว่าเรือเลยท่าไปแล้ว</span></div></div>
+    <div class="vr key"><b>e</b><div><strong data-en="Distance to the berth (graph and summary strip)">ระยะห่างถึงจุดจอด (กราฟและแถบสรุป)</strong><span data-en="e = r − x, in metres. The graph starts at 100 m and should fall to 0. Below 0 means the ship has passed the berth">e = r − x หน่วยเมตร กราฟเริ่มที่ 100 ม. และควรลดลงมาที่ 0 ถ้าต่ำกว่า 0 แปลว่าเรือเลยท่าไปแล้ว</span></div></div>
     <div class="vr"><b>0</b><div><strong data-en="Berth line and berth zone ±2 m">เส้นจุดจอดและกรอบจอด ±2 ม.</strong><span data-en="The dashed green line is e = 0. The shaded band is the berth zone: the ship counts as docked when it stays inside">เส้นประสีเขียวคือ e = 0 แถบสีเขียวอ่อนคือกรอบจอด เรือถือว่าเข้าท่าเมื่ออยู่ในกรอบนี้</span></div></div>
     <div class="vr"><b>%</b><div><strong data-en="Thrust used">แรงขับที่ใช้ (%)</strong><span data-en="|u| ÷ 5 kN × 100. 100% means full engine power; the engine cannot push harder, so the graph shows the limit">|u| ÷ 5 kN × 100 ที่ 100% คือเครื่องเต็มกำลัง เครื่องให้แรงมากกว่านี้ไม่ได้ (ขีดจำกัด ±5 kN บนกราฟแรงขับ)</span></div></div>
     <div class="vr"><b>P I D</b><div><strong data-en="Force from each term (kN)">แรงจากแต่ละเทอม (kN)</strong><span data-en="u = P + I + D. The number in each colour is how much force that term is adding right now; the term with the largest value is the one in control">u = P + I + D ตัวเลขแต่ละสีคือแรงที่เทอมนั้นออกอยู่ตอนนี้ เทอมที่มีค่ามากที่สุดคือเทอมที่คุมอยู่</span></div></div>
@@ -1034,13 +1036,19 @@ details.lgd{padding:0 4px}
   <div id="lab-sim" class="tgt"></div>
   <div class="wrap-note" style="margin-bottom:14px">
 <details class="panel dnotes">
-          <summary><h3 data-en="How to Play">วิธีเล่น</h3></summary>
+          <summary><h3 data-en="How to Tune the Gains">วิธีทดลองปรับ Gain</h3></summary>
+          <ol class="howto">
+            <li data-en="Press <b>▶ Start</b> to begin the animation. It keeps running and never ends by itself. <b>Pause</b> freezes it, <b>Reset</b> returns to the start">กด <b>▶ เริ่ม</b> เพื่อเริ่มอนิเมชั่น เล่นต่อเนื่องไม่จบเอง · <b>หยุดชั่วคราว</b> = หยุดดู · <b>Reset</b> = กลับไปจุดเริ่มต้น</li>
+            <li data-en="Pick <b>P / PD / PID</b> from the dropdown, or slide Kp, Ki, Kd yourself">เลือก <b>P / PD / PID</b> จาก Dropdown หรือเลื่อน Kp, Ki, Kd เอง</li>
+            <li data-en="Slide <b>d</b> to set the water: left (−) flows left, right (+) flows right. The ship keeps fighting the current and tries to stay in the berth zone">เลื่อน <b>d</b> เพื่อตั้งกระแสน้ำ: ซ้าย (−) ไหลไปซ้าย ขวา (+) ไหลไปขวา เรือจะสู้กระแสและพยายามอยู่ในกรอบจอดตลอด</li>
+            <li data-en="Watch the graph: once the ship settles (Steady State) it zooms in to show how far it is from the berth; when it moves again it zooms back out">ดูกราฟ: เมื่อเรือนิ่ง (Steady State) กราฟจะซูมเข้าให้เห็นว่าห่างจุดจอดเท่าไร พอเรือเคลื่อนอีกก็ซูมออกเอง</li>
+          </ol>
           <p class="stagenote"><b>คลื่นน้ำที่วิ่งไปทางไหน</b> = กระแสน้ำไหลไปทางนั้น (ริ้วคลื่นยิ่งถี่และเร็ว กระแสยิ่งแรง) · <b>ลูกศรฟ้าเหนือเรือ</b> = แรงที่กระแสดันเรือ · <b>ลูกศรสี P/I/D</b> = แรงขับของเรือที่ต้านกระแส · <b>กรอบเหลือง</b> = กรอบจอด (เขียวเมื่อเข้าท่า) · <b>Transient</b> = ช่วงที่เรือยังเคลื่อนที่อยู่ · <b>Steady State</b> = เรือนิ่งแล้ว ค่าไม่เปลี่ยนอีก</p>
           <span class="zh2">คลิกที่กราฟ = ขยายเต็มจอ · ล้อเมาส์ = ซูมเวลา · Shift + ล้อ = ซูมแนวตั้ง · ลาก = เลื่อน · ชี้เพื่ออ่านค่า</span>
           <ul class="bdnote">
             <li data-en="<b>e = r − x</b> is the input to P and I (I accumulates e over time)"><b>e = r − x</b> เป็นอินพุตของ P และ I (I สะสม e ตามเวลา)</li>
             <li data-en="<b>P, I and D all take e</b> directly. D uses the rate of change de/dt"><b>P, I, D รับ e</b> โดยตรง D ใช้อัตราการเปลี่ยนของ e (de/dt)</li>
-            <li data-en="P + I + D = <b>u</b>, which passes the ±5 kN limit; subtracting the disturbance d gives the net force <b>F = u − d</b>. The ship, 1/(m·s + b), turns force into speed v, and integrating v gives position x">P + I + D = <b>u</b> ผ่านขีดจำกัด ±5 kN แล้วหักแรงรบกวน d ได้แรงสุทธิ <b>F = u − d</b> เรือ = 1/(m·s + b) ให้ความเร็ว v แล้วอินทิเกรตได้ตำแหน่ง x</li>
+            <li data-en="P + I + D = <b>u</b>, which passes the ±5 kN limit; adding the disturbance d gives the net force <b>F = u + d</b>. The ship, 1/(m·s + b), turns force into speed v, and integrating v gives position x">P + I + D = <b>u</b> ผ่านขีดจำกัด ±5 kN แล้วบวกแรงรบกวน d ได้แรงสุทธิ <b>F = u + d</b> เรือ = 1/(m·s + b) ให้ความเร็ว v แล้วอินทิเกรตได้ตำแหน่ง x</li>
           </ul>
         </details>
   </div>
@@ -1048,15 +1056,15 @@ details.lgd{padding:0 4px}
   <div class="panel simcard">
     <div class="simleg">
       <details class="lgd"><summary data-en="Symbols in the picture">สัญลักษณ์ในภาพ</summary><div class="lgs" aria-label="สัญลักษณ์">
-        <span class="lgi"><i class="ln"></i><span class="lgt"><b data-en="Distance remaining e">ระยะที่เหลือ e</b><small data-en="the graph line; the closer to 0, the closer to the berth">เส้นในกราฟ ยิ่งใกล้ 0 ยิ่งใกล้ท่า</small></span></span>
+        <span class="lgi"><i class="ln"></i><span class="lgt"><b data-en="Distance to berth e">ระยะห่าง e</b><small data-en="the graph line; the closer to 0, the closer to the berth">เส้นในกราฟ ยิ่งใกล้ 0 ยิ่งใกล้ท่า</small></span></span>
         <span class="lgi"><i class="ln dash"></i><span class="lgt"><b data-en="Berth, e = 0">จุดจอด e = 0</b><small data-en="dashed green line, the ship's target">เส้นประเขียว เป้าหมายของเรือ</small></span></span>
         <span class="lgi"><i class="band"></i><span class="lgt"><b data-en="Berth zone ±2 m">กรอบจอด ±2 ม.</b><small data-en="green band; inside it = docked">แถบเขียว เรืออยู่ในแถบนี้ = เข้าท่า</small></span></span>
         <span class="lgi"><i class="carr"></i><span class="lgt"><b data-en="Current d">กระแสน้ำ d</b><small data-en="blue arrows on the water, showing which way it pushes">ลูกศรฟ้าบนผิวน้ำ ชี้ทางที่กระแสผลักเรือ</small></span></span>
         <span class="lgi"><i class="dot" style="background:var(--pc)"></i><i class="dot" style="background:var(--ic)"></i><i class="dot" style="background:var(--dc)"></i><span class="lgt"><b data-en="Thrust u">แรงขับ u</b><small data-en="arrow on the ship; its colour is the leading term: orange P, green I, blue D">ลูกศรบนเรือ สีบอกเทอมที่คุมอยู่ ส้ม P · เขียว I · น้ำเงิน D</small></span></span>
       </div></details>
       <div class="labbar">
-      <button type="button" class="primary" id="btn-play" aria-pressed="false">หยุดชั่วคราว</button>
-      <button type="button" id="btn-reset" class="rstbtn" data-en="Start / Reset">เริ่ม / Reset</button>
+      <button type="button" class="primary" id="btn-play" aria-pressed="true">▶ เริ่ม</button>
+      <button type="button" id="btn-reset" class="rstbtn" data-en="Reset">Reset</button>
       <button type="button" id="btn-horn" class="sndbtn" data-en="Horn">แตร</button>
       <label class="sndvol" id="snd-volw"><span data-en="Volume">ระดับเสียง</span><input type="range" id="snd-vol" min="0" max="1" step="0.05" value="0.6" aria-label="ระดับเสียง"></label>
     </div>
@@ -1066,17 +1074,17 @@ details.lgd{padding:0 4px}
 <div class="simcol simT">
     <div class="simctl">
       <div class="ctl-top">
-        <div class="sl env"><div class="top"><label for="dist" data-en="d · Direction and strength of the current <span class=&quot;u&quot;>kN</span>">d · ทิศและแรงของกระแสน้ำ <span class="u">kN</span></label><output id="o-dist" for="dist">1.0 kN</output></div>
-            <input type="range" id="dist" min="-3" max="3" step="0.1" value="0.5"><div class="dscale"><span data-en="− toward the pier">− ดันเข้าหาท่า</span><b>0</b><span data-en="+ away from the pier">+ ดันออกจากท่า</span></div>
-            <small class="fx"><span class="fxs" data-en="Right (+) pushes the ship away from the pier · left (−) toward it">ขวา (+) ดันเรือออกจากท่า · ซ้าย (−) ดันเข้าหาท่า</span><span class="fxd" id="fx-dist"></span></small></div>
+        <div class="sl env"><div class="top"><label for="dist" data-en="d · Current direction and strength (left − / right +) <span class=&quot;u&quot;>kN</span>">d · ทิศและแรงของกระแสน้ำ (ซ้าย − / ขวา +) <span class="u">kN</span></label><output id="o-dist" for="dist">1.0 kN</output></div>
+            <input type="range" id="dist" min="-3" max="3" step="0.1" value="-0.5"><div class="dscale"><span data-en="◀ − flows left">◀ − น้ำไหลไปซ้าย</span><b>0</b><span data-en="+ flows right ▶">+ น้ำไหลไปขวา ▶</span></div>
+            <small class="fx"><span class="fxs" data-en="Slide right (+) = water flows right · slide left (−) = water flows left. The pier is on the right">เลื่อนขวา (+) = น้ำไหลไปทางขวา · เลื่อนซ้าย (−) = น้ำไหลไปทางซ้าย (ท่าอยู่ทางขวา)</span><span class="fxd" id="fx-dist"></span></small></div>
         <div class="presetbox">
           <label for="presetSel" data-en="Gain preset (Kp · Ki · Kd)">ชุดค่า Gain ตั้งต้น (Kp · Ki · Kd)</label>
           <div class="prow"><select id="presetSel" aria-label="Gain preset">
-            <option value="p" data-en="P only: settles off the berth">P อย่างเดียว: ค้างห่างท่า</option>
-            <option value="pd" data-en="P + D: damped, still offset">P + D: หน่วงแล้ว แต่ยังค้าง</option>
-            <option value="pid" data-en="P + I + D: balanced">P + I + D: สมดุล</option>
-            <option value="ihigh" data-en="Ki too high: unstable">Ki สูงเกินไป: ไม่เสถียร</option>
-            <option value="custom" data-en="Custom (your own values)">กำหนดเอง</option>
+            <option value="p" data-en="P">P</option>
+            <option value="pd" data-en="PD">PD</option>
+            <option value="pid" data-en="PID">PID</option>
+            <option value="ihigh" data-en="PID (Ki too high)">PID (Ki สูงเกินไป)</option>
+            <option value="custom" data-en="Custom">กำหนดเอง</option>
           </select></div>
         </div>
       </div>
@@ -1108,7 +1116,7 @@ details.lgd{padding:0 4px}
       <div class="hudtop">
       <div class="hud hud-l"><span id="hud-d">แรงรบกวน 0.5 kN</span><span id="hud-bal"></span></div>
       <div class="hud hud-c tr" id="phasebadge">Transient</div>
-      <div class="hud hud-r"><span id="hud-e">เหลือ 100.0 ม.</span><span id="hud-v">v 0.00 m/s</span></div>
+      <div class="hud hud-r"><span id="hud-e">ห่าง 100.0 ม.</span><span id="hud-v">v 0.00 m/s</span></div>
       </div>
       <div class="hud hud-b">
         <span class="hc p" id="hc-p">P <b id="hv-p">0.0</b></span><span class="hc i" id="hc-i">I <b id="hv-i">0.0</b></span><span class="hc d" id="hc-d">D <b id="hv-d">0.0</b></span>
@@ -1123,7 +1131,7 @@ details.lgd{padding:0 4px}
           <input type="checkbox" id="bdLB" class="lbchk" aria-label="เปิดหน้าต่างขยายบล็อกไดอะแกรม"><input type="checkbox" id="bdRot" class="lbchk" aria-label="หมุนภาพ">
           <div class="bdhead"><h3 data-en="Block Diagram (live values)">Block Diagram (ค่าจริงขณะนี้)</h3><label for="bdLB" class="lbbtn">ขยาย ⤢</label></div>
           <label for="bdLB" class="bdwrap" id="bdwrap" title="แตะเพื่อขยาย">
-  <svg class="bd" viewBox="0 36 1000 352" role="img" aria-label="บล็อกไดอะแกรม จุดหมาย r ลบตำแหน่ง x ได้ระยะที่เหลือ e เข้า P I D รวมเป็นแรงขับ u ผ่านขีดจำกัด รวมแรงรบกวน d เข้าเรือ 1 ต่อ m s บวก b ได้ความเร็ว v ผ่านอินทิเกรเตอร์ได้ตำแหน่ง x ป้อนกลับ">
+  <svg class="bd" viewBox="0 36 1000 352" role="img" aria-label="บล็อกไดอะแกรม จุดหมาย r ลบตำแหน่ง x ได้ระยะห่าง e เข้า P I D รวมเป็นแรงขับ u ผ่านขีดจำกัด รวมแรงรบกวน d เข้าเรือ 1 ต่อ m s บวก b ได้ความเร็ว v ผ่านอินทิเกรเตอร์ได้ตำแหน่ง x ป้อนกลับ">
     <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
     <g class="ln">
       <path d="M20 170H84" marker-end="url(#ah)"/><path d="M116 170H160"/>
@@ -1166,7 +1174,7 @@ details.lgd{padding:0 4px}
     <div class="lbpanel">
       <div class="lbhead"><h3>Block Diagram</h3><span class="lbbtns"><label for="bdRot" class="lbbtn">หมุนภาพ ⟳</label><label for="bdLB" class="lbbtn lbprim">ปิด ✕</label></span></div>
       <div class="lbbox">
-  <svg class="bd bdl" viewBox="0 0 1000 410" role="img" aria-label="บล็อกไดอะแกรม จุดหมาย r ลบตำแหน่ง x ได้ระยะที่เหลือ e เข้า P I D รวมเป็นแรงขับ u ผ่านขีดจำกัด รวมแรงรบกวน d เข้าเรือ 1 ต่อ m s บวก b ได้ความเร็ว v ผ่านอินทิเกรเตอร์ได้ตำแหน่ง x ป้อนกลับ">
+  <svg class="bd bdl" viewBox="0 0 1000 410" role="img" aria-label="บล็อกไดอะแกรม จุดหมาย r ลบตำแหน่ง x ได้ระยะห่าง e เข้า P I D รวมเป็นแรงขับ u ผ่านขีดจำกัด รวมแรงรบกวน d เข้าเรือ 1 ต่อ m s บวก b ได้ความเร็ว v ผ่านอินทิเกรเตอร์ได้ตำแหน่ง x ป้อนกลับ">
     <defs><marker id="ahl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
     <g class="ln">
       <path d="M20 170H84" marker-end="url(#ahl)"/><path d="M116 170H160"/>
@@ -1209,12 +1217,10 @@ details.lgd{padding:0 4px}
   </div>
         </div></div>
 <div class="simcol simR"><div class="chartbox chart-main">
-          <div class="chhead"><h3 data-en="Distance remaining to berth e (m)">ระยะที่เหลือถึงจุดจอด e (ม.)</h3><button type="button" class="mini" data-expand="e">ขยาย ⤢</button></div>
-          <canvas id="chart-e" data-h="190" role="img" aria-label="กราฟระยะที่เหลือถึงจุดจอดตามเวลา"></canvas>
+          <div class="chhead"><h3 data-en="Distance to berth e (m)">ระยะห่างถึงจุดจอด e (ม.)</h3><button type="button" class="mini" data-expand="e">ขยาย ⤢</button></div>
+          <canvas id="chart-e" data-h="190" role="img" aria-label="กราฟระยะห่างถึงจุดจอดตามเวลา"></canvas>
         
-          <div class="zoombar" role="group" aria-label="ซูมกราฟ">
-          <button type="button" id="z-in">ซูมเข้า +</button><button type="button" id="z-out">ซูมออก −</button><button type="button" id="z-reset">รีเซ็ต</button>
-        </div>
+          
         </div>
 <div class="chartbox" style="margin-bottom:0">
           <div class="chhead"><h3 data-en="Thrust u (kN)">แรงขับ u (kN)</h3><button type="button" class="mini" data-expand="u">ขยาย ⤢</button></div>
@@ -1223,7 +1229,7 @@ details.lgd{padding:0 4px}
         </div></div>
 </div>
     <div class="sumstrip" aria-live="off">
-      <div><span data-en="Distance remaining e = r − x">ระยะที่เหลือถึงจุดจอด e = r − x</span><b id="sm-e">100.0 ม.</b></div>
+      <div><span data-en="Distance to berth e = r − x">ระยะห่างถึงจุดจอด e = r − x</span><b id="sm-e">100.0 ม.</b></div>
       <div><span data-en="Thrust used |u| ÷ 5 kN (100% = full power)">แรงขับที่ใช้ |u| ÷ 5 kN (100% = เต็มกำลัง)</span><b id="sm-u">0%</b></div>
       <div><span data-en="Force from each term P / I / D (kN)">แรงจากแต่ละเทอม P / I / D (kN)</span><b id="sm-pid">0.0 / 0.0 / 0.0</b></div>
     </div>
@@ -1234,12 +1240,12 @@ details.lgd{padding:0 4px}
     </div>
     <span class="nowchip" id="nowchip" style="display:none"></span>
   </div>
-  <h3 class="gh" id="lab-inside" data-en="Who pushes, and the docking result">ใครออกแรง และผลการเข้าท่า</h3>
+  <h3 class="gh" id="lab-inside" data-en="The controller that pushes, and the docking result">ตัว Controller ที่ออกแรง และผลการเทียบท่า</h3>
   <div class="insight">
     
     
     <div class="panel dwho">
-          <h3>ใครออกแรง</h3>
+          <h3 data-en="The controller that pushes">ตัว Controller ที่ออกแรง</h3>
           <div class="terms">
             <div class="term p" id="tr-p"><span class="k">P</span><div class="track"><i class="fill" id="bar-p"></i><b class="zero"></b></div><output id="v-p">0.00</output></div>
             <div class="term i" id="tr-i"><span class="k">I</span><div class="track"><i class="fill" id="bar-i"></i><b class="zero"></b></div><output id="v-i">0.00</output></div>
@@ -1249,10 +1255,10 @@ details.lgd{padding:0 4px}
           <div class="domline" id="domline">&nbsp;</div>
         </div>
     <div class="panel dres">
-          <h3>ผลการเข้าท่า</h3>
+          <h3 data-en="Docking result">ผลการเทียบท่า</h3>
           <div class="metrics">
             <div class="metric"><span>เวลา</span><b id="m-t">0 วิ</b></div>
-            <div class="metric"><span>เหลืออีก</span><b id="m-e">100.0 ม.</b></div>
+            <div class="metric"><span>ห่างอีก</span><b id="m-e">100.0 ม.</b></div>
             <div class="metric"><span>เลยท่าสูงสุด</span><b id="m-over">0.0 ม.</b></div>
             <div class="metric"><span>ออกนอกแถบ ±2 ม. ล่าสุด</span><b id="m-settle">0 วิ</b></div>
             <div class="metric"><span>เข้าสู่ Steady State ที่</span><b id="m-ss">ยังไม่นิ่ง</b></div>
@@ -1288,7 +1294,7 @@ details.lgd{padding:0 4px}
         <tr><th scope="row">มวล</th><td><span class="lbl">เรือ</span><span class="big">m</span></td><td><span class="lbl">วงจร</span><span class="big">L</span></td><td class="none"><span class="lbl">ตัวควบคุม</span>ไม่มี</td></tr>
         <tr class="rd"><th scope="row">ตัวหน่วง (damper)</th><td><span class="lbl">เรือ</span><span class="big">b</span></td><td><span class="lbl">วงจร</span><span class="big">R</span></td><td><span class="lbl">ตัวควบคุม</span><span class="kk kd">Kd</span> เพิ่ม b</td></tr>
         <tr class="rp"><th scope="row">สปริง</th><td><span class="lbl">เรือ</span><span class="big">k</span> <span class="none">(เรือลอยอิสระ k = 0)</span></td><td><span class="lbl">วงจร</span><span class="big">C</span> <span class="none">(k = 1/C)</span></td><td><span class="lbl">ตัวควบคุม</span><span class="kk kp">Kp</span> สร้าง k</td></tr>
-        <tr class="ri"><th scope="row">สะสมตามเวลา</th><td class="none"><span class="lbl">เรือ</span>ไม่มี</td><td class="none"><span class="lbl">วงจร</span>ไม่มี</td><td><span class="lbl">ตัวควบคุม</span><span class="kk ki">Ki</span> สะสมระยะที่เหลือ</td></tr>
+        <tr class="ri"><th scope="row">สะสมตามเวลา</th><td class="none"><span class="lbl">เรือ</span>ไม่มี</td><td class="none"><span class="lbl">วงจร</span>ไม่มี</td><td><span class="lbl">ตัวควบคุม</span><span class="kk ki">Ki</span> สะสมระยะห่าง</td></tr>
       </tbody>
     </table>
   </div>
@@ -1331,14 +1337,18 @@ details.lgd{padding:0 4px}
 
 <dialog id="bigdlg" aria-labelledby="bigtitle">
   <div class="bighead">
-    <h3 id="bigtitle">กราฟ</h3>
+    <h3 id="bigtitle" data-en="Graphs">กราฟ</h3>
     <div class="zoombar">
       <button type="button" id="zb-in">ซูมเข้า +</button><button type="button" id="zb-out">ซูมออก −</button><button type="button" id="zb-reset">รีเซ็ต</button>
       <button type="button" class="primary" id="big-close">ปิด ✕</button>
     </div>
   </div>
+  <h4 class="bigsub" data-en="Distance to berth e (m)">ระยะห่างถึงจุดจอด e (ม.)</h4>
   <p class="legend" id="biglegend"></p>
-  <canvas id="chart-big" data-h="420" role="img" aria-label="กราฟขยาย"></canvas>
+  <canvas id="chart-big" data-h="220" role="img" aria-label="กราฟระยะห่างขยาย"></canvas>
+  <h4 class="bigsub" data-en="Thrust u (kN)">แรงขับ u (kN)</h4>
+  <p class="legend" id="biglegend2"></p>
+  <canvas id="chart-big2" data-h="220" role="img" aria-label="กราฟแรงขับขยาย"></canvas>
   <p class="zh">ล้อเมาส์ = ซูมเวลา · Shift + ล้อ = ซูมแนวตั้ง · ลาก = เลื่อน · ดับเบิลคลิก = รีเซ็ต · ชี้เพื่ออ่านค่า · กด Esc เพื่อปิด</p>
 </dialog>
 
@@ -1356,14 +1366,14 @@ details.lgd{padding:0 4px}
   var $ = function (id) { return document.getElementById(id); };
   var TARGET = 100, TMAX = 240, DT = 0.01, TOL = 2, FMAX = 5, SHIP_L = 30, VIEW_MIN = -20, VIEW_MAX = 170;
 
-  var par = { kp: 0.2, ki: 0, kd: 0, d: 0.5, m: 10, b: 1 };
-  var sim, running = true, speed = 4, lastTs = null, simAcc = 0;
+  var par = { kp: 0.2, ki: 0, kd: 0, d: -0.5, m: 10, b: 1 };
+  var sim, running = false, speed = 4, lastTs = null, simAcc = 0;
 
   var PRESETS = {
-    p:     { kp: 0.2, ki: 0,     kd: 0,   d: 0.5, m: 10, b: 1 },
-    pd:    { kp: 0.2, ki: 0,     kd: 2.5, d: 0.5, m: 10, b: 1 },
-    pid:   { kp: 1.0, ki: 0.02,  kd: 4, d: 0.5, m: 10, b: 1 },
-    ihigh: { kp: 0.2, ki: 0.12,  kd: 2.5, d: 0.5, m: 10, b: 1 }
+    p:     { kp: 0.2, ki: 0,     kd: 0,   d: -0.5, m: 10, b: 1 },
+    pd:    { kp: 0.2, ki: 0,     kd: 2.5, d: -0.5, m: 10, b: 1 },
+    pid:   { kp: 1.0, ki: 0.02,  kd: 4, d: -0.5, m: 10, b: 1 },
+    ihigh: { kp: 0.2, ki: 0.12,  kd: 2.5, d: -0.5, m: 10, b: 1 }
   };
 
   /* ---------- simulation ---------- */
@@ -1384,7 +1394,7 @@ details.lgd{padding:0 4px}
     var iT = par.ki * sim.I;
     uRaw = pT + iT + dT;
     var u = clamp(uRaw, -FMAX, FMAX);
-    var a = (u - par.b * sim.v - par.d) / par.m;
+    var a = (u - par.b * sim.v + par.d) / par.m;
     sim.v += a * DT; sim.s += sim.v * DT; sim.t += DT;
     if (Math.abs(sim.v) < 0.08 && Math.abs(a) < 0.01) {
       if (sim.calmSince === null) sim.calmSince = sim.t - DT;
@@ -1401,6 +1411,7 @@ details.lgd{padding:0 4px}
     var h = sim.h;
     h.t.push(sim.t); h.e.push(TARGET - sim.s);
     h.p.push(sim.pT); h.i.push(sim.iT); h.d.push(sim.dT); h.u.push(sim.u);
+    if (h.t.length > 3000) { for (var k in h) h[k].shift(); }
   }
 
   /* ---------- canvases ---------- */
@@ -1455,7 +1466,7 @@ details.lgd{padding:0 4px}
       ctx.fillStyle = cols["--ink"]; ctx.fillRect(xx - 1, quayY, 2, 8);
       ctx.fillStyle = cols["--paper"]; ctx.fillText(rem === 0 ? "0" : String(rem), xx, quayY + 24);
     }
-    ctx.textAlign = "center"; ctx.fillStyle = cols["--paper"]; ctx.fillText("ระยะที่เหลือ (ม.)", W / 2, quayY + 43);
+    ctx.textAlign = "center"; ctx.fillStyle = cols["--paper"]; ctx.fillText("ระยะห่าง (ม.)", W / 2, quayY + 43);
     // berth slot
     var shipW = Math.max(26, 9 * sc), shipBottom = quayY - 8, shipTop = shipBottom - shipW;
     var bx = X(TARGET - SHIP_L / 2), bw = SHIP_L * sc;
@@ -1486,14 +1497,14 @@ details.lgd{padding:0 4px}
     var dy = Math.max(100, Math.min(120, shipTop - 80));
     ctx.font = "500 11px " + FONT; ctx.textAlign = "left"; ctx.fillStyle = cols["--ink-2"];
     if (Math.abs(par.d) > 0.04) {
-      var dirx = par.d > 0 ? -1 : 1, len = 18 + Math.abs(par.d) * 22;
+      var dirx = par.d > 0 ? 1 : -1, len = 18 + Math.abs(par.d) * 22;
       ctx.globalAlpha = 0.85;
       for (var k = 0; k < 3; k++) {
         var x0 = W * (0.2 + 0.28 * k) + (dirx > 0 ? 0 : len);
         arrow(ctx, x0, dy, x0 + dirx * len, cols["--dc"], 2.4);
       }
       ctx.globalAlpha = 1;
-      ctx.fillStyle = cols["--ink-2"]; ctx.fillText("แรงรบกวน " + Math.abs(par.d).toFixed(1) + " kN " + (par.d > 0 ? "(ดันออกจากท่า)" : "(ดันให้เลยท่า)"), 10, dy + 18);
+      ctx.fillStyle = cols["--ink-2"]; ctx.fillText("แรงรบกวน " + Math.abs(par.d).toFixed(1) + " kN " + (par.d > 0 ? "(น้ำไหลไปทางขวา +)" : "(น้ำไหลไปทางซ้าย −)"), 10, dy + 18);
     } else { ctx.fillText("ไม่มีแรงรบกวน", 10, dy); }
   }
 
@@ -2013,7 +2024,7 @@ details.lgd{padding:0 4px}
               else if (emaDt < 0.026 && prCur < prMax - 0.01 && wt > lockUp) { prCur = Math.min(prMax, prCur * 1.12); renderer.setPixelRatio(prCur); resize(); }
             }
           }
-          flow += dt * par.d * 1.1;
+          flow -= dt * par.d * 1.1;
           if (follow) {
             var kk = Math.min(1, dt * 3), lo = viewName === "back" ? VIEW_MIN : VIEW_MIN + halfView, hi = viewName === "back" ? VIEW_MAX : VIEW_MAX - halfView;
             camX += (clamp(sim.s, lo, hi) - camX) * kk;
@@ -2022,7 +2033,7 @@ details.lgd{padding:0 4px}
           }
           updateFx(wt, dt, camX, halfView);
           var u = wmat.uniforms; u.uTime.value = wt; u.uFlow.value = flow; u.uShipX.value = sim.s; u.uAmp.value = 0.0;
-          var acc = (sim.u - par.b * sim.v - par.d) / par.m;
+          var acc = (sim.u - par.b * sim.v + par.d) / par.m;
           ship.position.x = sim.s;
           ship.position.y = Math.sin(wt * 1.5) * 0.12;
           ship.rotation.z = clamp(acc * 0.16, -0.08, 0.08);
@@ -2038,7 +2049,7 @@ details.lgd{padding:0 4px}
           shaft.scale.x = Math.max(al, 0.01); shaft.position.x = ad * al / 2;
           head.position.x = ad * (al + 1.6); head.rotation.z = ad > 0 ? -Math.PI / 2 : Math.PI / 2;
           arrow.position.set(sim.s, 11, -3);
-          var dA = Math.abs(par.d), fdir = par.d > 0 ? -1 : 1;
+          var dA = Math.abs(par.d), fdir = par.d > 0 ? 1 : -1;
           curPh += dt * dA * 3.2;
           u.uCP.value = curPh; u.uDir.value = fdir; u.uCA.value = dA < 0.05 ? 0 : Math.min(1, 0.35 + dA * 0.5);
           var cl = dA / FMAX * 24; carrow.visible = cl > 0.6;
@@ -2059,7 +2070,10 @@ details.lgd{padding:0 4px}
   function nice(range, n) { var p = Math.pow(10, Math.floor(Math.log10(range / n))), m = range / n / p; return (m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10) * p; }
   function fmt(v) { return String(Math.round(v * 100) / 100); }
 
-  var view = { x0: 0, x1: TMAX }, yv = { e: null, u: null }, MINSPAN = 3;
+  var view = { x0: 0, x1: TMAX, auto: true }, yv = { e: null, u: null }, MINSPAN = 3, autoE = null;
+  function tLo() { return sim.h.t.length ? sim.h.t[0] : 0; }
+  function tHi() { return Math.max(TMAX, sim.t); }
+  function syncView() { if (view.auto) { var hi = Math.max(TMAX, sim.t); view.x1 = hi; view.x0 = hi - TMAX; } }
   var charts = { e: { c: cE, yr: [0, 100], g: null, hx: null }, u: { c: cU, yr: [-7.5, 7.5], g: null, hx: null } };
 
   function drawChart(ch, key, defY, series, bands, hlines, note, tf) {
@@ -2124,7 +2138,7 @@ details.lgd{padding:0 4px}
     }
     // hover readout
     if (ch.hx !== null && ch.hx >= ml && ch.hx <= ml + pw && last >= 0) {
-      var th = view.x0 + (ch.hx - ml) / pw * xs, idx = clamp(Math.round(th / 0.1), 0, last), hx = X(sim.h.t[idx]);
+      var th = view.x0 + (ch.hx - ml) / pw * xs, idx = clamp(Math.round((th - sim.h.t[0]) / 0.1), 0, last), hx = X(sim.h.t[idx]);
       ctx.strokeStyle = cols["--ink"]; ctx.lineWidth = 1; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(hx, mt); ctx.lineTo(hx, mt + ph); ctx.stroke(); ctx.setLineDash([]);
       var lines = [{ txt: "t = " + sim.h.t[idx].toFixed(1) + " วิ", color: cols["--ink"] }];
       series.forEach(function (sr) { lines.push({ txt: sr.name + " " + sr.data[idx].toFixed(2), color: sr.color }); });
@@ -2142,8 +2156,8 @@ details.lgd{padding:0 4px}
     if (key === "e") {
       var mn = 0, mx = 0;
       for (var i = 0; i < h.e.length; i++) { if (h.e[i] < mn) mn = h.e[i]; if (h.e[i] > mx) mx = h.e[i]; }
-      return { def: [Math.floor(Math.min(-10, mn - 5) / 10) * 10, Math.ceil(Math.max(105, mx + 5) / 10) * 10],
-               series: [{ name: "ระยะเหลือ", data: h.e, color: cols["--ink"], w: 2.4 }],
+      return { def: autoE || [Math.floor(Math.min(-10, mn - 5) / 10) * 10, Math.ceil(Math.max(105, mx + 5) / 10) * 10],
+               series: [{ name: "ระยะห่าง", data: h.e, color: cols["--ink"], w: 2.4 }],
                bands: [{ lo: -TOL, hi: TOL, color: cols["--good"] }], hl: [{ v: 0, color: cols["--good"] }] };
     }
     var L = FMAX * 1.5, KK = 5, tf = { L: L, f: function (v) { var a = Math.abs(v); return a <= L ? v : (v < 0 ? -1 : 1) * (L + KK * Math.log(1 + (a - L) / KK)); } };
@@ -2155,21 +2169,35 @@ details.lgd{padding:0 4px}
       par.kd > 0 ? { name: "D", data: h.d, color: cols["--dc"], w: 1.8 } : null, { name: "รวม", data: h.u, color: cols["--ink"], w: 2.6 }].filter(Boolean),
       bands: null, hl: [{ v: FMAX, color: cols["--bad"] }, { v: -FMAX, color: cols["--bad"] }] };
   }
-  var big = { c: $("chart-big"), yr: [0, 1], g: null, hx: null, key: "e", open: false };
+  var big = { c: $("chart-big"), yr: [0, 1], g: null, hx: null, key: "e", open: false }, big2 = { c: $("chart-big2"), yr: [0, 1], g: null, hx: null, key: "u", open: false };
+  function updateAutoE() {
+    var h = sim.h, mn = 0, mx = 0, i;
+    for (i = 0; i < h.e.length; i++) { if (h.e[i] < mn) mn = h.e[i]; if (h.e[i] > mx) mx = h.e[i]; }
+    var ov = [Math.floor(Math.min(-10, mn - 5) / 10) * 10, Math.ceil(Math.max(105, mx + 5) / 10) * 10], tg = ov;
+    if (sim.ssT !== null && h.e.length) {
+      var m = 0; for (i = Math.max(0, h.e.length - 80); i < h.e.length; i++) m = Math.max(m, Math.abs(h.e[i]));
+      var half = Math.max(4, Math.ceil(m * 1.6)); tg = [-half, half];
+    }
+    if (!autoE) autoE = ov.slice();
+    var k = 0.22; autoE = [autoE[0] + (tg[0] - autoE[0]) * k, autoE[1] + (tg[1] - autoE[1]) * k];
+    if (Math.abs(autoE[0] - tg[0]) < 0.05 && Math.abs(autoE[1] - tg[1]) < 0.05) autoE = tg.slice();
+  }
   function drawCharts() {
+    syncView(); updateAutoE();
     ["e", "u"].forEach(function (k) { var sp = chartSpec(k); drawChart(charts[k], k, sp.def, sp.series, sp.bands, sp.hl, sp.note, sp.tf); });
-    if (big.open) { var sp2 = chartSpec(big.key); drawChart(big, big.key, sp2.def, sp2.series, sp2.bands, sp2.hl, sp2.note, sp2.tf); }
+    if (big.open) { [[big, "e"], [big2, "u"]].forEach(function (q) { var sp2 = chartSpec(q[1]); drawChart(q[0], q[1], sp2.def, sp2.series, sp2.bands, sp2.hl, sp2.note, sp2.tf); }); }
   }
 
   function zoomX(tc, k) {
+    view.auto = false;
     var span = clamp((view.x1 - view.x0) * k, MINSPAN, TMAX), ratio = (tc - view.x0) / (view.x1 - view.x0);
-    var nx0 = clamp(tc - ratio * span, 0, TMAX - span); view.x0 = nx0; view.x1 = nx0 + span;
+    var nx0 = clamp(tc - ratio * span, tLo(), Math.max(tLo(), tHi() - span)); view.x0 = nx0; view.x1 = nx0 + span;
   }
   function zoomY(key, vc, k) {
     var r = charts[key].yr, span = Math.max((r[1] - r[0]) * k, 0.4), ratio = (vc - r[0]) / (r[1] - r[0]);
     yv[key] = [vc - ratio * span, vc - ratio * span + span];
   }
-  function resetView() { view.x0 = 0; view.x1 = TMAX; yv.e = null; yv.u = null; }
+  function resetView() { view.auto = true; syncView(); yv.e = null; yv.u = null; }
   function setupChart(ch, getKey, expandable) {
     var c = ch.c, drag = null, moved = false;
     var pos = function (e) { var r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
@@ -2188,37 +2216,33 @@ details.lgd{padding:0 4px}
       var p = pos(e); ch.hx = p[0];
       if (!drag || !ch.g) return;
       if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) > 4) moved = true;
-      var nx0 = clamp(drag.x0 - (e.clientX - drag.x) / ch.g.pw * drag.span, 0, TMAX - drag.span); view.x0 = nx0; view.x1 = nx0 + drag.span;
+      view.auto = false; var nx0 = clamp(drag.x0 - (e.clientX - drag.x) / ch.g.pw * drag.span, tLo(), Math.max(tLo(), tHi() - drag.span)); view.x0 = nx0; view.x1 = nx0 + drag.span;
       if (drag.mouse) { var key = getKey(), dv = (e.clientY - drag.y) / ch.g.ph * (drag.yr[1] - drag.yr[0]); yv[key] = [drag.yr[0] + dv, drag.yr[1] + dv]; }
     });
     var end = function () { drag = null; };
-    c.addEventListener("pointerup", function () { var was = drag && !moved; end(); if (was && expandable) openBig(getKey()); }); c.addEventListener("pointercancel", end);
+    c.addEventListener("pointerup", function () { var was = drag && !moved; end(); if (was && expandable) openBig(); }); c.addEventListener("pointercancel", end);
     c.addEventListener("pointerleave", function () { ch.hx = null; });
     if (!expandable) c.addEventListener("dblclick", resetView);
   }
-  setupChart(charts.e, function () { return "e"; }, true); setupChart(charts.u, function () { return "u"; }, true); setupChart(big, function () { return big.key; }, false);
-  $("z-in").addEventListener("click", function () { zoomX(clamp(sim.t, view.x0, view.x1), 0.5); ["e", "u"].forEach(function (k) { zoomY(k, (charts[k].yr[0] + charts[k].yr[1]) / 2, 0.6); }); });
-  $("z-out").addEventListener("click", function () { zoomX(clamp(sim.t, view.x0, view.x1), 2); ["e", "u"].forEach(function (k) { zoomY(k, (charts[k].yr[0] + charts[k].yr[1]) / 2, 1.6); }); });
-  $("z-reset").addEventListener("click", resetView);
+  setupChart(charts.e, function () { return "e"; }, true); setupChart(charts.u, function () { return "u"; }, true); setupChart(big, function () { return "e"; }, false); setupChart(big2, function () { return "u"; }, false);
   var dlg = $("bigdlg");
-  function bigSize() { big.c.dataset.h = Math.max(280, Math.min(560, Math.round(window.innerHeight * 0.58))); }
-  function openBig(key) {
-    big.key = key; big.hx = null; bigSize();
-    $("bigtitle").textContent = key === "e" ? "ระยะที่เหลือถึงจุดจอด (ม.)" : "แรงขับจาก P, I, D (kN)";
-    $("biglegend").innerHTML = key === "e"
-      ? '<span style="--c:var(--ink)"><i></i>ระยะที่เหลือ</span><span style="--c:var(--good)"><i></i>แถบเข้าท่า ±2 ม.</span>'
-      : (par.kp > 0 ? '<span style="--c:var(--pc)"><i></i>P</span>' : "") + (par.ki > 0 ? '<span style="--c:var(--ic)"><i></i>I</span>' : "") + (par.kd > 0 ? '<span style="--c:var(--dc)"><i></i>D</span>' : "") + '<span style="--c:var(--ink)"><i></i>รวม</span><span style="--c:var(--bad)"><i class="dash"></i>ขีดจำกัด ±5</span>';
-    big.open = true;
+  function bigSize() { var hh = Math.max(150, Math.min(300, Math.round((window.innerHeight - 250) / 2))); big.c.dataset.h = hh; big2.c.dataset.h = hh; }
+  function openBig() {
+    big.hx = null; big2.hx = null; bigSize();
+    $("biglegend").innerHTML = '<span style="--c:var(--ink)"><i></i>ระยะห่าง</span><span style="--c:var(--good)"><i></i>แถบเข้าท่า ±2 ม.</span>';
+    $("biglegend2").innerHTML = (par.kp > 0 ? '<span style="--c:var(--pc)"><i></i>P</span>' : "") + (par.ki > 0 ? '<span style="--c:var(--ic)"><i></i>I</span>' : "") + (par.kd > 0 ? '<span style="--c:var(--dc)"><i></i>D</span>' : "") + '<span style="--c:var(--ink)"><i></i>รวม</span><span style="--c:var(--bad)"><i class="dash"></i>ขีดจำกัด ±5</span>';
+    big.open = big2.open = true;
     if (dlg.showModal) { try { dlg.showModal(); } catch (err) { dlg.setAttribute("open", ""); } } else dlg.setAttribute("open", "");
   }
-  function closeBig() { big.open = false; if (dlg.close) { try { dlg.close(); } catch (err) {} } dlg.removeAttribute("open"); }
-  dlg.addEventListener("close", function () { big.open = false; });
+  function closeBig() { big.open = big2.open = false; if (dlg.close) { try { dlg.close(); } catch (err) {} } dlg.removeAttribute("open"); }
+  dlg.addEventListener("close", function () { big.open = big2.open = false; });
   dlg.addEventListener("click", function (e) { if (e.target === dlg) closeBig(); });
   $("big-close").addEventListener("click", closeBig);
   window.addEventListener("resize", function () { if (big.open) bigSize(); });
-  document.querySelectorAll("[data-expand]").forEach(function (b) { b.addEventListener("click", function () { openBig(b.dataset.expand); }); });
-  $("zb-in").addEventListener("click", function () { zoomX(clamp(sim.t, view.x0, view.x1), 0.5); zoomY(big.key, (big.yr[0] + big.yr[1]) / 2, 0.6); });
-  $("zb-out").addEventListener("click", function () { zoomX(clamp(sim.t, view.x0, view.x1), 2); zoomY(big.key, (big.yr[0] + big.yr[1]) / 2, 1.6); });
+  document.querySelectorAll("[data-expand]").forEach(function (b) { b.addEventListener("click", function () { openBig(); }); });
+  function zoomBoth(kx, ky) { zoomX(clamp(sim.t, view.x0, view.x1), kx); zoomY("e", (big.yr[0] + big.yr[1]) / 2, ky); zoomY("u", (big2.yr[0] + big2.yr[1]) / 2, ky); }
+  $("zb-in").addEventListener("click", function () { zoomBoth(0.5, 0.6); });
+  $("zb-out").addEventListener("click", function () { zoomBoth(2, 1.6); });
   $("zb-reset").addEventListener("click", resetView);
 
   /* ---------- readouts ---------- */
@@ -2247,12 +2271,12 @@ details.lgd{padding:0 4px}
       A.push(lhs > rhs ? TT("✓ ค่านี้ใช้ได้ ระบบจะนิ่ง", "✓ This value works, the system settles") : TT("✗ Ki สูงเกิน ระบบจะแกว่งไม่หยุด ให้ลด Ki", "✗ Ki is too high, the ship will swing forever, lower Ki"));
     } else A = [TT("ปิด I อยู่ ถ้ามีกระแสดัน เรือจะหยุดไม่ตรงท่า", "I is off, so with a current the ship stops off the berth")];
     set("ki", A);
-    A = [wd ? TT("กระแสดันเรือ " + (d > 0 ? "ออกจากท่า " : "เข้าหาท่า ") + Math.abs(d).toFixed(1) + " kN", "The current pushes the ship " + (d > 0 ? "away from the pier " : "toward the pier ") + Math.abs(d).toFixed(1) + " kN") : TT("ตอนนี้ไม่มีกระแสน้ำ", "No current right now"),
+    A = [wd ? TT("น้ำไหล" + (d > 0 ? "ไปทางขวา (+) " : "ไปทางซ้าย (−) ") + Math.abs(d).toFixed(1) + " kN", "Water flows " + (d > 0 ? "to the right (+) " : "to the left (−) ") + Math.abs(d).toFixed(1) + " kN") : TT("ตอนนี้ไม่มีกระแสน้ำ", "No current right now"),
          TT("เครื่องยนต์ออกแรงได้สูงสุด 5 kN จึงเหลือแรงสู้กระแส ", "The engine can give 5 kN, so it has ") + (FMAX - Math.abs(d)).toFixed(1) + " kN" + TT("", " left against the current")];
     set("dist", A);
     A = [TT("เรือหนักขึ้น เร่งและหยุดยากขึ้น (เร่งได้สูงสุด ", "A heavier ship is harder to speed up and stop (max acceleration ") + (FMAX / m).toFixed(2) + " m/s²)"];
     set("mass", A);
-    A = [TT("แรงต้านน้ำมาก เรือเคลื่อนช้าลง (เร็วสุด ", "More drag slows the ship (top speed ") + Math.max(0, (FMAX - d) / b).toFixed(1) + " m/s)"];
+    A = [TT("แรงต้านน้ำมาก เรือเคลื่อนช้าลง (เร็วสุด ", "More drag slows the ship (top speed ") + Math.max(0, (FMAX + d) / b).toFixed(1) + " m/s)"];
     set("drag", A);
   }
   function updateMode() {
@@ -2262,7 +2286,7 @@ details.lgd{padding:0 4px}
     if (par.kp === 0) parts.push('<b class="bad">ไม่มี P</b> ไม่มีแรงดึงเข้าท่า เรือจะไม่เข้าจุดจอดเอง');
     else {
       if (par.ki === 0) {
-        var off = par.d / par.kp;
+        var off = -par.d / par.kp;
         parts.push(Math.abs(par.d) < 0.05 ? "ไม่มีแรงรบกวน จึงไม่ค้างห่างท่า" : "คาดว่าจะค้าง" + (off > 0 ? "ห่างท่า " : "เลยท่า ") + Math.abs(off).toFixed(1) + " ม. (= แรงรบกวน ÷ Kp)");
       } else if (c * par.kp <= par.m * par.ki) parts.push('<b class="bad">Ki สูงเกิน ระบบไม่เสถียร</b> เรือจะแกว่งวนและแอมพลิจูดโตขึ้น');
       else parts.push("I จะล้างค่าค้างให้เป็น 0 แต่ต้องรอสะสมสักพัก");
@@ -2290,7 +2314,7 @@ details.lgd{padding:0 4px}
     var a = { P: Math.abs(sim.pT), I: Math.abs(sim.iT), D: Math.abs(sim.dT) }, top = "P";
     if (a.I > a[top]) top = "I"; if (a.D > a[top]) top = "D";
     var dom = a[top] < 0.05 ? null : top; sim.dom = dom;
-    var WHY = { P: "ยิ่งห่างยิ่งเร่ง ตามระยะที่เหลือ", D: "เบรกตามความเร็ว ไม่ให้ไหลเลยท่า", I: "ค้างห่างท่ามานาน จึงเพิ่มแรงชดเชยกระแส" };
+    var WHY = { P: "ยิ่งห่างยิ่งเร่ง ตามระยะห่าง", D: "เบรกตามความเร็ว ไม่ให้ไหลเลยท่า", I: "ค้างห่างท่ามานาน จึงเพิ่มแรงชดเชยกระแส" };
     var cmap = { P: "var(--pc)", I: "var(--ic)", D: "var(--dc)" };
     var sat = Math.abs(sim.uRaw) > FMAX ? ' <span class="sat">· เครื่องเต็มกำลัง</span>' : "";
     $("domline").innerHTML = dom ? '<b style="color:' + cmap[dom] + '">' + dom + " คุมอยู่</b> · " + WHY[dom] + sat : "ทรงตัวอยู่ที่จุดจอด ไม่ต้องออกแรงมาก";
@@ -2317,7 +2341,7 @@ details.lgd{padding:0 4px}
     if (par.ki > 0) {
       im.hidden = false;
       if (Math.abs(par.d) < 0.05) { $("im-text").textContent = "ไม่มีแรงรบกวน I จึงไม่ต้องสะสมแรงเพิ่ม"; $("im-fill").style.width = "0%"; }
-      else { $("im-text").textContent = "บัญชีของ I " + sim.iT.toFixed(2) + " kN · ต้องสะสมให้ถึง " + par.d.toFixed(2) + " kN"; $("im-fill").style.width = (clamp(sim.iT / par.d, 0, 1.3) / 1.3 * 100) + "%"; }
+      else { $("im-text").textContent = "บัญชีของ I " + sim.iT.toFixed(2) + " kN · ต้องสะสมให้ถึง " + (-par.d).toFixed(2) + " kN"; $("im-fill").style.width = (clamp(sim.iT / -par.d, 0, 1.3) / 1.3 * 100) + "%"; }
     } else im.hidden = true;
     updateMode();
     var nc = $("nowchip");
@@ -2327,15 +2351,15 @@ details.lgd{padding:0 4px}
     if (gl) { tg.hidden = false; tg.className = "shiptag " + (dom ? dom.toLowerCase() : "p"); tg.innerHTML = dom ? dom + " คุมอยู่<small>" + WHY[dom] + "</small>" : "ทรงตัวที่จุดจอด"; if (!dom) tg.className = "shiptag i"; }
     else tg.hidden = true;
     var e = TARGET - sim.s;
-    $("hud-e").textContent = "เหลือ " + e.toFixed(1) + " ม."; $("hud-v").textContent = "v " + sim.v.toFixed(2) + " m/s";
+    $("hud-e").textContent = "ห่าง " + e.toFixed(1) + " ม."; $("hud-v").textContent = "v " + sim.v.toFixed(2) + " m/s";
     $("hud-u").textContent = sim.u.toFixed(1) + " kN";
     var up = clamp(Math.abs(sim.u) / FMAX, 0, 1) * 50, ub = $("hud-ubar"); ub.style.width = up + "%"; ub.style.left = (sim.u >= 0 ? 50 : 50 - up) + "%";
-    $("hud-d").textContent = Math.abs(par.d) < 0.05 ? "ไม่มีแรงรบกวน" : (par.d > 0 ? "◀ ดันออกจากท่า " : "▶ ดันให้เลยท่า ") + Math.abs(par.d).toFixed(1) + " kN";
+    $("hud-d").textContent = Math.abs(par.d) < 0.05 ? "ไม่มีแรงรบกวน" : (par.d > 0 ? TT("น้ำไหลไปขวา ▶ +", "Water flows right ▶ +") : TT("น้ำไหลไปซ้าย ◀ −", "Water flows left ◀ −")) + Math.abs(par.d).toFixed(1) + " kN";
     var pb = $("phasebadge");
     if (sim.ssT === null) {
       pb.className = "hud hud-c tr";
-      if (sim.t >= TMAX - 0.05) pb.textContent = "Transient · จบการจำลองที่ 240 วิ ยังไม่นิ่ง (ยังแกว่งอยู่)";
-      else if (!running) pb.textContent = "Transient · หยุดชั่วคราว (เรือหยุดเพราะกดหยุด)";
+      if (!running && sim.t === 0) pb.textContent = TT("กด ▶ เริ่ม เพื่อเริ่มอนิเมชั่น", "Press ▶ Start to begin the animation");
+      else if (!running) pb.textContent = TT("Transient · หยุดชั่วคราว (เรือหยุดเพราะกดหยุด)", "Transient · paused");
       else pb.textContent = window.innerWidth <= 600 ? "Transient · เรือยังเคลื่อนที่" : "Transient · เรือยังเคลื่อนที่ ค่ายังเปลี่ยนอยู่";
     }
     else {
@@ -2344,17 +2368,17 @@ details.lgd{padding:0 4px}
       pb.textContent = "Steady State · " + (shortB ? "นิ่งแล้ว " : "เรือนิ่งแล้ว ") + (Math.abs(e) <= TOL ? "อยู่ในกรอบจอด ✓" : (e > 0 ? "ค้างห่าง " : "เลยท่า ") + Math.abs(e).toFixed(1) + " ม." + (shortB ? "" : " (steady-state error)"));
     }
     $("m-ss").textContent = sim.ssT === null ? "ยังไม่นิ่ง" : sim.ssT.toFixed(0) + " วิ";
-    var bal = $("hud-bal"), accN = (sim.u - par.b * sim.v - par.d) / par.m;
+    var bal = $("hud-bal"), accN = (sim.u - par.b * sim.v + par.d) / par.m;
     if (Math.abs(par.d) < 0.05) bal.textContent = "";
     else bal.textContent = "แรงขับ " + sim.u.toFixed(1) + " kN สู้กระแส " + Math.abs(par.d).toFixed(1) + " kN · " +
-      (Math.abs(accN) < 0.01 && Math.abs(sim.v) < 0.05 ? "สมดุล เรือต้านกระแสอยู่ได้" : accN * (par.d > 0 ? 1 : -1) > 0 ? "แรงขับชนะ เรือไปทางท่า" : "กระแสชนะ เรือถูกพัดห่างท่า");
+      (Math.abs(accN) < 0.01 && Math.abs(sim.v) < 0.05 ? "สมดุล เรือต้านกระแสอยู่ได้" : accN * (par.d < 0 ? 1 : -1) > 0 ? "แรงขับชนะ เรือไปทางท่า" : "กระแสชนะ เรือถูกพัดห่างท่า");
     $("m-t").textContent = sim.t.toFixed(0) + " วิ";
     $("m-e").textContent = e.toFixed(1) + " ม.";
     $("m-over").textContent = sim.maxOver.toFixed(1) + " ม.";
     $("m-settle").textContent = sim.lastOut.toFixed(0) + " วิ";
     var go = $("g-over"), gs = $("g-settle");
     if (sim.maxOver > 5) { go.className = "chip no"; go.textContent = "เลยท่าเกิน 5 ม. ไม่ผ่าน"; }
-    else { go.className = sim.t >= TMAX - 0.1 ? "chip ok" : "chip wait"; go.textContent = sim.t >= TMAX - 0.1 ? "เลยท่าไม่เกิน 5 ม. ผ่าน" : "เลยท่าไม่เกิน 5 ม. ยังไม่เกิน"; }
+    else { go.className = sim.t >= 60 ? "chip ok" : "chip wait"; go.textContent = sim.t >= 60 ? "เลยท่าไม่เกิน 5 ม. ผ่าน" : "เลยท่าไม่เกิน 5 ม. ยังไม่เกิน"; }
     if (sim.t < 60) { gs.className = "chip wait"; gs.textContent = "เข้าท่านิ่งภายใน 60 วิ รอผลที่ 60 วิ"; }
     else if (sim.lastOut < 60) { gs.className = "chip ok"; gs.textContent = "เข้าท่านิ่งภายใน 60 วิ ผ่าน"; }
     else { gs.className = "chip no"; gs.textContent = "เข้าท่านิ่งภายใน 60 วิ ไม่ผ่าน"; }
@@ -2384,7 +2408,7 @@ details.lgd{padding:0 4px}
   }
   function syncOutputs() {
     $("o-kp").textContent = par.kp.toFixed(2); $("o-kd").textContent = par.kd.toFixed(1); $("o-ki").textContent = par.ki.toFixed(3);
-    $("o-dist").textContent = par.d.toFixed(1) + " kN"; $("o-mass").textContent = par.m.toFixed(0) + " t"; $("o-drag").textContent = par.b.toFixed(1) + " kN·s/m";
+    $("o-dist").textContent = (par.d > 0 ? "+" : par.d < 0 ? "−" : "") + Math.abs(par.d).toFixed(1) + " kN"; $("o-mass").textContent = par.m.toFixed(0) + " t"; $("o-drag").textContent = par.b.toFixed(1) + " kN·s/m";
   }
   var GMAX = { kp: 1, ki: 0.15, kd: 10 };
   function readSliders() {
@@ -2408,10 +2432,9 @@ details.lgd{padding:0 4px}
   function frame(ts) {
     if (lastTs === null) lastTs = ts;
     var dt = Math.min((ts - lastTs) / 1000, 0.25); lastTs = ts;
-    if (running && sim.t < TMAX) {
+    if (running) {
       simAcc += dt * speed; var n = Math.floor(simAcc / DT + 1e-9); simAcc -= n * DT;
-      for (var i = 0; i < n && sim.t < TMAX; i++) step();
-      if (sim.t >= TMAX) { running = false; setPlayLabel(); }
+      for (var i = 0; i < n; i++) step();
     }
     render(ts);
     if (AUD.isOn()) AUD.update(sim.u, par.d, running);
@@ -2419,17 +2442,19 @@ details.lgd{padding:0 4px}
   }
   function setPlayLabel() {
     var b = $("btn-play");
-    b.textContent = running ? "หยุดชั่วคราว" : (sim.t >= TMAX ? "จบแล้ว เริ่มใหม่" : "เล่นต่อ");
+    var t = running ? TT("หยุดชั่วคราว", "Pause") : (sim.t > 0 ? TT("เล่นต่อ", "Resume") : TT("▶ เริ่ม", "▶ Start"));
+    if (b.textContent !== t) b.textContent = t;
     b.setAttribute("aria-pressed", running ? "false" : "true");
   }
 
   /* ---------- wiring ---------- */
   ["kp", "kd", "ki", "dist", "mass", "drag"].forEach(function (id) { $(id).addEventListener("input", readSliders); });
   $("btn-play").addEventListener("click", function () {
-    if (sim.t >= TMAX) { resetSim(); running = true; } else { running = !running; }
+    running = !running;
     setPlayLabel();
   });
-  $("btn-reset").addEventListener("click", function () { resetSim(); running = true; setPlayLabel(); });
+  $("btn-reset").addEventListener("click", function () { resetSim(); running = false; setPlayLabel(); });
+  setInterval(setPlayLabel, 400);
 
   /* ---------- sound (Web Audio, no files): ambient background on every page ---------- */
   var AUD = (function () {
@@ -2448,9 +2473,9 @@ details.lgd{padding:0 4px}
       w.connect(wf); wf.connect(N.water); N.water.connect(N.pan); N.pan.connect(N.master); w.start();
       var lfo2 = ctx.createOscillator(), l2g = ctx.createGain(); lfo2.frequency.value = 0.37; l2g.gain.value = 300; lfo2.connect(l2g); l2g.connect(wf.frequency); lfo2.start();
       var v = mkNoise(ctx, true), vf = ctx.createBiquadFilter(); vf.type = "lowpass"; vf.frequency.value = 380;
-      N.wave = ctx.createGain(); N.wave.gain.value = 0.5;
+      N.wave = ctx.createGain(); N.wave.gain.value = 0.14;
       v.connect(vf); vf.connect(N.wave); N.wave.connect(N.master); v.start();
-      var lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = 0.14; lg.gain.value = 0.35; lfo.connect(lg); lg.connect(N.wave.gain); lfo.start();
+      var lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = 0.14; lg.gain.value = 0.08; lfo.connect(lg); lg.connect(N.wave.gain); lfo.start();
       /* soft background pad (slow chord) */
       var pf = ctx.createBiquadFilter(); pf.type = "lowpass"; pf.frequency.value = 900; N.pad = ctx.createGain(); N.pad.gain.value = 0.05; pf.connect(N.pad); N.pad.connect(N.master);
       [110, 164.81, 220, 277.18].forEach(function (hz, i) {
@@ -2460,11 +2485,15 @@ details.lgd{padding:0 4px}
       });
       /* ship engine */
       N.o1 = ctx.createOscillator(); N.o1.type = "sawtooth"; N.o2 = ctx.createOscillator(); N.o2.type = "square";
-      var ef = ctx.createBiquadFilter(); ef.type = "lowpass"; ef.frequency.value = 220; N.eng = ctx.createGain(); N.eng.gain.value = 0;
+      var ef = ctx.createBiquadFilter(); ef.type = "lowpass"; ef.frequency.value = 520; N.eng = ctx.createGain(); N.eng.gain.value = 0;
       N.o1.frequency.value = 40; N.o2.frequency.value = 60;
       var og = ctx.createGain(); og.gain.value = 0.5; N.o1.connect(ef); N.o2.connect(og); og.connect(ef); ef.connect(N.eng); N.eng.connect(N.master);
-      var tr = ctx.createOscillator(), trg = ctx.createGain(); tr.frequency.value = 9; trg.gain.value = 0.05; tr.connect(trg); trg.connect(N.eng.gain);
-      N.o1.start(); N.o2.start(); tr.start();
+      var tr = ctx.createOscillator(), trg = ctx.createGain(); tr.frequency.value = 13; trg.gain.value = 0.14; tr.connect(trg); trg.connect(N.eng.gain);
+      /* long-tail boat: rough, fast putt-putt layer */
+      N.o3 = ctx.createOscillator(); N.o3.type = "sawtooth"; N.o3.frequency.value = 75;
+      var lf = ctx.createBiquadFilter(); lf.type = "bandpass"; lf.frequency.value = 320; lf.Q.value = 0.8; var lg3 = ctx.createGain(); lg3.gain.value = 0.7;
+      N.o3.connect(lf); lf.connect(lg3); lg3.connect(N.eng);
+      N.o1.start(); N.o2.start(); N.o3.start(); tr.start();
       return true;
     }
     function arm() {
@@ -2482,9 +2511,9 @@ details.lgd{padding:0 4px}
     function update(u, d, running) {
       if (!ctx || !want) return;
       var t = ctx.currentTime, lab = labVisible(), a = Math.min(Math.abs(u) / FMAX, 1), ds = Math.min(Math.abs(d) / 3, 1);
-      N.water.gain.setTargetAtTime(lab ? 0.05 + 0.16 * ds : 0.06, t, 0.3);
-      if (N.pan.pan) N.pan.pan.setTargetAtTime(lab ? Math.max(-0.8, Math.min(0.8, -d / 3 * 0.8)) : 0, t, 0.3);
-      N.eng.gain.setTargetAtTime(lab && running ? 0.03 + 0.17 * a : 0, t, 0.25);
+      N.water.gain.setTargetAtTime(lab ? 0.02 + 0.06 * ds : 0.025, t, 0.3);
+      if (N.pan.pan) N.pan.pan.setTargetAtTime(lab ? Math.max(-0.8, Math.min(0.8, d / 3 * 0.8)) : 0, t, 0.3);
+      N.eng.gain.setTargetAtTime(lab && running ? 0.12 + 0.5 * a : 0, t, 0.25); N.o3.frequency.setTargetAtTime(68 + 70 * a, t, 0.25);
       N.o1.frequency.setTargetAtTime(38 + 34 * a, t, 0.25); N.o2.frequency.setTargetAtTime(57 + 51 * a, t, 0.25);
     }
     function vol(v) { if (N.master) N.master.gain.setTargetAtTime(v, ctx.currentTime, 0.05); }
@@ -2510,19 +2539,19 @@ details.lgd{padding:0 4px}
   function applyPreset(name) {
     var p = PRESETS[name]; if (!p) return;
     for (var k in p) par[k] = p[k];
-    writeSliders(); resetSim(); running = true; setPlayLabel();
+    writeSliders(); resetSim(); setPlayLabel();
   }
   document.querySelectorAll("[data-preset]").forEach(function (b) {
     b.addEventListener("click", function () {
       applyPreset(b.dataset.preset);
-      if (!b.closest(".lab")) window.goPage("lab");
+      if (!b.closest(".lab")) { running = true; setPlayLabel(); window.goPage("lab"); }
     });
   });
   var psel0 = $("presetSel");
   if (psel0) psel0.addEventListener("change", function () {
     var p = PRESETS[psel0.value]; if (!p) return;
     par.kp = p.kp; par.ki = p.ki; par.kd = p.kd;
-    writeSliders(); resetSim(); running = true; setPlayLabel();
+    writeSliders(); resetSim(); setPlayLabel();
   });
 
   /* custom preset dropdown: always opens downward */
@@ -2554,7 +2583,7 @@ details.lgd{padding:0 4px}
     label(); setInterval(label, 250);
   })();
   $("btn-hard").addEventListener("click", function () {
-    par.kp = 0.2; par.ki = 0; par.kd = 0; par.d = 2; par.m = 30; par.b = 1;
+    par.kp = 0.2; par.ki = 0; par.kd = 0; par.d = -2; par.m = 30; par.b = 1;
     writeSliders(); resetSim(); running = true; setPlayLabel(); window.goPage("lab");
   });
   window.addEventListener("resize", function () { if (sim) render(); });
@@ -2569,15 +2598,7 @@ details.lgd{padding:0 4px}
     });
   })();
   readSliders(); resetSim(); readColors(); render(); setPlayLabel();
-  // เริ่มเล่นใหม่จากต้นทันทีที่ฉากเลื่อนเข้ามาในจอครั้งแรก
-  (function () {
-    var stg = document.querySelector(".stage"), started = false;
-    if (!stg || !window.IntersectionObserver) return;
-    var io = new IntersectionObserver(function (en) {
-      if (!started && en[0].isIntersecting) { started = true; resetSim(); running = true; setPlayLabel(); io.disconnect(); }
-    }, { threshold: 0.4 });
-    io.observe(stg);
-  })();
+
   /* ---------- ปรับขนาดฉากและกราฟตามหน้าจอ ---------- */
   function applyHeights() {
     var s3 = $("scene3d"), s2 = $("scene"), ce = $("chart-e"), cu = $("chart-u"); if (!s3 || !ce) return;
@@ -2617,7 +2638,7 @@ details.lgd{padding:0 4px}
   window.addEventListener("resize", function () { applyHeights(); if (sim) render(); balanceR(); if (sim) render(); }); window.addEventListener("orientationchange", function () { setTimeout(applyHeights, 200); });
   /* ---------- ภาษา ไทย / English ---------- */
   (function () {
-    var EN = {"อนุพันธ์ของ e": "derivative of e", "v ป้อนกลับไปที่ D": "v fed back to D", "x ป้อนกลับไปลบกับ r": "x fed back to subtract from r", "◐ สว่าง / มืด": "◐ Light / Dark", "หน้านี้ต้องเปิดด้วยเบราว์เซอร์เพื่อให้อนิเมชั่นและกราฟทำงาน": "This page must be opened in a web browser for the animation and charts to work", "ตัวดูไฟล์ในแอป Google Drive ไม่รองรับ วิธีเปิด: กดดาวน์โหลดไฟล์ (หรือเมนู ⋮ → เปิดด้วย → Chrome) แล้วเปิดไฟล์": "The Google Drive in-app viewer does not support it. To open: download the file (or menu ⋮ → Open with → Chrome), then open the file", "ต้องต่ออินเทอร์เน็ต": "An internet connection is required", "ระบบควบคุม · บทเรียนเชิงโต้ตอบ": "Control systems · Interactive lesson", "PID กับการเข้าท่าของเรือ": "PID and Docking a Ship", "ใช้เรือเข้าจอดท่าอธิบาย P, I, D แล้วลองปรับ Gain เอง พร้อมเทียบกับ m·b·k และ R·L·C": "Use a ship docking at a pier to explain P, I and D, then tune the gains yourself and compare with m·b·k and R·L·C", "ไกลท่า เร่งเข้าหา": "Far from the pier: speed toward it", "ใกล้ท่า ค่อย ๆ ไหลเข้า": "Near the pier: drift in gently", "จอดแล้วลอยห่าง ดึงกลับ": "Docked, then drifting off: pull back", "ตอนที่ 1": "Part 1", "หลักการ Kp Ki Kd": "The principle of Kp Ki Kd", "ตัวควบคุมวัด": "The controller measures", "ระยะที่เหลือถึงท่า (e)": "the distance left to the pier (e)", "แล้วรวมแรงจากสามส่วน: P เร่งเข้าหาท่า · D ให้ไหลเข้านุ่ม ๆ · I ดึงกลับเมื่อลอยห่างท่า": "then adds up three forces: P speeds toward the pier · D lets it drift in softly · I pulls back when it drifts off the pier", "= แรงขับ": "= thrust", "ช่วงไกลท่า": "Far from the pier", "P เร่งเรือเข้าหาท่า": "P speeds the ship toward the pier", "ยิ่งไกลท่า P ยิ่งเร่งแรง พอใกล้เข้ามาแรงก็ลดลงเอง": "The farther from the pier, the harder P pushes; as the ship gets closer the force fades on its own", "เพิ่ม Kp": "Increase Kp", "เข้าเร็วขึ้น แต่พุ่งเลยและแกว่งง่าย": "Arrives faster, but overshoots and oscillates easily", "ข้อจำกัด": "Limitation", "พอกระแสน้ำดันเรือ P ดึงกลับไม่หมด เรือเลยค้างห่างท่านิดหน่อย": "When the current pushes the ship, P cannot pull it all the way back, so the ship stays a little off the pier", "ดู P อย่างเดียว": "See P only", "ช่วงใกล้ท่า": "Near the pier", "D ให้เรือค่อย ๆ ไหลเข้าท่า": "D lets the ship drift gently into the pier", "เรือหนักไหลต่อเอง D เห็นว่าเข้าเร็วไปก็เบรกก่อน เรือเลยเข้าท่านุ่ม ๆ ไม่พุ่งชน": "A heavy ship keeps coasting. D sees it is coming in too fast and brakes early, so it docks softly without ramming", "เพิ่ม Kd": "Increase Kd", "แกว่งน้อยลง แต่เข้าช้าลง": "Less oscillation, but slower arrival", "พอเรือหยุดนิ่ง D ไม่ทำอะไรแล้ว จึงช่วยดึงเรือที่ลอยห่างท่ากลับไม่ได้": "Once the ship stops, D does nothing, so it cannot pull back a ship that drifts off the pier", "ดู P + D": "See P + D", "ตอนจอดแล้ว กระแสน้ำดันเรือให้ลอยห่างท่า": "While docked, the current pushes the ship away from the pier", "I ดึงเรือกลับมาติดท่า": "I pulls the ship back to the pier", "จอดแล้ว กระแสน้ำคอยดันให้เรือไหลห่างท่า P อย่างเดียวดึงกลับไม่หมด เรือเลยค้างอยู่ห่างท่านิดหน่อย": "While docked, the current keeps pushing the ship away. P alone cannot pull it all the way back, so the ship stays slightly off the pier", "I จำว่าเรือห่างท่ามานานแค่ไหน แล้วค่อย ๆ เพิ่มแรงดึงกลับ จนเรือติดท่าพอดี": "I remembers how long the ship has been off the pier and gradually increases the pull, until the ship sits exactly at the pier", "เพิ่ม Ki": "Increase Ki", "ดึงกลับเร็วขึ้น แต่ถ้าแรงเกินเรือจะเลยท่าแล้วแกว่ง": "Pulls back faster, but too much and the ship overshoots the pier and oscillates", "ดู P + I + D": "See P + I + D", "ตอนที่ 2": "Part 2", "ห้องทดลอง": "Lab", "เรือโดยสารเริ่มห่างจุดจอดที่ท่า 100 ม. (ฉากจำลอง) ปรับแถบเลื่อนระหว่างที่เรือวิ่งได้ ค่าใหม่มีผลทันที": "The passenger ferry starts 100 m from the berth (simulated scene). Move the sliders while the ship is running; new values take effect immediately", "ค่าตั้งต้น": "Presets", "P อย่างเดียว": "P only", "Ki สูงเกินไป": "Ki too high", "หยุดชั่วคราว": "Pause", "เริ่มใหม่": "Restart", "ความเร็วเวลา": "Time speed", "แรงรบกวน 1.0 kN": "Disturbance 1.0 kN", "เหลือ 100.0 ม.": "Left 100.0 m", "แรงขับ": "Thrust", "คลื่นน้ำที่วิ่งไปทางไหน": "Which way the water waves run", "= กระแสน้ำไหลไปทางนั้น (ริ้วคลื่นยิ่งถี่และเร็ว กระแสยิ่งแรง) ·": "= the current flows that way (denser, faster ripples = stronger current) ·", "ลูกศรฟ้าเหนือเรือ": "Blue arrow above the ship", "= แรงที่กระแสดันเรือ ·": "= the force the current pushes the ship with ·", "ลูกศรสี P/I/D": "P/I/D coloured arrow", "= แรงขับของเรือที่ต้านกระแส ·": "= the ship's thrust resisting the current ·", "กรอบเหลือง": "Yellow frame", "= กรอบจอด (เขียวเมื่อเข้าท่า) ·": "= the berth frame (turns green when docked) ·", "= ช่วงที่เรือยังเคลื่อนที่อยู่ ·": "= the period while the ship is still moving ·", "= เรือนิ่งแล้ว ค่าไม่เปลี่ยนอีก": "= the ship has settled and values no longer change", "โหมดที่ใช้อยู่": "Active mode", "ซูมเข้า +": "Zoom in +", "ซูมออก −": "Zoom out −", "รีเซ็ต": "Reset", "คลิกที่กราฟ = ขยายเต็มจอ · ล้อเมาส์ = ซูมเวลา · Shift + ล้อ = ซูมแนวตั้ง · ลาก = เลื่อน · ชี้เพื่ออ่านค่า": "Click a chart = full screen · Mouse wheel = zoom time · Shift + wheel = zoom vertically · Drag = pan · Hover to read values", "ระยะที่เหลือถึงจุดจอด (ม.)": "Distance left to the berth (m)", "ขยาย ⤢": "Expand ⤢", "แรงขับ (kN)": "Thrust (kN)", "รวม": "Total", "ขีดจำกัด ±5": "Limit ±5", "ปรับ Gain": "Tune gains", "มาก = เร่งแรง เข้าเร็ว แต่แกว่งง่าย · 0 = ปิด P": "High = pushes harder, arrives faster, but oscillates easily · 0 = P off", "มาก = เบรกตามความเร็ว แกว่งน้อยลง แต่ช้าลง · 0 = ปิด D": "High = brakes with speed, less oscillation, but slower · 0 = D off", "มาก = สะสมเร็ว ล้างค่าค้างไว แต่เรือเลยท่าและแกว่งวนง่าย · 0 = ปิด I": "High = builds up fast and clears the offset quickly, but overshoots and oscillates easily · 0 = I off", "สภาพแวดล้อมและตัวเรือ": "Environment and ship", "แรงรบกวน": "Disturbance", "บวก = ดันออกจากท่า · ลบ = ดันให้เลยจุดจอด": "Positive = pushes away from the pier · Negative = pushes past the berth", "มวลเรือ m": "Ship mass m", "แรงต้านน้ำ b": "Water drag b", "ใครออกแรง": "Who is pushing", "เส้นขาว = แรงกระแสที่บัญชีของ I ต้องสะสมให้ถึง": "White line = the current force that I's account must build up to", "ผลการเข้าท่า": "Docking results", "เวลา": "Time", "0 วิ": "0 s", "เหลืออีก": "Remaining", "100.0 ม.": "100.0 m", "เลยท่าสูงสุด": "Max overshoot", "0.0 ม.": "0.0 m", "ออกนอกแถบ ±2 ม. ล่าสุด": "Last outside the ±2 m band", "เข้าสู่ Steady State ที่": "Reached Steady State at", "ยังไม่นิ่ง": "Not settled yet", "เลยท่าไม่เกิน 5 ม.": "Overshoot ≤ 5 m", "นิ่งภายใน 60 วิ": "Settled within 60 s", "ตอนที่ 3": "Part 3", "Block Diagram ของระบบเข้าท่า": "Block Diagram of the docking system", "อ่านจากซ้ายไปขวา บล็อกที่สว่างคือตัวที่กำลังคุมเรืออยู่ในห้องทดลองตอนนี้": "Read from left to right. The lit block is the one currently controlling the ship in the lab", "แตะที่รูปหรือกดปุ่ม \"ขยาย\" เพื่อดูเต็มจอ": "Tap the picture or press \"Expand\" to view it full screen", "r จุดจอด": "r berth", "d แรงรบกวน": "d disturbance", "u จริง": "u actual", "x ตำแหน่งเรือ": "x ship position", "v ป้อนกลับ ให้ D": "v feedback to D", "x ป้อนกลับ ไปลบกับ r": "x feedback, subtracted from r", "สัดส่วน": "Proportional", "ปริพันธ์": "Integral", "อนุพันธ์ (จาก v)": "Derivative (from v)", "จำกัด": "Limit", "เรือ": "Ship", "เทียบวงจร: 1 / (L·s + R)": "Circuit analogue: 1 / (L·s + R)", "หมุนภาพ ⟳": "Rotate ⟳", "ปิด ✕": "Close ✕", "แตะ \"ปิด ✕\" หรือแตะนอกกรอบเพื่อปิด · บนมือถือแนวตั้งภาพจะหมุนให้ยาวเต็มจอ กด \"หมุนภาพ\" เพื่อสลับ": "Tap \"Close ✕\" or outside the frame to close · On a portrait phone the picture rotates to fill the screen; tap \"Rotate\" to switch", "คือระยะที่เหลือ P ใช้ e ตรง ๆ ส่วน I สะสม e ตามเวลา": "is the distance left. P uses e directly, while I accumulates e over time", "D ใช้ความเร็ว v": "D uses the speed v", "ที่ได้จากเรือโดยตรง เมื่อจุดจอดคงที่ ให้ผลเท่า Kd · de/dt แต่ไม่กระชากเมื่อเปลี่ยนจุดหมาย": "taken straight from the ship. With a fixed berth it gives the same result as Kd · de/dt, but does not kick when the target changes", "ผลรวมสามเทอมคือแรงขับ": "The sum of the three terms is the thrust", "ผ่านขีดจำกัดเครื่อง ±5 kN แล้วหักแรงรบกวน": "which passes the machine limit of ±5 kN and then has the disturbance subtracted", "ได้แรงสุทธิ": "giving the net force", "เรือ = 1/(m·s + b)": "Ship = 1/(m·s + b)", "รับแรง ส่งความเร็ว ตรงกับวงจรที่รับแรงดัน ส่งกระแส 1/(L·s + R) จากนั้นอินทิเกรต v ได้ตำแหน่ง x": "takes force in and gives speed out, matching a circuit that takes voltage in and gives current out, 1/(L·s + R). Integrating v gives the position x", "ตอนที่ 4": "Part 4", "เทียบ m b k กับ R L C กับ Kp Ki Kd": "Comparing m b k with R L C with Kp Ki Kd", "เรือที่มีมวลและถูกน้ำต้านคือระบบ มวล–ตัวหน่วง–สปริง ซึ่งเป็นสมการเดียวกับวงจร RLC อนุกรม ตัวควบคุมไม่ได้เปลี่ยนระบบ แต่เติมชิ้นส่วนเสมือนเข้าไป": "A ship with mass and water drag is a mass–damper–spring system, which is the same equation as a series RLC circuit. The controller does not change the system; it adds virtual parts", "หน้าที่": "Role", "เรือ (กล)": "Ship (mechanical)", "วงจร (ไฟฟ้า)": "Circuit (electrical)", "ตัวควบคุมที่เทียบได้": "Matching controller", "ความเฉื่อย": "Inertia", "ต้านการเปลี่ยนความเร็ว": "Resists changes in speed", "ไม่มี มาจากตัวเรือเอง": "None; it comes from the ship itself", "แรงต้าน": "Drag", "ดูดพลังงานการแกว่ง": "Absorbs oscillation energy", "เติม b และ R เสมือน": "Adds a virtual b and R", "แรงดึงกลับ": "Restoring force", "ดึงเข้าหาจุดหมาย": "Pulls toward the target", "เรือลอยอิสระ ไม่มีสปริงในตัว": "A free-floating ship has no built-in spring", "ยังไม่มีตัวเก็บประจุ": "No capacitor yet", "สร้าง k เสมือนให้เรือ ได้ k = Kp และ C = 1/Kp (สปริงแข็ง = C เล็ก)": "Creates a virtual k for the ship, giving k = Kp and C = 1/Kp (stiffer spring = smaller C)", "สะสมตามเวลา": "Accumulates over time", "ไม่เลิกจนกว่าระยะที่เหลือเป็นศูนย์": "Does not stop until the distance left is zero", "ไม่มีชิ้นส่วนตรงตัว (ภาพช่วยจำ: กว้านที่ไขเพิ่มตามเวลา)": "No direct counterpart (memory aid: a winch that keeps cranking over time)", "ไม่มีชิ้นส่วนพาสซีฟตรงตัว ต้องใช้วงจรอินทิเกรเตอร์ (ออปแอมป์ + ตัวเก็บประจุ)": "No direct passive part; it needs an integrator circuit (op-amp + capacitor)", "รวมระยะที่เหลือตามเวลา แล้วออกแรงเพิ่มตามที่รวมได้": "Adds up the distance left over time, then pushes extra in proportion to the total", "ตัวแปรเทียบกัน (แบบแรง–แรงดัน): แรง F ↔ แรงดัน V · ตำแหน่ง x ↔ ประจุ q · ความเร็ว v = x' ↔ กระแส i = q'": "Matching variables (force–voltage): force F ↔ voltage V · position x ↔ charge q · speed v = x' ↔ current i = q'", "ระบบมาตรฐาน (เรือเดี่ยว ๆ ใช้ k = 0)": "Standard system (ship alone, k = 0)", "วงจร RLC อนุกรม": "Series RLC circuit", "เรือ + PD (u = Kp·e − Kd·x')": "Ship + PD (u = Kp·e − Kd·x')", "เรือ + PID สมการลักษณะเฉพาะ": "Ship + PID characteristic equation", "เสถียรเมื่อ (b+Kd)·Kp > m·Ki": "Stable when (b+Kd)·Kp > m·Ki", "เรือในห้องทดลองตอนนี้ เทียบเป็นวงจร": "The lab ship right now, as a circuit", "ζ ต่ำกว่า 0.7 เรือแกว่ง · ราว 1 พอดี · สูงเกิน 1.4 หนืดและช้า คำนวณจากสมการ PD ไม่รวม Ki และขีดจำกัดแรงขับ (หน่วงสมมติ 1 ตัน = 1 H, 1 kN·s/m = 1 Ω, 1 kN/m = 1/F)": "ζ below 0.7: the ship oscillates · about 1: just right · above 1.4: sluggish and slow. Computed from the PD equation, excluding Ki and the thrust limit (assumed: 1 tonne = 1 H, 1 kN·s/m = 1 Ω, 1 kN/m = 1/F)", "Ki สูงเกิน ระบบไม่เสถียร": "Ki too high, system unstable", "ตอนที่ 5": "Part 5", "ลองทำ": "Try it", "ทำนายก่อนกด": "Predict before you press", "Kp = 0.2 มีกระแส 0.5 kN เรือจะค้างห่างท่ากี่เมตร แล้วกดเริ่มดู": "Kp = 0.2 with a 0.5 kN current: how many metres will the ship stay off the pier? Then press start to see", "ตั้งค่า": "Set values", "เรียงลำดับปรับ": "Tune in order", "เริ่มจาก Kp เพิ่ม Kd จนหยุดแกว่ง แล้วเพิ่ม Ki เล็กน้อยจนเรือนิ่งใน ±2 ม. ภายใน 60 วิ และเลยท่าไม่เกิน 5 ม.": "Start with Kp, raise Kd until the oscillation stops, then add a little Ki until the ship settles within ±2 m in 60 s with an overshoot of no more than 5 m", "เริ่มจาก P": "Start from P", "โจทย์ท้าทาย": "Challenge", "แรงรบกวน 2 kN มวลเรือ 30 ตัน ปรับให้ผ่านทั้งสองเป้าหมาย": "Disturbance 2 kN, ship mass 30 tonnes. Tune it to pass both targets", "ตั้งโจทย์": "Set the challenge", "ตรวจความเข้าใจ": "Check your understanding", "ทำไม P อย่างเดียวจึงค้างห่างท่าเมื่อมีกระแส": "Why does P alone stay off the pier when there is a current?", "เมื่อเรือนิ่ง แรงขับมีแค่ Kp × e จึงต้องมี e = d/Kp เหลืออยู่จึงจะสู้กระแส d ได้พอดี": "When the ship is still, the thrust is only Kp × e, so e = d/Kp must remain for it to exactly resist the current d", "ทำไม D แก้ค่าค้างไม่ได้": "Why can't D fix the leftover offset?", "เรือนิ่งแล้วความเร็วเป็นศูนย์ แรงจาก D จึงเป็นศูนย์ D ช่วยเฉพาะตอนเรือเคลื่อนที่": "When the ship is still, its speed is zero, so D's force is zero. D only helps while the ship is moving", "ทำไม Ki มากไปทำให้เรือแกว่งวน": "Why does too much Ki make the ship oscillate?", "ค่าที่ I สะสมไว้ยังเหลืออยู่ตอนเรือถึงท่า จึงดันเรือเลย แล้วต้องใช้เวลาไถ่ถอน Ki ยิ่งมาก ยิ่งแรง": "What I has stored is still there when the ship reaches the pier, so it pushes the ship past, and then it takes time to unwind. The larger Ki is, the stronger this gets", "กราฟ": "Chart", "ล้อเมาส์ = ซูมเวลา · Shift + ล้อ = ซูมแนวตั้ง · ลาก = เลื่อน · ดับเบิลคลิก = รีเซ็ต · ชี้เพื่ออ่านค่า · กด Esc เพื่อปิด": "Mouse wheel = zoom time · Shift + wheel = zoom vertically · Drag = pan · Double-click = reset · Hover to read values · Esc to close", "แบบจำลอง m·s'' = u − b·s' − d แรงขับจำกัด ±5 kN มี anti-windup ที่ I และ D ใช้ความเร็วเรือโดยตรง ตัวเลขเป็นหน่วยสมมติเพื่อการสอน": "Model m·s'' = u − b·s' − d, thrust limited to ±5 kN, with anti-windup on I, and D uses the ship's speed directly. Numbers are made-up units for teaching", "สลับโหมดสว่าง/มืด": "Switch light/dark mode", "สรุป P I D": "Summary of P I D", "ความเร็วการจำลอง": "Simulation speed", "ตัวอย่างอนิเมชั่นเรือเข้าจอด เปิดด้วยเบราว์เซอร์เพื่อปรับ Gain และดูกราฟ": "Sample animation of a ship docking. Open in a browser to tune gains and see charts", "ภาพสามมิติ เรือโดยสารเข้าจอดที่ท่า มีเรือหางยาวและปลากระโดด": "3D view: a passenger ferry docking at the pier, with a longtail boat and jumping fish", "มุมมองจากด้านบนของเรือเข้าจอด": "Top-down view of the ship docking", "ซูมกราฟ": "Zoom chart", "กราฟระยะที่เหลือถึงจุดจอดตามเวลา": "Chart of distance left to the berth over time", "กราฟแรงขับจาก P I D และแรงรวมตามเวลา": "Chart of thrust from P I D and the total over time", "เปิดหน้าต่างขยายบล็อกไดอะแกรม": "Open the block diagram in a pop-up window", "หมุนภาพ": "Rotate", "แตะเพื่อขยาย": "Tap to expand", "บล็อกไดอะแกรม จุดหมาย r ลบตำแหน่ง x ได้ระยะที่เหลือ e เข้า P I D รวมเป็นแรงขับ u ผ่านขีดจำกัด รวมแรงรบกวน d เข้าเรือ 1 ต่อ m s บวก b ได้ความเร็ว v ผ่านอินทิเกรเตอร์ได้ตำแหน่ง x ป้อนกลับ": "Block diagram: berth r minus position x gives distance left e, which feeds P I D, summed into thrust u, passed through the limit, with disturbance d added, into the ship 1 over m s plus b giving speed v, integrated to give position x, fed back", "Block Diagram ขยาย": "Expanded Block Diagram", "กราฟขยาย": "Expanded chart", "ระยะที่เหลือ (ม.)": "Distance left (m)", "จุดจอด": "Berth", "(ดันออกจากท่า)": "(pushes away from pier)", "(ดันให้เลยท่า)": "(pushes past berth)", "ไม่มีแรงรบกวน": "No disturbance", "เหลือ": "Left", "กรอบจอด · แถบเขียว = ช่วงเข้าท่า": "Berth frame · green strip = docking zone", "ช่วง Transient (กำลังเปลี่ยน)": "Transient (changing)", "Steady State (นิ่งแล้ว)": "Steady State (settled)", "ระยะเหลือ": "Left", "แรงขับจาก P, I, D (kN)": "Thrust from P, I, D (kN)", "พุ่งถึง":"reaches","เกินกราฟ":"(off the chart)","แกนย่อ >±7.5 kN":"Axis compressed >±7.5 kN","x' คืออัตราเปลี่ยนของ x ตามเวลา (= ความเร็ว) · x'' คืออัตราเปลี่ยนของ x' (= ความเร่ง)":"x' is how fast x changes over time (= speed) · x'' is how fast x' changes (= acceleration)","แรง F ที่ใช้ = ต้านการเร่ง (m) + แรงต้านน้ำ (b) + สปริงดึงกลับ (k)":"Applied force F = resisting acceleration (m) + water drag (b) + restoring spring (k)","ไฟฟ้าก็หน้าตาเดียวกัน: แรงดัน V = ขดลวด (L) + ตัวต้านทาน (R) + ตัวเก็บประจุ (C)":"Same shape in electricity: voltage V = inductor (L) + resistor (R) + capacitor (C)","Kd บวกเข้ากับ b (หน่วงมากขึ้น) · Kp กลายเป็น k (สปริงดึงเข้าจุดจอด)":"Kd adds to b (more damping) · Kp becomes k (a spring pulling to the berth)","เรือแกว่ง":"The ship oscillates","พอดี":"Just right","หนืดและช้า":"Sluggish and slow","คำนวณจากสมการ PD ไม่รวม Ki และขีดจำกัดแรงขับ · หน่วยสมมติ: 1 ตัน = 1 H, 1 kN·s/m = 1 Ω, 1 kN/m = 1/F":"Computed from the PD equation, excluding Ki and the thrust limit · assumed units: 1 tonne = 1 H, 1 kN·s/m = 1 Ω, 1 kN/m = 1/F","ตัวแปรของเรือ":"Ship variables","ตัวแปรของวงจร":"Circuit variables","ตัวแปรแต่ละตัวคืออะไร":"What each variable means","เทียบกันทีละบรรทัด":"Side by side, row by row","มวลเรือ":"Ship mass","ความเหนี่ยวนำของขดลวด":"Coil inductance","แรงต้านน้ำ":"Water drag","ความต้านทานไฟฟ้า":"Electrical resistance","C = ความจุตัวเก็บประจุ ยังไม่มีตัวนี้":"C = capacitor capacitance; there is none yet","k = ความแข็งสปริง เรือลอยอิสระจึงไม่มี":"k = spring stiffness; a free-floating ship has none","มวลของเรือ (หน่วยในห้องทดลองคือตัน) ยิ่งหนัก ยิ่งออกตัวและหยุดยาก":"The ship's mass (in tonnes in the lab). The heavier it is, the harder it is to start and stop","สัมประสิทธิ์แรงต้านน้ำ ยิ่งมาก น้ำยิ่งหน่วงเรือให้ช้าลงเอง":"Water drag coefficient. The larger it is, the more the water slows the ship by itself","ความแข็งของสปริงที่ดึงเรือกลับเข้าจุดหมาย เรือลอยอิสระไม่มีสปริงในตัว จึงเป็น 0":"Stiffness of the spring pulling the ship back to the target. A free-floating ship has no spring, so it is 0","ความเหนี่ยวนำของขดลวด ต้านการเปลี่ยนกระแส เทียบได้กับมวล m":"Inductance of a coil. It resists changes in current, like the mass m","ความต้านทานไฟฟ้า ทำให้พลังงานสูญเสีย เทียบได้กับแรงต้านน้ำ b":"Electrical resistance. It dissipates energy, like the water drag b","ความจุของตัวเก็บประจุ เก็บประจุไว้ เทียบได้กับสปริง โดย C = 1/k":"Capacitance of a capacitor. It stores charge, like a spring, with C = 1/k","เกนสัดส่วน ออกแรงตามระยะที่เหลือ ทำหน้าที่เหมือนสปริง k":"Proportional gain. Pushes in proportion to the distance left, acting like the spring k","เกนปริพันธ์ สะสมระยะที่เหลือตามเวลา แล้วออกแรงเพิ่มจนระยะที่เหลือเป็นศูนย์":"Integral gain. Accumulates the distance left over time and pushes more until it reaches zero","เกนอนุพันธ์ ออกแรงต้านตามความเร็วเรือ ทำหน้าที่เหมือนตัวหน่วง b เพิ่มเข้าไป":"Derivative gain. Pushes back in proportion to the ship's speed, acting like extra damping b","ตัวควบคุม":"Controller","ตัวหน่วง (damper)":"Damper","สปริง":"Spring","สะสมตามเวลา":"Accumulates over time","(เรือลอยอิสระ k = 0)":"(a free-floating ship has k = 0)","เพิ่ม b":"adds to b","สร้าง k":"creates k","สะสมระยะที่เหลือ":"accumulates the distance left","เรือ + ตัวควบคุม PD":"Ship + PD controller","วงจร RLC":"RLC circuit","เรือที่มีมวลและถูกน้ำต้านเป็นระบบ มวล–ตัวหน่วง–สปริง เหมือนวงจร RLC ตัวควบคุมไม่ได้เปลี่ยนเรือ แต่เติมชิ้นส่วนเสมือนเข้าไป":"A ship with mass and water drag is a mass–damper–spring system, just like an RLC circuit. The controller does not change the ship; it adds virtual parts","x' = ความเร็ว · x'' = ความเร่ง":"x' = speed · x'' = acceleration","ประมาณจากสมการ PD (ไม่รวม Ki)":"Estimated from the PD equation (excluding Ki)","ระยะที่เหลือ": "Distance left", "แถบเข้าท่า ±2 ม.": "Docking band ±2 m", "ไม่มี P": "No P", "ไม่มีแรงดึงเข้าท่า เรือจะไม่เข้าจุดจอดเอง": "nothing pulls the ship to the pier, so it will not reach the berth by itself", "ไม่มีแรงรบกวน จึงไม่ค้างห่างท่า": "No disturbance, so it does not stay off the pier", "คาดว่าจะค้าง": "Expected to stay ", "ห่างท่า": "off the pier by", "เลยท่า": "Past the pier", "(= แรงรบกวน ÷ Kp)": "(= disturbance ÷ Kp)", "เรือจะแกว่งวนและแอมพลิจูดโตขึ้น": "the ship will oscillate with growing amplitude", "I จะล้างค่าค้างให้เป็น 0 แต่ต้องรอสะสมสักพัก": "I will clear the offset to 0, but it takes a while to build up", "เรือจะแกว่งเลยท่า": "the ship will swing past the pier", "หนืด เข้าช้า": "Sluggish, slow to arrive", "ไม่แกว่ง": "no oscillation", "ไม่มีตัวควบคุม": "No controller", "ยิ่งห่างยิ่งเร่ง ตามระยะที่เหลือ": "The farther away, the harder it pushes, in proportion to the distance left", "เบรกตามความเร็ว ไม่ให้ไหลเลยท่า": "Brakes with speed so it does not drift past the pier", "ค้างห่างท่ามานาน จึงเพิ่มแรงชดเชยกระแส": "Off the pier for a long time, so it adds force to offset the current", "· เครื่องเต็มกำลัง": "· machine at full power", "คุมอยู่": "in control", "ทรงตัวอยู่ที่จุดจอด ไม่ต้องออกแรงมาก": "Holding at the berth, no need to push hard", "ปิด": "Off", "(เต็ม)": "(full)", "ไม่มีแรงรบกวน I จึงไม่ต้องสะสมแรงเพิ่ม": "No disturbance, so I does not need to build up extra force", "บัญชีของ I": "I's account", "kN · ต้องสะสมให้ถึง": "kN · must build up to", "ทรงตัวที่จุดจอด": "Holding at the berth", "◀ ดันออกจากท่า": "◀ Pushing off the pier", "▶ ดันให้เลยท่า": "▶ Pushing past the berth", "Transient · จบการจำลองที่ 240 วิ ยังไม่นิ่ง (ยังแกว่งอยู่)":"Transient \u00b7 simulation ended at 240 s, not settled (still oscillating)","Transient · หยุดชั่วคราว (เรือหยุดเพราะกดหยุด)":"Transient \u00b7 paused (the ship stopped because you paused)","Transient · เรือยังเคลื่อนที่": "Transient · ship still moving", "Transient · เรือยังเคลื่อนที่ ค่ายังเปลี่ยนอยู่": "Transient · ship still moving, values still changing", "นิ่งแล้ว": "settled", "เรือนิ่งแล้ว": "Ship settled", "อยู่ในกรอบจอด ✓": "inside the berth frame ✓", "ค้างห่าง": "Stays off by", "kN สู้กระแส": "kN vs the current", "สมดุล เรือต้านกระแสอยู่ได้": "Balanced: the ship holds against the current", "แรงขับชนะ เรือไปทางท่า": "Thrust wins: the ship moves toward the pier", "กระแสชนะ เรือถูกพัดห่างท่า": "Current wins: the ship is swept off the pier", "เลยท่าเกิน 5 ม. ไม่ผ่าน": "Overshoot over 5 m: fail", "เลยท่าไม่เกิน 5 ม. ผ่าน": "Overshoot ≤ 5 m: pass", "เลยท่าไม่เกิน 5 ม. ยังไม่เกิน": "Overshoot ≤ 5 m: not exceeded yet", "เข้าท่านิ่งภายใน 60 วิ รอผลที่ 60 วิ": "Settled within 60 s: result at 60 s", "เข้าท่านิ่งภายใน 60 วิ ผ่าน": "Settled within 60 s: pass", "เข้าท่านิ่งภายใน 60 วิ ไม่ผ่าน": "Settled within 60 s: fail", "ไม่มีแรงดึงเข้าท่า": "Nothing pulls the ship to the pier", "แกว่งมาก": "Oscillates a lot", "แกว่งเล็กน้อย": "Slight oscillation", "พอดี": "Just right", "จบแล้ว เริ่มใหม่": "Finished · restart", "เล่นต่อ": "Resume"};
+    var EN = {"อนุพันธ์ของ e": "derivative of e", "v ป้อนกลับไปที่ D": "v fed back to D", "x ป้อนกลับไปลบกับ r": "x fed back to subtract from r", "◐ สว่าง / มืด": "◐ Light / Dark", "หน้านี้ต้องเปิดด้วยเบราว์เซอร์เพื่อให้อนิเมชั่นและกราฟทำงาน": "This page must be opened in a web browser for the animation and charts to work", "ตัวดูไฟล์ในแอป Google Drive ไม่รองรับ วิธีเปิด: กดดาวน์โหลดไฟล์ (หรือเมนู ⋮ → เปิดด้วย → Chrome) แล้วเปิดไฟล์": "The Google Drive in-app viewer does not support it. To open: download the file (or menu ⋮ → Open with → Chrome), then open the file", "ต้องต่ออินเทอร์เน็ต": "An internet connection is required", "ระบบควบคุม · บทเรียนเชิงโต้ตอบ": "Control systems · Interactive lesson", "PID กับการเข้าท่าของเรือ": "PID and Docking a Ship", "ใช้เรือเข้าจอดท่าอธิบาย P, I, D แล้วลองปรับ Gain เอง พร้อมเทียบกับ m·b·k และ R·L·C": "Use a ship docking at a pier to explain P, I and D, then tune the gains yourself and compare with m·b·k and R·L·C", "ไกลท่า เร่งเข้าหา": "Far from the pier: speed toward it", "ใกล้ท่า ค่อย ๆ ไหลเข้า": "Near the pier: drift in gently", "จอดแล้วลอยห่าง ดึงกลับ": "Docked, then drifting off: pull back", "ตอนที่ 1": "Part 1", "หลักการ Kp Ki Kd": "The principle of Kp Ki Kd", "ตัวควบคุมวัด": "The controller measures", "ระยะห่างถึงท่า (e)": "the distance left to the pier (e)", "แล้วรวมแรงจากสามส่วน: P เร่งเข้าหาท่า · D ให้ไหลเข้านุ่ม ๆ · I ดึงกลับเมื่อลอยห่างท่า": "then adds up three forces: P speeds toward the pier · D lets it drift in softly · I pulls back when it drifts off the pier", "= แรงขับ": "= thrust", "ช่วงไกลท่า": "Far from the pier", "P เร่งเรือเข้าหาท่า": "P speeds the ship toward the pier", "ยิ่งไกลท่า P ยิ่งเร่งแรง พอใกล้เข้ามาแรงก็ลดลงเอง": "The farther from the pier, the harder P pushes; as the ship gets closer the force fades on its own", "เพิ่ม Kp": "Increase Kp", "เข้าเร็วขึ้น แต่พุ่งเลยและแกว่งง่าย": "Arrives faster, but overshoots and oscillates easily", "ข้อจำกัด": "Limitation", "พอกระแสน้ำดันเรือ P ดึงกลับไม่หมด เรือเลยค้างห่างท่านิดหน่อย": "When the current pushes the ship, P cannot pull it all the way back, so the ship stays a little off the pier", "ดู P อย่างเดียว": "See P only", "ช่วงใกล้ท่า": "Near the pier", "D ให้เรือค่อย ๆ ไหลเข้าท่า": "D lets the ship drift gently into the pier", "เรือหนักไหลต่อเอง D เห็นว่าเข้าเร็วไปก็เบรกก่อน เรือเลยเข้าท่านุ่ม ๆ ไม่พุ่งชน": "A heavy ship keeps coasting. D sees it is coming in too fast and brakes early, so it docks softly without ramming", "เพิ่ม Kd": "Increase Kd", "แกว่งน้อยลง แต่เข้าช้าลง": "Less oscillation, but slower arrival", "พอเรือหยุดนิ่ง D ไม่ทำอะไรแล้ว จึงช่วยดึงเรือที่ลอยห่างท่ากลับไม่ได้": "Once the ship stops, D does nothing, so it cannot pull back a ship that drifts off the pier", "ดู P + D": "See P + D", "ตอนจอดแล้ว กระแสน้ำดันเรือให้ลอยห่างท่า": "While docked, the current pushes the ship away from the pier", "I ดึงเรือกลับมาติดท่า": "I pulls the ship back to the pier", "จอดแล้ว กระแสน้ำคอยดันให้เรือไหลห่างท่า P อย่างเดียวดึงกลับไม่หมด เรือเลยค้างอยู่ห่างท่านิดหน่อย": "While docked, the current keeps pushing the ship away. P alone cannot pull it all the way back, so the ship stays slightly off the pier", "I จำว่าเรือห่างท่ามานานแค่ไหน แล้วค่อย ๆ เพิ่มแรงดึงกลับ จนเรือติดท่าพอดี": "I remembers how long the ship has been off the pier and gradually increases the pull, until the ship sits exactly at the pier", "เพิ่ม Ki": "Increase Ki", "ดึงกลับเร็วขึ้น แต่ถ้าแรงเกินเรือจะเลยท่าแล้วแกว่ง": "Pulls back faster, but too much and the ship overshoots the pier and oscillates", "ดู P + I + D": "See P + I + D", "ตอนที่ 2": "Part 2", "ห้องทดลอง": "Lab", "เรือโดยสารเริ่มห่างจุดจอดที่ท่า 100 ม. (ฉากจำลอง) ปรับแถบเลื่อนระหว่างที่เรือวิ่งได้ ค่าใหม่มีผลทันที": "The passenger ferry starts 100 m from the berth (simulated scene). Move the sliders while the ship is running; new values take effect immediately", "ค่าตั้งต้น": "Presets", "P อย่างเดียว": "P only", "Ki สูงเกินไป": "Ki too high", "หยุดชั่วคราว": "Pause", "เริ่มใหม่": "Restart", "ความเร็วเวลา": "Time speed", "แรงรบกวน 1.0 kN": "Disturbance 1.0 kN", "ห่าง 100.0 ม.": "Away 100.0 m", "แรงขับ": "Thrust", "คลื่นน้ำที่วิ่งไปทางไหน": "Which way the water waves run", "= กระแสน้ำไหลไปทางนั้น (ริ้วคลื่นยิ่งถี่และเร็ว กระแสยิ่งแรง) ·": "= the current flows that way (denser, faster ripples = stronger current) ·", "ลูกศรฟ้าเหนือเรือ": "Blue arrow above the ship", "= แรงที่กระแสดันเรือ ·": "= the force the current pushes the ship with ·", "ลูกศรสี P/I/D": "P/I/D coloured arrow", "= แรงขับของเรือที่ต้านกระแส ·": "= the ship's thrust resisting the current ·", "กรอบเหลือง": "Yellow frame", "= กรอบจอด (เขียวเมื่อเข้าท่า) ·": "= the berth frame (turns green when docked) ·", "= ช่วงที่เรือยังเคลื่อนที่อยู่ ·": "= the period while the ship is still moving ·", "= เรือนิ่งแล้ว ค่าไม่เปลี่ยนอีก": "= the ship has settled and values no longer change", "โหมดที่ใช้อยู่": "Active mode", "ซูมเข้า +": "Zoom in +", "ซูมออก −": "Zoom out −", "รีเซ็ต": "Reset", "คลิกที่กราฟ = ขยายเต็มจอ · ล้อเมาส์ = ซูมเวลา · Shift + ล้อ = ซูมแนวตั้ง · ลาก = เลื่อน · ชี้เพื่ออ่านค่า": "Click a chart = full screen · Mouse wheel = zoom time · Shift + wheel = zoom vertically · Drag = pan · Hover to read values", "ระยะห่างถึงจุดจอด (ม.)": "Distance to berth to the berth (m)", "ขยาย ⤢": "Expand ⤢", "แรงขับ (kN)": "Thrust (kN)", "รวม": "Total", "ขีดจำกัด ±5": "Limit ±5", "ปรับ Gain": "Tune gains", "มาก = เร่งแรง เข้าเร็ว แต่แกว่งง่าย · 0 = ปิด P": "High = pushes harder, arrives faster, but oscillates easily · 0 = P off", "มาก = เบรกตามความเร็ว แกว่งน้อยลง แต่ช้าลง · 0 = ปิด D": "High = brakes with speed, less oscillation, but slower · 0 = D off", "มาก = สะสมเร็ว ล้างค่าค้างไว แต่เรือเลยท่าและแกว่งวนง่าย · 0 = ปิด I": "High = builds up fast and clears the offset quickly, but overshoots and oscillates easily · 0 = I off", "สภาพแวดล้อมและตัวเรือ": "Environment and ship", "แรงรบกวน": "Disturbance", "บวก = ดันออกจากท่า · ลบ = ดันให้เลยจุดจอด": "Positive = pushes away from the pier · Negative = pushes past the berth", "มวลเรือ m": "Ship mass m", "แรงต้านน้ำ b": "Water drag b", "ใครออกแรง": "Who is pushing", "เส้นขาว = แรงกระแสที่บัญชีของ I ต้องสะสมให้ถึง": "White line = the current force that I's account must build up to", "ผลการเข้าท่า": "Docking results", "เวลา": "Time", "0 วิ": "0 s", "ห่างอีก": "Distance", "100.0 ม.": "100.0 m", "เลยท่าสูงสุด": "Max overshoot", "0.0 ม.": "0.0 m", "ออกนอกแถบ ±2 ม. ล่าสุด": "Last outside the ±2 m band", "เข้าสู่ Steady State ที่": "Reached Steady State at", "ยังไม่นิ่ง": "Not settled yet", "เลยท่าไม่เกิน 5 ม.": "Overshoot ≤ 5 m", "นิ่งภายใน 60 วิ": "Settled within 60 s", "ตอนที่ 3": "Part 3", "Block Diagram ของระบบเข้าท่า": "Block Diagram of the docking system", "อ่านจากซ้ายไปขวา บล็อกที่สว่างคือตัวที่กำลังคุมเรืออยู่ในห้องทดลองตอนนี้": "Read from left to right. The lit block is the one currently controlling the ship in the lab", "แตะที่รูปหรือกดปุ่ม \"ขยาย\" เพื่อดูเต็มจอ": "Tap the picture or press \"Expand\" to view it full screen", "r จุดจอด": "r berth", "d แรงรบกวน": "d disturbance", "u จริง": "u actual", "x ตำแหน่งเรือ": "x ship position", "v ป้อนกลับ ให้ D": "v feedback to D", "x ป้อนกลับ ไปลบกับ r": "x feedback, subtracted from r", "สัดส่วน": "Proportional", "ปริพันธ์": "Integral", "อนุพันธ์ (จาก v)": "Derivative (from v)", "จำกัด": "Limit", "เรือ": "Ship", "เทียบวงจร: 1 / (L·s + R)": "Circuit analogue: 1 / (L·s + R)", "หมุนภาพ ⟳": "Rotate ⟳", "ปิด ✕": "Close ✕", "แตะ \"ปิด ✕\" หรือแตะนอกกรอบเพื่อปิด · บนมือถือแนวตั้งภาพจะหมุนให้ยาวเต็มจอ กด \"หมุนภาพ\" เพื่อสลับ": "Tap \"Close ✕\" or outside the frame to close · On a portrait phone the picture rotates to fill the screen; tap \"Rotate\" to switch", "คือระยะห่าง P ใช้ e ตรง ๆ ส่วน I สะสม e ตามเวลา": "is the distance left. P uses e directly, while I accumulates e over time", "D ใช้ความเร็ว v": "D uses the speed v", "ที่ได้จากเรือโดยตรง เมื่อจุดจอดคงที่ ให้ผลเท่า Kd · de/dt แต่ไม่กระชากเมื่อเปลี่ยนจุดหมาย": "taken straight from the ship. With a fixed berth it gives the same result as Kd · de/dt, but does not kick when the target changes", "ผลรวมสามเทอมคือแรงขับ": "The sum of the three terms is the thrust", "ผ่านขีดจำกัดเครื่อง ±5 kN แล้วหักแรงรบกวน": "which passes the machine limit of ±5 kN and then has the disturbance subtracted", "ได้แรงสุทธิ": "giving the net force", "เรือ = 1/(m·s + b)": "Ship = 1/(m·s + b)", "รับแรง ส่งความเร็ว ตรงกับวงจรที่รับแรงดัน ส่งกระแส 1/(L·s + R) จากนั้นอินทิเกรต v ได้ตำแหน่ง x": "takes force in and gives speed out, matching a circuit that takes voltage in and gives current out, 1/(L·s + R). Integrating v gives the position x", "ตอนที่ 4": "Part 4", "เทียบ m b k กับ R L C กับ Kp Ki Kd": "Comparing m b k with R L C with Kp Ki Kd", "เรือที่มีมวลและถูกน้ำต้านคือระบบ มวล–ตัวหน่วง–สปริง ซึ่งเป็นสมการเดียวกับวงจร RLC อนุกรม ตัวควบคุมไม่ได้เปลี่ยนระบบ แต่เติมชิ้นส่วนเสมือนเข้าไป": "A ship with mass and water drag is a mass–damper–spring system, which is the same equation as a series RLC circuit. The controller does not change the system; it adds virtual parts", "หน้าที่": "Role", "เรือ (กล)": "Ship (mechanical)", "วงจร (ไฟฟ้า)": "Circuit (electrical)", "ตัวควบคุมที่เทียบได้": "Matching controller", "ความเฉื่อย": "Inertia", "ต้านการเปลี่ยนความเร็ว": "Resists changes in speed", "ไม่มี มาจากตัวเรือเอง": "None; it comes from the ship itself", "แรงต้าน": "Drag", "ดูดพลังงานการแกว่ง": "Absorbs oscillation energy", "เติม b และ R เสมือน": "Adds a virtual b and R", "แรงดึงกลับ": "Restoring force", "ดึงเข้าหาจุดหมาย": "Pulls toward the target", "เรือลอยอิสระ ไม่มีสปริงในตัว": "A free-floating ship has no built-in spring", "ยังไม่มีตัวเก็บประจุ": "No capacitor yet", "สร้าง k เสมือนให้เรือ ได้ k = Kp และ C = 1/Kp (สปริงแข็ง = C เล็ก)": "Creates a virtual k for the ship, giving k = Kp and C = 1/Kp (stiffer spring = smaller C)", "สะสมตามเวลา": "Accumulates over time", "ไม่เลิกจนกว่าระยะห่างเป็นศูนย์": "Does not stop until the distance left is zero", "ไม่มีชิ้นส่วนตรงตัว (ภาพช่วยจำ: กว้านที่ไขเพิ่มตามเวลา)": "No direct counterpart (memory aid: a winch that keeps cranking over time)", "ไม่มีชิ้นส่วนพาสซีฟตรงตัว ต้องใช้วงจรอินทิเกรเตอร์ (ออปแอมป์ + ตัวเก็บประจุ)": "No direct passive part; it needs an integrator circuit (op-amp + capacitor)", "รวมระยะห่างตามเวลา แล้วออกแรงเพิ่มตามที่รวมได้": "Adds up the distance left over time, then pushes extra in proportion to the total", "ตัวแปรเทียบกัน (แบบแรง–แรงดัน): แรง F ↔ แรงดัน V · ตำแหน่ง x ↔ ประจุ q · ความเร็ว v = x' ↔ กระแส i = q'": "Matching variables (force–voltage): force F ↔ voltage V · position x ↔ charge q · speed v = x' ↔ current i = q'", "ระบบมาตรฐาน (เรือเดี่ยว ๆ ใช้ k = 0)": "Standard system (ship alone, k = 0)", "วงจร RLC อนุกรม": "Series RLC circuit", "เรือ + PD (u = Kp·e − Kd·x')": "Ship + PD (u = Kp·e − Kd·x')", "เรือ + PID สมการลักษณะเฉพาะ": "Ship + PID characteristic equation", "เสถียรเมื่อ (b+Kd)·Kp > m·Ki": "Stable when (b+Kd)·Kp > m·Ki", "เรือในห้องทดลองตอนนี้ เทียบเป็นวงจร": "The lab ship right now, as a circuit", "ζ ต่ำกว่า 0.7 เรือแกว่ง · ราว 1 พอดี · สูงเกิน 1.4 หนืดและช้า คำนวณจากสมการ PD ไม่รวม Ki และขีดจำกัดแรงขับ (หน่วงสมมติ 1 ตัน = 1 H, 1 kN·s/m = 1 Ω, 1 kN/m = 1/F)": "ζ below 0.7: the ship oscillates · about 1: just right · above 1.4: sluggish and slow. Computed from the PD equation, excluding Ki and the thrust limit (assumed: 1 tonne = 1 H, 1 kN·s/m = 1 Ω, 1 kN/m = 1/F)", "Ki สูงเกิน ระบบไม่เสถียร": "Ki too high, system unstable", "ตอนที่ 5": "Part 5", "ลองทำ": "Try it", "ทำนายก่อนกด": "Predict before you press", "Kp = 0.2 มีกระแส 0.5 kN เรือจะค้างห่างท่ากี่เมตร แล้วกดเริ่มดู": "Kp = 0.2 with a 0.5 kN current: how many metres will the ship stay off the pier? Then press start to see", "ตั้งค่า": "Set values", "เรียงลำดับปรับ": "Tune in order", "เริ่มจาก Kp เพิ่ม Kd จนหยุดแกว่ง แล้วเพิ่ม Ki เล็กน้อยจนเรือนิ่งใน ±2 ม. ภายใน 60 วิ และเลยท่าไม่เกิน 5 ม.": "Start with Kp, raise Kd until the oscillation stops, then add a little Ki until the ship settles within ±2 m in 60 s with an overshoot of no more than 5 m", "เริ่มจาก P": "Start from P", "โจทย์ท้าทาย": "Challenge", "แรงรบกวน 2 kN มวลเรือ 30 ตัน ปรับให้ผ่านทั้งสองเป้าหมาย": "Disturbance 2 kN, ship mass 30 tonnes. Tune it to pass both targets", "ตั้งโจทย์": "Set the challenge", "ตรวจความเข้าใจ": "Check your understanding", "ทำไม P อย่างเดียวจึงค้างห่างท่าเมื่อมีกระแส": "Why does P alone stay off the pier when there is a current?", "เมื่อเรือนิ่ง แรงขับมีแค่ Kp × e จึงต้องมี e = d/Kp เหลืออยู่จึงจะสู้กระแส d ได้พอดี": "When the ship is still, the thrust is only Kp × e, so e = d/Kp must remain for it to exactly resist the current d", "ทำไม D แก้ค่าค้างไม่ได้": "Why can't D fix the leftover offset?", "เรือนิ่งแล้วความเร็วเป็นศูนย์ แรงจาก D จึงเป็นศูนย์ D ช่วยเฉพาะตอนเรือเคลื่อนที่": "When the ship is still, its speed is zero, so D's force is zero. D only helps while the ship is moving", "ทำไม Ki มากไปทำให้เรือแกว่งวน": "Why does too much Ki make the ship oscillate?", "ค่าที่ I สะสมไว้ยังเหลืออยู่ตอนเรือถึงท่า จึงดันเรือเลย แล้วต้องใช้เวลาไถ่ถอน Ki ยิ่งมาก ยิ่งแรง": "What I has stored is still there when the ship reaches the pier, so it pushes the ship past, and then it takes time to unwind. The larger Ki is, the stronger this gets", "กราฟ": "Chart", "ล้อเมาส์ = ซูมเวลา · Shift + ล้อ = ซูมแนวตั้ง · ลาก = เลื่อน · ดับเบิลคลิก = รีเซ็ต · ชี้เพื่ออ่านค่า · กด Esc เพื่อปิด": "Mouse wheel = zoom time · Shift + wheel = zoom vertically · Drag = pan · Double-click = reset · Hover to read values · Esc to close", "แบบจำลอง m·s'' = u − b·s' + d แรงขับจำกัด ±5 kN มี anti-windup ที่ I และ D ใช้ความเร็วเรือโดยตรง ตัวเลขเป็นหน่วยสมมติเพื่อการสอน": "Model m·s'' = u − b·s' + d, thrust limited to ±5 kN, with anti-windup on I, and D uses the ship's speed directly. Numbers are made-up units for teaching", "สลับโหมดสว่าง/มืด": "Switch light/dark mode", "สรุป P I D": "Summary of P I D", "ความเร็วการจำลอง": "Simulation speed", "ตัวอย่างอนิเมชั่นเรือเข้าจอด เปิดด้วยเบราว์เซอร์เพื่อปรับ Gain และดูกราฟ": "Sample animation of a ship docking. Open in a browser to tune gains and see charts", "ภาพสามมิติ เรือโดยสารเข้าจอดที่ท่า มีเรือหางยาวและปลากระโดด": "3D view: a passenger ferry docking at the pier, with a longtail boat and jumping fish", "มุมมองจากด้านบนของเรือเข้าจอด": "Top-down view of the ship docking", "ซูมกราฟ": "Zoom chart", "กราฟระยะห่างถึงจุดจอดตามเวลา": "Chart of distance left to the berth over time", "กราฟแรงขับจาก P I D และแรงรวมตามเวลา": "Chart of thrust from P I D and the total over time", "เปิดหน้าต่างขยายบล็อกไดอะแกรม": "Open the block diagram in a pop-up window", "หมุนภาพ": "Rotate", "แตะเพื่อขยาย": "Tap to expand", "บล็อกไดอะแกรม จุดหมาย r ลบตำแหน่ง x ได้ระยะห่าง e เข้า P I D รวมเป็นแรงขับ u ผ่านขีดจำกัด รวมแรงรบกวน d เข้าเรือ 1 ต่อ m s บวก b ได้ความเร็ว v ผ่านอินทิเกรเตอร์ได้ตำแหน่ง x ป้อนกลับ": "Block diagram: berth r minus position x gives distance left e, which feeds P I D, summed into thrust u, passed through the limit, with disturbance d added, into the ship 1 over m s plus b giving speed v, integrated to give position x, fed back", "Block Diagram ขยาย": "Expanded Block Diagram", "กราฟขยาย": "Expanded chart", "ระยะห่าง (ม.)": "Distance to berth (m)", "จุดจอด": "Berth", "(ดันออกจากท่า)": "(pushes away from pier)", "(ดันให้เลยท่า)": "(pushes past berth)", "ไม่มีแรงรบกวน": "No disturbance", "เหลือ": "Left", "กรอบจอด · แถบเขียว = ช่วงเข้าท่า": "Berth frame · green strip = docking zone", "ช่วง Transient (กำลังเปลี่ยน)": "Transient (changing)", "Steady State (นิ่งแล้ว)": "Steady State (settled)", "ระยะห่าง": "Left", "แรงขับจาก P, I, D (kN)": "Thrust from P, I, D (kN)", "พุ่งถึง":"reaches","เกินกราฟ":"(off the chart)","แกนย่อ >±7.5 kN":"Axis compressed >±7.5 kN","x' คืออัตราเปลี่ยนของ x ตามเวลา (= ความเร็ว) · x'' คืออัตราเปลี่ยนของ x' (= ความเร่ง)":"x' is how fast x changes over time (= speed) · x'' is how fast x' changes (= acceleration)","แรง F ที่ใช้ = ต้านการเร่ง (m) + แรงต้านน้ำ (b) + สปริงดึงกลับ (k)":"Applied force F = resisting acceleration (m) + water drag (b) + restoring spring (k)","ไฟฟ้าก็หน้าตาเดียวกัน: แรงดัน V = ขดลวด (L) + ตัวต้านทาน (R) + ตัวเก็บประจุ (C)":"Same shape in electricity: voltage V = inductor (L) + resistor (R) + capacitor (C)","Kd บวกเข้ากับ b (หน่วงมากขึ้น) · Kp กลายเป็น k (สปริงดึงเข้าจุดจอด)":"Kd adds to b (more damping) · Kp becomes k (a spring pulling to the berth)","เรือแกว่ง":"The ship oscillates","พอดี":"Just right","หนืดและช้า":"Sluggish and slow","คำนวณจากสมการ PD ไม่รวม Ki และขีดจำกัดแรงขับ · หน่วยสมมติ: 1 ตัน = 1 H, 1 kN·s/m = 1 Ω, 1 kN/m = 1/F":"Computed from the PD equation, excluding Ki and the thrust limit · assumed units: 1 tonne = 1 H, 1 kN·s/m = 1 Ω, 1 kN/m = 1/F","ตัวแปรของเรือ":"Ship variables","ตัวแปรของวงจร":"Circuit variables","ตัวแปรแต่ละตัวคืออะไร":"What each variable means","เทียบกันทีละบรรทัด":"Side by side, row by row","มวลเรือ":"Ship mass","ความเหนี่ยวนำของขดลวด":"Coil inductance","แรงต้านน้ำ":"Water drag","ความต้านทานไฟฟ้า":"Electrical resistance","C = ความจุตัวเก็บประจุ ยังไม่มีตัวนี้":"C = capacitor capacitance; there is none yet","k = ความแข็งสปริง เรือลอยอิสระจึงไม่มี":"k = spring stiffness; a free-floating ship has none","มวลของเรือ (หน่วยในห้องทดลองคือตัน) ยิ่งหนัก ยิ่งออกตัวและหยุดยาก":"The ship's mass (in tonnes in the lab). The heavier it is, the harder it is to start and stop","สัมประสิทธิ์แรงต้านน้ำ ยิ่งมาก น้ำยิ่งหน่วงเรือให้ช้าลงเอง":"Water drag coefficient. The larger it is, the more the water slows the ship by itself","ความแข็งของสปริงที่ดึงเรือกลับเข้าจุดหมาย เรือลอยอิสระไม่มีสปริงในตัว จึงเป็น 0":"Stiffness of the spring pulling the ship back to the target. A free-floating ship has no spring, so it is 0","ความเหนี่ยวนำของขดลวด ต้านการเปลี่ยนกระแส เทียบได้กับมวล m":"Inductance of a coil. It resists changes in current, like the mass m","ความต้านทานไฟฟ้า ทำให้พลังงานสูญเสีย เทียบได้กับแรงต้านน้ำ b":"Electrical resistance. It dissipates energy, like the water drag b","ความจุของตัวเก็บประจุ เก็บประจุไว้ เทียบได้กับสปริง โดย C = 1/k":"Capacitance of a capacitor. It stores charge, like a spring, with C = 1/k","เกนสัดส่วน ออกแรงตามระยะห่าง ทำหน้าที่เหมือนสปริง k":"Proportional gain. Pushes in proportion to the distance left, acting like the spring k","เกนปริพันธ์ สะสมระยะห่างตามเวลา แล้วออกแรงเพิ่มจนระยะห่างเป็นศูนย์":"Integral gain. Accumulates the distance left over time and pushes more until it reaches zero","เกนอนุพันธ์ ออกแรงต้านตามความเร็วเรือ ทำหน้าที่เหมือนตัวหน่วง b เพิ่มเข้าไป":"Derivative gain. Pushes back in proportion to the ship's speed, acting like extra damping b","ตัวควบคุม":"Controller","ตัวหน่วง (damper)":"Damper","สปริง":"Spring","สะสมตามเวลา":"Accumulates over time","(เรือลอยอิสระ k = 0)":"(a free-floating ship has k = 0)","เพิ่ม b":"adds to b","สร้าง k":"creates k","สะสมระยะห่าง":"accumulates the distance left","เรือ + ตัวควบคุม PD":"Ship + PD controller","วงจร RLC":"RLC circuit","เรือที่มีมวลและถูกน้ำต้านเป็นระบบ มวล–ตัวหน่วง–สปริง เหมือนวงจร RLC ตัวควบคุมไม่ได้เปลี่ยนเรือ แต่เติมชิ้นส่วนเสมือนเข้าไป":"A ship with mass and water drag is a mass–damper–spring system, just like an RLC circuit. The controller does not change the ship; it adds virtual parts","x' = ความเร็ว · x'' = ความเร่ง":"x' = speed · x'' = acceleration","ประมาณจากสมการ PD (ไม่รวม Ki)":"Estimated from the PD equation (excluding Ki)","ระยะห่าง": "Distance to berth", "แถบเข้าท่า ±2 ม.": "Docking band ±2 m", "ไม่มี P": "No P", "ไม่มีแรงดึงเข้าท่า เรือจะไม่เข้าจุดจอดเอง": "nothing pulls the ship to the pier, so it will not reach the berth by itself", "ไม่มีแรงรบกวน จึงไม่ค้างห่างท่า": "No disturbance, so it does not stay off the pier", "คาดว่าจะค้าง": "Expected to stay ", "ห่างท่า": "off the pier by", "เลยท่า": "Past the pier", "(= แรงรบกวน ÷ Kp)": "(= disturbance ÷ Kp)", "เรือจะแกว่งวนและแอมพลิจูดโตขึ้น": "the ship will oscillate with growing amplitude", "I จะล้างค่าค้างให้เป็น 0 แต่ต้องรอสะสมสักพัก": "I will clear the offset to 0, but it takes a while to build up", "เรือจะแกว่งเลยท่า": "the ship will swing past the pier", "หนืด เข้าช้า": "Sluggish, slow to arrive", "ไม่แกว่ง": "no oscillation", "ไม่มีตัวควบคุม": "No controller", "ยิ่งห่างยิ่งเร่ง ตามระยะห่าง": "The farther away, the harder it pushes, in proportion to the distance left", "เบรกตามความเร็ว ไม่ให้ไหลเลยท่า": "Brakes with speed so it does not drift past the pier", "ค้างห่างท่ามานาน จึงเพิ่มแรงชดเชยกระแส": "Off the pier for a long time, so it adds force to offset the current", "· เครื่องเต็มกำลัง": "· machine at full power", "คุมอยู่": "in control", "ทรงตัวอยู่ที่จุดจอด ไม่ต้องออกแรงมาก": "Holding at the berth, no need to push hard", "ปิด": "Off", "(เต็ม)": "(full)", "ไม่มีแรงรบกวน I จึงไม่ต้องสะสมแรงเพิ่ม": "No disturbance, so I does not need to build up extra force", "บัญชีของ I": "I's account", "kN · ต้องสะสมให้ถึง": "kN · must build up to", "ทรงตัวที่จุดจอด": "Holding at the berth", "◀ ดันออกจากท่า": "◀ Pushing off the pier", "▶ ดันให้เลยท่า": "▶ Pushing past the berth", "Transient · จบการจำลองที่ 240 วิ ยังไม่นิ่ง (ยังแกว่งอยู่)":"Transient \u00b7 simulation ended at 240 s, not settled (still oscillating)","Transient · หยุดชั่วคราว (เรือหยุดเพราะกดหยุด)":"Transient \u00b7 paused (the ship stopped because you paused)","Transient · เรือยังเคลื่อนที่": "Transient · ship still moving", "Transient · เรือยังเคลื่อนที่ ค่ายังเปลี่ยนอยู่": "Transient · ship still moving, values still changing", "นิ่งแล้ว": "settled", "เรือนิ่งแล้ว": "Ship settled", "อยู่ในกรอบจอด ✓": "inside the berth frame ✓", "ค้างห่าง": "Stays off by", "kN สู้กระแส": "kN vs the current", "สมดุล เรือต้านกระแสอยู่ได้": "Balanced: the ship holds against the current", "แรงขับชนะ เรือไปทางท่า": "Thrust wins: the ship moves toward the pier", "กระแสชนะ เรือถูกพัดห่างท่า": "Current wins: the ship is swept off the pier", "เลยท่าเกิน 5 ม. ไม่ผ่าน": "Overshoot over 5 m: fail", "เลยท่าไม่เกิน 5 ม. ผ่าน": "Overshoot ≤ 5 m: pass", "เลยท่าไม่เกิน 5 ม. ยังไม่เกิน": "Overshoot ≤ 5 m: not exceeded yet", "เข้าท่านิ่งภายใน 60 วิ รอผลที่ 60 วิ": "Settled within 60 s: result at 60 s", "เข้าท่านิ่งภายใน 60 วิ ผ่าน": "Settled within 60 s: pass", "เข้าท่านิ่งภายใน 60 วิ ไม่ผ่าน": "Settled within 60 s: fail", "ไม่มีแรงดึงเข้าท่า": "Nothing pulls the ship to the pier", "แกว่งมาก": "Oscillates a lot", "แกว่งเล็กน้อย": "Slight oscillation", "พอดี": "Just right", "จบแล้ว เริ่มใหม่": "Finished · restart", "เล่นต่อ": "Resume"};
     var EW = {"ไม่มี": "None", "คือ": "Is", "วงจร": "Circuit", "มวล": "Mass", "เรือ": "Ship"};
     var keys = Object.keys(EN).sort(function (a, b) { return b.length - a.length; });
     var TH = /[\u0E00-\u0E7F]/, lang = "th", orig = new WeakMap(), lb = $("langBtn");
